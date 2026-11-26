@@ -1,0 +1,26 @@
+# Project-specific exclusions (large reproducible outputs & local review notes)
+data/
+notes/
+
+# Machine-specific environment (copy .Renviron.example -> .Renviron locally)
+.Renviron
+
+# Quarto build caches & intermediates (docs/ IS tracked for GitHub Pages)
+.quarto/
+_freeze/
+*_cache/
+*.knit.md
+*.utf8.md
+
+# R / RStudio / Rcpp artifacts
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+*.o
+*.so
+*.dll
+
+# macOS / OS files
+.DS_Store
+Thumbs.db

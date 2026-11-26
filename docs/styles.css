@@ -1,0 +1,27 @@
+/* Clean scientific typography and callout spacing */
+body {
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.callout {
+  border-radius: 6px;
+}
+
+.table {
+  font-size: 0.92rem;
+}
+
+.pipeline-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid #0f4c81;
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0 1.5rem 0;
+}

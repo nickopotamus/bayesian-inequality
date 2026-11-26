@@ -1,0 +1,367 @@
+---
+title: "2. Design (a): Standard Fixed-Sample Frequentist Trial"
+subtitle: "Fixed 1:1 Allocation at N = 1,040 Analyzed with Checked Analytic Proportional Odds MLE"
+---
+
+::: {.pipeline-box}
+**Pipeline Role:** *Chapter 2 of 6 — Design (a)*  
+**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`  
+**Outputs:** `data/02_frequentist_results.rds` — 99,000 trial-level frequentist records, 99 scenario summaries (with exact Clopper-Pearson MC intervals and empirical 95% coverage), and 21-trial `MASS::polr()` equivalence checks (fed into Chapters 3 and 6)
+:::
+
+## 2.1 Statistical Design of the Frequentist Benchmark
+
+Design (a) represents a conventional **two-arm, fixed-sample frequentist RCT**:
+
+- **Randomization & sample size:** $N = 1{,}040$ participants assigned independently with 50% Bernoulli probability to active treatment vs. usual care (expected 520 per arm).
+- **Analysis model:** Unstratified all-comer **proportional odds (cumulative logistic) maximum likelihood model** over the 7 prespecified OSFD bands:
+  $$\text{logit}\, P(Y_i \le k \mid \text{arm}_i) = \tau_{c,k} - \beta(\text{arm}_i - \bar{x}), \qquad k \in \{1, \dots, 6\}$$
+  where centering $\text{arm}_i - \bar{x}$ leaves the MLE $\hat{\beta}$ and its Wald standard error mathematically invariant while matching the exact centered coordinate system used by `brms` in Chapters 3–5.
+- **Solver auditability:** Rather than calling a general-purpose black-box optimizer that can silently accept near-singular Hessians, we run our checked analytic Newton-Raphson solver (`R/ordinal.cpp`), which verifies exact score tolerance ($< 10^{-6}$), strict threshold ordering, and positive-definite observed information via Cholesky factorization—aborting immediately if any fit fails.
+- **Decision rule (two-sided $\alpha = 0.05$, $|z| > 1.96$):**
+  - **Positive:** $z > 1.96$ ($\hat{\beta} > 0$, two-sided $p < 0.05$).
+  - **Negative:** $z < -1.96$ ($\hat{\beta} < 0$, two-sided $p < 0.05$).
+  - **Indeterminate:** $|z| \le 1.96$ ($p \ge 0.05$; does *not* establish equivalence or absence of effect).
+- **Strength of decision:** We report both frequentist $-\log_{10}(p)$ (where $-\log_{10}(0.05) \approx 1.30$) and the directional score $\Phi(z) = 1 - p_{\text{one-sided, benefit}} \in (0, 1)$. Note that $\Phi(z)$ is a frequentist tail score, *not* a posterior probability; averaging it across simulated trials describes repeated-study evidentiary strength rather than an individual patient's probability of benefit.
+
+## 2.2 Loading Upstream Artifacts & Verifying the C++ MLE Against `MASS::polr()`
+
+```{r setup}
+source("R/panther_helpers.R")
+library(gt)
+
+config   <- readRDS("data/01_config.rds")
+crn_pool <- readRDS("data/01_crn_pool.rds")
+
+scenario_grid <- config$scenario_grid
+cancel_curve  <- config$cancel_curve
+```
+
+Before executing 99,000 trials, we independently verify `ordinal_fit_cpp()` against `MASS::polr()` across **21 diverse simulated trials** spanning small ($n = 260$) and full ($N = 1{,}040$) sample sizes, low to high minority shares, and neutral to $-2\times$ harm.
+
+```{r verify-mle-21}
+val_specs <- crossing(
+  n_sub     = c(260L, 1040L),
+  p_min     = c(0.05, 0.25, 0.45),
+  harm_mult = c(0.0, 1.0, 2.0)
+) |>
+  bind_rows(tibble(n_sub = c(260L, 520L, 1040L), p_min = c(0.01, 0.15, 0.49), harm_mult = c(2.0, 1.5, 2.0))) |>
+  mutate(check_id = row_number())
+
+mle_validation <- pmap_dfr(val_specs, function(n_sub, p_min, harm_mult, check_id) {
+  sub_pool <- lapply(crn_pool, function(m) m[seq_len(n_sub), check_id, drop = FALSE])
+  cfg_sub  <- config
+  cfg_sub$interim_n <- as.integer(n_sub)
+  cfg_sub$block_sizes <- as.integer(n_sub)
+
+  row_cpp <- simulate_scenario_paths(
+    sub_pool, cfg_sub, p_min = p_min, harm_mult = harm_mult,
+    adaptive = FALSE, bayesian = FALSE
+  )
+  n0 <- as.numeric(row_cpp[1, paste0("n0_", 1:7)])
+  n1 <- as.numeric(row_cpp[1, paste0("n1_", 1:7)])
+  df <- counts_to_trial_df(n0, n1, config$band_labels)
+
+  fit_polr <- MASS::polr(osfd_band ~ arm, data = df, Hess = TRUE)
+  b_polr   <- unname(coef(fit_polr)[["arm"]])
+  se_polr  <- sqrt(unname(vcov(fit_polr)["arm", "arm"]))
+
+  tibble(
+    check_id   = check_id,
+    n_sub      = n_sub,
+    p_min      = p_min,
+    harm_mult  = harm_mult,
+    beta_cpp   = row_cpp$beta,
+    beta_polr  = b_polr,
+    beta_err   = abs(row_cpp$beta - b_polr),
+    se_cpp     = row_cpp$se,
+    se_polr    = se_polr,
+    se_err     = abs(row_cpp$se - se_polr),
+    max_score  = row_cpp$max_score
+  )
+})
+
+cat(sprintf(
+  "21-trial MLE verification vs. MASS::polr(): max |beta error| = %.2e | max |SE error| = %.2e | max |score| = %.2e\n",
+  max(mle_validation$beta_err), max(mle_validation$se_err), max(mle_validation$max_score)
+))
+
+mle_validation |>
+  slice_head(n = 6) |>
+  transmute(
+    `Check` = check_id,
+    `N` = n_sub,
+    `Minority %` = percent(p_min, accuracy = 1),
+    `Harm` = paste0("-", harm_mult, "x"),
+    `C++ Log-OR` = beta_cpp,
+    `polr Log-OR` = beta_polr,
+    `|Diff|` = beta_err,
+    `C++ SE` = se_cpp,
+    `polr SE` = se_polr
+  ) |>
+  gt() |>
+  fmt_number(columns = c(`C++ Log-OR`, `polr Log-OR`, `C++ SE`, `polr SE`), decimals = 6) |>
+  fmt_scientific(columns = `|Diff|`, decimals = 2) |>
+  tab_header(
+    title = "Independent Verification of Checked C++ Proportional Odds MLE vs. MASS::polr()",
+    subtitle = sprintf("Showing first 6 of 21 checks; worst-case discrepancy across all 21 trials is %.2e", max(mle_validation$beta_err))
+  )
+```
+
+## 2.3 Running the 99,000-Trial Frequentist Sweep & Checking Empirical Coverage
+
+We execute all 99 scenarios $\times$ 1,000 replicates in parallel across cores using `simulate_scenario_paths()` (invoking `R/ordinal.cpp`) and verify that every single fit converged with gradient $< 10^{-6}$ and strictly positive SE.
+
+```{r run-design-a}
+t0 <- proc.time()
+n_workers <- min(6L, max(1L, parallel::detectCores() - 1L))
+
+freq_list <- parallel::mclapply(
+  seq_len(nrow(scenario_grid)),
+  function(i) {
+    sc <- scenario_grid[i, ]
+    simulate_scenario_paths(
+      crn_pool, config,
+      p_min = sc$p_min, harm_mult = sc$harm_mult,
+      adaptive = FALSE, bayesian = FALSE
+    ) |>
+      mutate(scenario_id = sc$scenario_id, p_min = sc$p_min, harm_mult = sc$harm_mult, .before = 1)
+  },
+  mc.cores = n_workers,
+  mc.set.seed = FALSE
+)
+stopifnot(!any(vapply(freq_list, inherits, logical(1), "try-error")))
+
+z_crit <- qnorm(1 - config$alpha_two_sided / 2)
+
+freq_trials <- bind_rows(freq_list) |>
+  left_join(
+    scenario_grid |> select(scenario_id, beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),
+    by = "scenario_id"
+  ) |>
+  mutate(
+    z_stat           = beta / se,
+    p_value          = 2 * pnorm(-abs(z_stat)),
+    neg_log10_p      = -log10(pmax(p_value, 1e-300)),
+    dir_strength     = pnorm(z_stat),
+    or_hat           = exp(beta),
+    covers_proj      = abs(beta - beta_all_proj) <= z_crit * se,
+    decision         = case_when(
+      z_stat >  z_crit ~ "Positive",
+      z_stat < -z_crit ~ "Negative",
+      TRUE             ~ "Indeterminate"
+    ),
+    pos_when_harmed  = as.integer(decision == "Positive" & harm_mult > 0)
+  )
+
+# Strict audit assertions
+stopifnot(
+  nrow(freq_trials) == nrow(scenario_grid) * config$n_reps,
+  all(is.finite(freq_trials$beta)),
+  all(freq_trials$se > 0),
+  all(freq_trials$max_score < 1e-6)
+)
+
+elapsed_a <- (proc.time() - t0)[["elapsed"]]
+cat(sprintf(
+  "Design (a) completed %s trials in %.1f sec (max |score| = %.2e, zero failures).\n",
+  comma(nrow(freq_trials)), elapsed_a, max(freq_trials$max_score)
+))
+
+freq_summary <- freq_trials |>
+  group_by(scenario_id, p_min, harm_mult) |>
+  summarise(
+    design               = "a) Frequentist Fixed",
+    n_reps               = n(),
+    pos_count            = sum(decision == "Positive"),
+    prob_positive        = mean(decision == "Positive"),
+    prob_indeterminate   = mean(decision == "Indeterminate"),
+    prob_negative        = mean(decision == "Negative"),
+    prob_pos_when_harmed = mean(pos_when_harmed),
+    positive_mcse        = sqrt(prob_positive * (1 - prob_positive) / n()),
+    geom_mean_or         = exp(mean(beta)),
+    bias_log_or          = mean(beta - beta_all_proj),
+    coverage_95          = mean(covers_proj),
+    median_neg_log10_p   = median(neg_log10_p),
+    mean_dir_strength    = mean(dir_strength),
+    mean_n_enrolled      = mean(n_enrolled),
+    mean_n_min_trt       = mean(n_min_trt),
+    mean_min_trt_share   = mean(min_trt_share, na.rm = TRUE),
+    max_score            = max(max_score),
+    .groups = "drop"
+  ) |>
+  mutate(
+    pos_ci_lo = ifelse(pos_count == 0, 0, qbeta(0.025, pos_count, n_reps - pos_count + 1)),
+    pos_ci_hi = ifelse(pos_count == n_reps, 1, qbeta(0.975, pos_count + 1, n_reps - pos_count))
+  ) |>
+  left_join(
+    scenario_grid |> select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax,
+                            beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),
+    by = "scenario_id"
+  ) |>
+  mutate(
+    exp_excess_deaths_per_1k_min = prob_pos_when_harmed * delta_mort_min * 1000,
+    exp_excess_deaths_per_1k_all = p_min * exp_excess_deaths_per_1k_min,
+    exp_net_deaths_per_1k_all    = prob_positive * delta_mort_all * 1000,
+    exp_in_trial_excess_deaths   = mean_n_min_trt * delta_mort_min
+  )
+
+cat(sprintf(
+  "Empirical 95%% Wald CI coverage of balanced projection across 99 cells: median = %.1f%% (range %.1f%% - %.1f%%)\n",
+  100 * median(freq_summary$coverage_95),
+  100 * min(freq_summary$coverage_95),
+  100 * max(freq_summary$coverage_95)
+))
+```
+
+Notice that empirical 95% Wald interval coverage of the balanced population projection stays close to nominal across the entire 99-cell surface (median **`r percent(median(freq_summary$coverage_95), accuracy = 0.1)`**, range **`r percent(min(freq_summary$coverage_95), accuracy = 0.1)`–`r percent(max(freq_summary$coverage_95), accuracy = 0.1)`**), confirming that model-based curvature remains well-behaved under balanced 1:1 allocation even when the underlying mixture departs from proportional odds.
+
+## 2.4 Visualizing Design (a): All-Comer Outcomes, Decision Strength & Minority Harm Risk
+
+### 1. Three-Way All-Comer Trial Outcomes
+
+*Visualization choice:* Seamless `geom_rect()` tiles aligned across three horizontal facets (**Positive**, **Indeterminate**, **Negative**) with the exact numerical zero-projection contour overlaid in dark dashed ink ensure zero visual gaps at the 1% and 49% boundary columns and make the entire decision partition readable at a glance.
+
+```{r plot-a-outcomes, fig.width=10.5, fig.height=4.8}
+freq_long <- freq_summary |>
+  select(p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,
+         Positive = prob_positive, Indeterminate = prob_indeterminate, Negative = prob_negative) |>
+  pivot_longer(cols = c(Positive, Indeterminate, Negative), names_to = "outcome", values_to = "prob") |>
+  mutate(outcome = factor(outcome, levels = c("Positive", "Indeterminate", "Negative")))
+
+ggplot(freq_long) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob),
+            color = "white", linewidth = 0.2) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  facet_wrap(~ outcome) +
+  scale_fill_viridis_c(
+    option = "mako", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1), name = "Decision Frequency (R = 1,000)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "Design (a) Frequentist Fixed Trial: All-Comer Decision Frequencies",
+    subtitle = "N = 1,040 (1:1 allocation), two-sided alpha = 0.05; dashed curve = exact zero balanced pooled OR",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+```
+
+### 2. Strength of Frequentist Decision & Positive-Decision Risk When Minority Is Harmed
+
+*Visualization choice:* Panel A plots median $-\log_{10}(p)$ (capped at 4) so readers can gauge evidentiary strength beyond the binary $p < 0.05$ cutoff. Panel B displays the probability of a **Positive pooled verdict when the minority is truly harmed ($m > 0$)** using high-contrast adaptive text colors (dark ink on bright yellow tiles, white ink on dark purple/black tiles).
+
+```{r plot-a-strength-harm, fig.width=10.5, fig.height=5.2}
+p_str <- ggplot(freq_summary) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax,
+                fill = pmin(median_neg_log10_p, 4)),
+            color = "white", linewidth = 0.2) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  scale_fill_viridis_c(
+    option = "cividis", limits = c(0, 4),
+    breaks = c(0, 1.30, 2, 3, 4),
+    labels = c("0", "1.3\n(p=.05)", "2.0\n(p=.01)", "3.0\n(p=.001)", "4+"),
+    name = "Median -log10(p)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "A. Strength of Frequentist Decision",
+    subtitle = "Median -log10(p-value) across 1,000 replicates\n(capped at 4; dashed = zero pooled OR)",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+
+lab_a_harm <- freq_summary |>
+  filter(harm_mult > 0, p_min %in% c(0.05, 0.15, 0.25, 0.35, 0.45), harm_mult %in% c(0.5, 1.0, 1.5, 2.0))
+
+p_harm <- ggplot(freq_summary) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob_pos_when_harmed),
+            color = "white", linewidth = 0.2) +
+  geom_text(
+    data = lab_a_harm,
+    aes(x = p_min, y = harm_mult, label = percent(prob_pos_when_harmed, accuracy = 1),
+        color = prob_pos_when_harmed > 0.42),
+    fontface = "bold", size = 2.9, show.legend = FALSE
+  ) +
+  scale_color_manual(values = c("FALSE" = "#0f172a", "TRUE" = "white")) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  scale_fill_viridis_c(
+    option = "inferno", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1),
+    name = "P(Positive | m > 0)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "B. Positive Pooled Verdict When Minority Harmed",
+    subtitle = "P(Trial declares Positive) when m > 0;\nzero at m = 0 (neutral minority effect)",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+
+p_str + p_harm
+```
+
+### Key Quantitative Benchmarks for Design (a)
+
+```{r table-a-highlights}
+ex_5_2  <- filter(freq_summary, p_min == 0.05, harm_mult == 2.0)
+ex_10_2 <- filter(freq_summary, p_min == 0.10, harm_mult == 2.0)
+ex_15_1 <- filter(freq_summary, p_min == 0.15, harm_mult == 1.0)
+ex_40_2 <- filter(freq_summary, p_min == 0.40, harm_mult == 2.0)
+ex_49_2 <- filter(freq_summary, p_min == 0.49, harm_mult == 2.0)
+
+freq_summary |>
+  filter(p_min %in% c(0.05, 0.10, 0.20, 0.40), harm_mult %in% c(0.0, 1.0, 2.0)) |>
+  transmute(
+    `Minority %` = percent(p_min, accuracy = 1),
+    `Minority Effect` = paste0("-", harm_mult, "x (OR=", sprintf("%.2f", or_min), ")"),
+    `Positive (95% MC CI)` = sprintf("%.1f%% (%.1f-%.1f%%)", 100 * prob_positive, 100 * pos_ci_lo, 100 * pos_ci_hi),
+    `Indeterminate` = prob_indeterminate,
+    `Negative` = prob_negative,
+    `Median -log10(p)` = median_neg_log10_p,
+    `Excess / 1k Minority*` = exp_excess_deaths_per_1k_min,
+    `Excess / 1k All-Comers*` = exp_excess_deaths_per_1k_all,
+    `Net Deaths / 1k All*` = exp_net_deaths_per_1k_all
+  ) |>
+  gt() |>
+  fmt_percent(columns = c(`Indeterminate`, `Negative`), decimals = 1) |>
+  fmt_number(columns = `Median -log10(p)`, decimals = 2) |>
+  fmt_number(columns = c(`Excess / 1k Minority*`, `Excess / 1k All-Comers*`, `Net Deaths / 1k All*`), decimals = 1) |>
+  tab_header(
+    title = "Design (a) Frequentist Fixed Trial — Representative Benchmarks (R = 1,000)",
+    subtitle = "*Policy-conditional projections assuming universal adoption after a Positive trial and usual care otherwise"
+  )
+```
+
+All key numbers computed directly from the 99,000 saved trials:
+
+- At **5% minority share and $-2\times$ harm**, Design (a) declares a Positive pooled result in **`r percent(ex_5_2$prob_positive, accuracy = 0.1)`** of trials (95% MC CI: `r percent(ex_5_2$pos_ci_lo, accuracy = 0.1)`–`r percent(ex_5_2$pos_ci_hi, accuracy = 0.1)`), projecting **`r sprintf("%.1f", ex_5_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 future minority candidates under universal adoption.
+- At **10% minority share and $-2\times$ harm**, Design (a) declares Positive in **`r percent(ex_10_2$prob_positive, accuracy = 0.1)`** of trials—projecting **`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 minority candidates (**`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_all)`** per 1,000 all-comers), even while net all-comer mortality decreases by **`r sprintf("%.1f", abs(ex_10_2$exp_net_deaths_per_1k_all))`** deaths per 1,000 due to majority survival gains.
+- At **40% minority share and $-2\times$ harm**, Positive declarations drop to **`r percent(ex_40_2$prob_positive, accuracy = 0.1)`**, while pooled Negative declarations reach **`r percent(ex_40_2$prob_negative, accuracy = 0.1)`** (rising to **`r percent(ex_49_2$prob_negative, accuracy = 0.1)`** at 49% minority share).
+
+## 2.5 Saving Outputs for Downstream Chapters
+
+```{r save-a}
+saveRDS(
+  list(
+    design     = "a) Frequentist Fixed",
+    summary    = freq_summary,
+    trials     = freq_trials,
+    validation = mle_validation
+  ),
+  "data/02_frequentist_results.rds"
+)
+cat(sprintf("Saved data/02_frequentist_results.rds (%.2f MB)\n",
+            file.size("data/02_frequentist_results.rds") / (1024^2)))
+```
+
+Next, **[Chapter 3](03-design-b-bayesian-fixed.qmd)** fits a live **`brms` + CmdStan** Bayesian proportional odds model to the exact same 1:1 cohorts, validates our centered-arm Laplace solver directly against real HMC/NUTS at the decision boundaries, and runs the 99,000-trial Bayesian fixed-sample sweep.

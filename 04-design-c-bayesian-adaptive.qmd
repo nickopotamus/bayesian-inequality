@@ -1,0 +1,409 @@
+---
+title: "4. Design (c): Adaptive Bayesian Trial (Response-Adaptive Randomization)"
+subtitle: "4-Block Thompson Allocation Without Early Stopping, Full Look Archive & Live `brms` Verification"
+---
+
+::: {.pipeline-box}
+**Pipeline Role:** *Chapter 4 of 6 — Design (c)*  
+**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`, `data/03_bayesian_fixed_results.rds`, `data/03_brms_template.rds`  
+**Outputs:** `data/04_bayesian_adaptive_results.rds` — Complete 396,000-row interim look archive (`looks`), 99,000 final trial records, 99 scenario summaries, paired contrasts vs. Design (b), and imbalanced-look `brms` HMC validation (fed into Chapters 5 and 6)
+:::
+
+## 4.1 Statistical Design: Isolating Response-Adaptive Randomization (RAR)
+
+To separate the two major mechanisms of adaptive Bayesian trials—**adaptive allocation** versus **early stopping**—Design (c) implements **Bayesian Response-Adaptive Randomization (RAR)** while recruiting to the full $N = 1{,}040$ target. *(Note: the real PANTHER platform uses fixed allocation within prospectively separated inflammatory phenotypes rather than unstratified all-comer RAR; evaluating RAR here tests how adaptive allocation behaves when a subgroup is hidden.)*
+
+### Sequential 4-Block Updating Rule
+
+Enrollment proceeds in **4 equal blocks of 260 patients** ($n = 260, 520, 780, 1{,}040$), assuming outcomes from each completed block are available before randomizing the next block (omitting 28-day follow-up lag):
+
+1. **Burn-in Block 1 ($n = 1\dots 260$):** Fixed 1:1 allocation ($\pi_1 = 0.50$).
+2. **Interim Updates ($k = 1, 2, 3$ at $n = 260, 520, 780$):** Fit the centered-arm Bayesian cumulative logit model ($\beta \sim \mathcal{N}(0, 0.75^2)$) to all cumulative data $1:(260k)$ to compute $q_k = \Pr(\text{OR} > 1 \mid y_{1:k})$.
+3. **Power-Transformed Thompson Sampling:** Assign incoming patients in block $k + 1$ to active treatment with probability:
+   $$\pi_{k+1} = \text{clip}\!\left(\frac{q_k^{0.5}}{q_k^{0.5} + (1 - q_k)^{0.5}},\; 0.20,\; 0.80\right)$$
+   - The $[0.20, 0.80]$ bounds apply to **future blocks individually**. Because Block 1 is fixed at 50%, even pinning Blocks 2–4 at 80% yields a theoretical whole-trial average allocation ceiling of $0.25 \times 0.50 + 0.75 \times 0.80 = \mathbf{72.5\%}$ (individual realized minority shares can slightly exceed this by binomial sampling chance).
+   - Note that clipping prevents severe variance blow-up, though clipping alone does *not* protect against temporal outcome drift (no time trend is simulated here).
+4. **Final Decision ($N = 1{,}040$):** Identical Bayesian threshold as Design (b) ($\Pr(\text{OR} > 1) > 0.975$ Positive; $\Pr(\text{OR} < 1) > 0.975$ Negative; else Indeterminate).
+
+## 4.2 Running the 396,000-Look Sequential RAR Sweep First
+
+To guarantee that our single-trial case study and Chapter 5 early stopping replay the **exact** archived adaptive trajectories (with zero divergence between case study and sweep), we first execute and archive all 99 scenarios $\times$ 1,000 replicates $\times$ 4 looks = **396,000 interim look records**.
+
+```{r setup}
+source("R/panther_helpers.R")
+library(brms)
+library(ggdist)
+library(posterior)
+library(gt)
+
+configure_cmdstan_brms()
+
+config        <- readRDS("data/01_config.rds")
+crn_pool      <- readRDS("data/01_crn_pool.rds")
+bfixed_res    <- readRDS("data/03_bayesian_fixed_results.rds")
+brms_template <- readRDS("data/03_brms_template.rds")
+
+scenario_grid <- config$scenario_grid
+cancel_curve  <- config$cancel_curve
+```
+
+```{r run-design-c}
+t0 <- proc.time()
+n_workers <- min(6L, max(1L, parallel::detectCores() - 1L))
+
+rar_look_list <- parallel::mclapply(
+  seq_len(nrow(scenario_grid)),
+  function(i) {
+    sc <- scenario_grid[i, ]
+    simulate_scenario_paths(
+      crn_pool, config,
+      p_min = sc$p_min, harm_mult = sc$harm_mult,
+      adaptive = TRUE, bayesian = TRUE
+    ) |>
+      mutate(scenario_id = sc$scenario_id, p_min = sc$p_min, harm_mult = sc$harm_mult, .before = 1)
+  },
+  mc.cores = n_workers,
+  mc.set.seed = FALSE
+)
+stopifnot(!any(vapply(rar_look_list, inherits, logical(1), "try-error")))
+
+rar_looks <- bind_rows(rar_look_list)
+stopifnot(
+  nrow(rar_looks) == nrow(scenario_grid) * config$n_reps * length(config$block_sizes),
+  all(is.finite(rar_looks$beta)),
+  all(rar_looks$se > 0),
+  all(rar_looks$max_score < 1e-6)
+)
+
+thr <- config$bayes_final_thr
+
+# Extract final Look 4 records for Design (c) operating characteristics
+rar_trials <- rar_looks |>
+  filter(look == length(config$block_sizes)) |>
+  left_join(
+    scenario_grid |> select(scenario_id, beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),
+    by = "scenario_id"
+  ) |>
+  mutate(
+    or_map          = exp(beta),
+    cert_strength   = pmax(prob_gt_1, prob_lt_1),
+    covers_proj     = abs(beta - beta_all_proj) <= qnorm(0.975) * se,
+    decision        = case_when(
+      prob_gt_1 > thr ~ "Positive",
+      prob_lt_1 > thr ~ "Negative",
+      TRUE            ~ "Indeterminate"
+    ),
+    pos_when_harmed = as.integer(decision == "Positive" & harm_mult > 0)
+  )
+
+elapsed_c <- (proc.time() - t0)[["elapsed"]]
+cat(sprintf(
+  "Design (c) completed %s trials (%s sequential looks) in %.1f sec (max |score| = %.2e).\n",
+  comma(nrow(rar_trials)), comma(nrow(rar_looks)), elapsed_c, max(rar_looks$max_score)
+))
+
+rar_summary <- rar_trials |>
+  group_by(scenario_id, p_min, harm_mult) |>
+  summarise(
+    design               = "c) Bayesian Adaptive (RAR)",
+    n_reps               = n(),
+    pos_count            = sum(decision == "Positive"),
+    prob_positive        = mean(decision == "Positive"),
+    prob_indeterminate   = mean(decision == "Indeterminate"),
+    prob_negative        = mean(decision == "Negative"),
+    prob_pos_when_harmed = mean(pos_when_harmed),
+    positive_mcse        = sqrt(prob_positive * (1 - prob_positive) / n()),
+    geom_mean_or         = exp(mean(beta)),
+    bias_log_or          = mean(beta - beta_all_proj),
+    coverage_95          = mean(covers_proj),
+    mean_prob_gt_1       = mean(prob_gt_1),
+    median_prob_gt_1     = median(prob_gt_1),
+    mean_cert_strength   = mean(cert_strength),
+    mean_n_enrolled      = mean(n_enrolled),
+    mean_trt_share       = mean(trt_share),
+    mean_n_min_trt       = mean(n_min_trt),
+    mean_min_trt_share   = mean(min_trt_share, na.rm = TRUE),
+    max_score            = max(max_score),
+    .groups = "drop"
+  ) |>
+  mutate(
+    pos_ci_lo = ifelse(pos_count == 0, 0, qbeta(0.025, pos_count, n_reps - pos_count + 1)),
+    pos_ci_hi = ifelse(pos_count == n_reps, 1, qbeta(0.975, pos_count + 1, n_reps - pos_count))
+  ) |>
+  left_join(
+    scenario_grid |> select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax,
+                            beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),
+    by = "scenario_id"
+  ) |>
+  mutate(
+    exp_excess_deaths_per_1k_min = prob_pos_when_harmed * delta_mort_min * 1000,
+    exp_excess_deaths_per_1k_all = p_min * exp_excess_deaths_per_1k_min,
+    exp_net_deaths_per_1k_all    = prob_positive * delta_mort_all * 1000,
+    exp_in_trial_excess_deaths   = mean_n_min_trt * delta_mort_min
+  )
+```
+
+## 4.3 Live `brms` HMC Replay of One Adaptive Trial & Imbalanced-Look Validation
+
+Below we replay the **exact archived trajectory** of replicate 7 at `p_min = 15%, harm_mult = 2.0`, fitting **live 4-chain `brms` HMC/NUTS** to the exact cumulative counts at Looks 1–4 so we can see how the Stan posterior evolves as RAR shifts enrollment onto the active drug!
+
+```{r case-study-rar-brms, fig.width=10.5, fig.height=5.0}
+cs_rows <- rar_looks |>
+  filter(p_min == 0.15, harm_mult == 2.0, rep == 7L) |>
+  arrange(look)
+
+cs_brms <- map(seq_len(nrow(cs_rows)), function(k) {
+  row <- cs_rows[k, ]
+  n0  <- as.numeric(row[1, paste0("n0_", 1:7)])
+  n1  <- as.numeric(row[1, paste0("n1_", 1:7)])
+  df  <- counts_to_trial_df(n0, n1, config$band_labels)
+  hmc <- fit_brms_po(
+    df, template_fit = brms_template,
+    prior_sd_beta = config$prior_sd_beta, prior_sd_tau = config$prior_sd_tau,
+    futility_or = config$early_fut_or,
+    chains = 4L, iter = 2000L, warmup = 1000L, seed = 4100L + k
+  )
+  list(
+    draws = tibble(
+      look_lab = factor(
+        sprintf("Look %d (n = %d)\nBlock alloc: %.0f%% trt", row$look, row$n_enrolled, 100 * row$pi_used),
+        levels = sprintf("Look %d (n = %d)\nBlock alloc: %.0f%% trt", cs_rows$look, cs_rows$n_enrolled, 100 * cs_rows$pi_used)
+      ),
+      or_draw = exp(hmc$draws_beta)
+    ),
+    meta = hmc$summary |> mutate(
+      look = row$look, n_enrolled = row$n_enrolled, pi_used = row$pi_used,
+      n_min_trt = row$n_min_trt, lap_prob_gt_1 = row$prob_gt_1
+    )
+  )
+})
+
+cs_draws <- map_dfr(cs_brms, "draws")
+cs_meta  <- map_dfr(cs_brms, "meta")
+
+p_cs_post <- ggplot(cs_draws, aes(x = or_draw, y = fct_rev(look_lab), fill = after_stat(x > 1))) +
+  stat_halfeye(.width = c(0.50, 0.95), slab_alpha = 0.78, point_interval = median_qi) +
+  geom_vline(xintercept = 1.0, linetype = "dashed", color = "#0f172a") +
+  scale_fill_manual(values = c("FALSE" = "#ef4444", "TRUE" = "#16a34a"), guide = "none") +
+  coord_cartesian(xlim = c(0.65, 1.90)) +
+  labs(
+    title = "A. Live brms HMC Posterior Evolution",
+    subtitle = "Replicate 7 (15% minority, -2x harm);\nexact archived counts at Looks 1-4",
+    x = "All-Comer Proportional Odds Ratio",
+    y = NULL
+  ) +
+  theme_panther()
+
+p_cs_alloc <- ggplot(cs_meta, aes(x = look, y = pi_used)) +
+  geom_hline(yintercept = 0.50, linetype = "dotted", color = "#64748b") +
+  geom_line(color = "#ea580c", linewidth = 1.2) +
+  geom_point(color = "#ea580c", size = 3.5) +
+  geom_text(aes(label = sprintf("%.0f%%\n(P>1: %.0f%%)", 100 * pi_used, 100 * prob_gt_1)),
+            vjust = -0.65, fontface = "bold", size = 2.8, color = "#9a3412") +
+  scale_x_continuous(breaks = 1:4, labels = paste0("Block ", 1:4, "\n(n=", config$interim_n, ")"),
+                     expand = expansion(mult = c(0.16, 0.16))) +
+  scale_y_continuous(limits = c(0.15, 0.98), labels = percent_format()) +
+  labs(
+    title = "B. Block-by-Block Adaptive Allocation",
+    subtitle = "Minority participants share this\nrising pooled treatment probability",
+    x = NULL,
+    y = "Active-Arm Allocation (pi)"
+  ) +
+  theme_panther()
+
+p_cs_post + p_cs_alloc + plot_layout(widths = c(1.2, 1))
+```
+
+### Boundary Validation of Imbalanced Adaptive Looks Against Live `brms` HMC
+
+Under RAR, treatment allocation becomes heavily skewed (up to ~70–75% active) and Look 1 has only $n = 260$ patients. We deliberately select the borderline look closest to each stopping/decision threshold across Looks 1–4 and verify Laplace against 16,000-draw `brms` HMC/NUTS:
+
+```{r validate-c-brms}
+rar_val_specs <- tibble(
+  look_target  = c(1L, 2L, 3L, 4L),
+  tail_col     = c("prob_gt_1", "prob_gt_fut", "prob_gt_1", "prob_gt_1"),
+  boundary     = c(0.990, 0.050, 0.010, 0.975),
+  desc         = c("Look 1 (n=260): Efficacy 0.99",
+                   "Look 2 (n=520): Futility 0.05",
+                   "Look 3 (n=780): Harm 0.01",
+                   "Look 4 (n=1,040): Final 0.975")
+)
+
+rar_brms_val <- pmap_dfr(rar_val_specs, function(look_target, tail_col, boundary, desc) {
+  sub <- rar_looks |> filter(look == look_target)
+  idx <- which.min(abs(sub[[tail_col]] - boundary))
+  row <- sub[idx, ]
+  n0  <- as.numeric(row[1, paste0("n0_", 1:7)])
+  n1  <- as.numeric(row[1, paste0("n1_", 1:7)])
+  df  <- counts_to_trial_df(n0, n1, config$band_labels)
+
+  hmc <- fit_brms_po(
+    df, template_fit = brms_template,
+    prior_sd_beta = config$prior_sd_beta, prior_sd_tau = config$prior_sd_tau,
+    futility_or = config$early_fut_or,
+    chains = 4L, iter = 5000L, warmup = 1000L, seed = 4500L + look_target
+  )
+
+  lap_tail <- row[[tail_col]]
+  hmc_tail <- if (tail_col == "prob_gt_1") hmc$summary$prob_gt_1 else hmc$summary$prob_gt_fut
+  tibble(
+    Check = desc,
+    `Active Share` = percent(row$trt_share, accuracy = 0.1),
+    `Laplace Tail` = lap_tail,
+    `brms HMC Tail` = hmc_tail,
+    `|Diff|` = abs(lap_tail - hmc_tail),
+    `R-hat` = hmc$summary$rhat,
+    `Same Side` = (lap_tail > boundary) == (hmc_tail > boundary)
+  )
+})
+
+rar_brms_val |>
+  gt() |>
+  fmt_number(columns = c(`Laplace Tail`, `brms HMC Tail`, `|Diff|`, `R-hat`), decimals = 4) |>
+  tab_header(
+    title = "Imbalanced Adaptive-Look Validation: Laplace vs. Live brms HMC (16,000 Draws)",
+    subtitle = sprintf("Max absolute discrepancy across Looks 1-4 (including skewed RAR shares): %.4f", max(rar_brms_val$`|Diff|`))
+  )
+```
+
+## 4.4 Visualizing Design (c): Outcomes, Decision Strength & The RAR Exposure Paradox
+
+```{r plot-c-outcomes, fig.width=10.5, fig.height=4.8}
+rar_long <- rar_summary |>
+  select(p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,
+         Positive = prob_positive, Indeterminate = prob_indeterminate, Negative = prob_negative) |>
+  pivot_longer(cols = c(Positive, Indeterminate, Negative), names_to = "outcome", values_to = "prob") |>
+  mutate(outcome = factor(outcome, levels = c("Positive", "Indeterminate", "Negative")))
+
+ggplot(rar_long) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob),
+            color = "white", linewidth = 0.2) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  facet_wrap(~ outcome) +
+  scale_fill_viridis_c(
+    option = "mako", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1), name = "Decision Frequency (R = 1,000)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "Design (c) Bayesian Adaptive (RAR) Trial: All-Comer Decision Frequencies",
+    subtitle = "N = 1,040 with 4-block Thompson RAR (block bounds 20%-80%, no early stopping)",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+```
+
+```{r plot-c-harm-paradox, fig.width=10.5, fig.height=5.2}
+# Paired contrast vs. Design (b)
+paired_cb <- tibble(
+  scenario_id = rar_trials$scenario_id,
+  p_min       = rar_trials$p_min,
+  harm_mult   = rar_trials$harm_mult,
+  diff_pos    = as.integer(rar_trials$decision == "Positive") -
+                as.integer(bfixed_res$trials$decision == "Positive"),
+  diff_exp    = rar_trials$n_min_trt - bfixed_res$trials$n_min_trt
+) |>
+  group_by(scenario_id, p_min, harm_mult) |>
+  summarise(
+    diff_pp       = 100 * mean(diff_pos),
+    paired_mcse   = 100 * sd(diff_pos) / sqrt(n()),
+    exp_diff      = mean(diff_exp),
+    .groups = "drop"
+  )
+
+harm_cells_c <- rar_summary |> filter(harm_mult > 0)
+min_share_lo <- min(harm_cells_c$mean_min_trt_share)
+min_share_hi <- max(harm_cells_c$mean_min_trt_share)
+
+lab_c_harm <- rar_summary |>
+  filter(harm_mult > 0, p_min %in% c(0.05, 0.15, 0.25, 0.35, 0.45), harm_mult %in% c(0.5, 1.0, 1.5, 2.0))
+
+p_c_harm <- ggplot(rar_summary) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob_pos_when_harmed),
+            color = "white", linewidth = 0.2) +
+  geom_text(
+    data = lab_c_harm,
+    aes(x = p_min, y = harm_mult, label = percent(prob_pos_when_harmed, accuracy = 1),
+        color = prob_pos_when_harmed > 0.42),
+    fontface = "bold", size = 2.9, show.legend = FALSE
+  ) +
+  scale_color_manual(values = c("FALSE" = "#0f172a", "TRUE" = "white")) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  scale_fill_viridis_c(
+    option = "inferno", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1),
+    name = "P(Positive | m > 0)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "A. Positive Verdict When Minority Harmed",
+    subtitle = sprintf("RAR variance penalty shifts positives by %.1f to %+.1f pp vs. Design (b)",
+                       min(paired_cb$diff_pp), max(paired_cb$diff_pp)),
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+
+lab_c_alloc <- rar_summary |>
+  filter(p_min %in% c(0.05, 0.15, 0.25, 0.35, 0.45), harm_mult %in% c(0.5, 1.0, 1.5, 2.0))
+
+p_c_alloc <- ggplot(rar_summary) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = mean_min_trt_share),
+            color = "white", linewidth = 0.2) +
+  geom_text(
+    data = lab_c_alloc,
+    aes(x = p_min, y = harm_mult, label = percent(mean_min_trt_share, accuracy = 1)),
+    color = "#0f172a", fontface = "bold", size = 2.9
+  ) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  scale_fill_gradient2(
+    low = "#2563eb", mid = "#f8fafc", high = "#dc2626",
+    midpoint = 0.50, limits = c(0.30, 0.75),
+    labels = percent_format(accuracy = 1),
+    name = "% Minority on Drug"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "B. The RAR Paradox: Minority on Active Arm",
+    subtitle = sprintf("Fixed 1:1 is 50%%; RAR spans %.1f%% to %.1f%% across harmful cells",
+                       100 * min_share_lo, 100 * min_share_hi),
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+
+p_c_harm + p_c_alloc
+```
+
+Notice the exact, data-computed RAR trade-off:
+
+- **In-trial minority exposure spans `r percent(min_share_lo, accuracy = 0.1)` to `r percent(min_share_hi, accuracy = 0.1)` across harmful cells**: whenever the majority pulls the pooled posterior above 50%, RAR assigns up to **~`r percent(min_share_hi, accuracy = 0.1)`** of enrolled minority participants to the harmful drug (increasing exposure by up to **`r sprintf("+%.1f", max(paired_cb$exp_diff))`** minority patients per trial over fixed 1:1), while only dropping below 50% in the upper-right region where the pooled signal turns negative!
+- **Variance penalty lowers positive declarations slightly:** Skewed allocation increases estimation variance, reducing positive decisions by **`r sprintf("%.1f", min(paired_cb$diff_pp))` pp** at peak (e.g., at 15% minority and $-2\times$ harm: **`r sprintf("%+.1f pp", filter(paired_cb, p_min == 0.15, harm_mult == 2.0)$diff_pp)`**, paired MCSE **`r sprintf("%.2f pp", filter(paired_cb, p_min == 0.15, harm_mult == 2.0)$paired_mcse)`**).
+- **Empirical 95% coverage under adaptive imbalance:** Across the 99 grid cells, nominal 95% credible interval coverage of the balanced population projection ranges from **`r percent(min(rar_summary$coverage_95), accuracy = 0.1)` to `r percent(max(rar_summary$coverage_95), accuracy = 0.1)`** (median **`r percent(median(rar_summary$coverage_95), accuracy = 0.1)`**).
+
+## 4.5 Saving Outputs for Chapters 5 & 6
+
+```{r save-c}
+saveRDS(
+  list(
+    design     = "c) Bayesian Adaptive (RAR)",
+    summary    = rar_summary,
+    trials     = rar_trials,
+    looks      = rar_looks,
+    paired_cb  = paired_cb,
+    validation = rar_brms_val
+  ),
+  "data/04_bayesian_adaptive_results.rds"
+)
+cat(sprintf("Saved data/04_bayesian_adaptive_results.rds (%.2f MB, includes all %s interim looks)\n",
+            file.size("data/04_bayesian_adaptive_results.rds") / (1024^2), comma(nrow(rar_looks))))
+```
+
+Next, **[Chapter 5](05-design-d-bayesian-early-stopping.qmd)** applies sequential early stopping rules directly to these exact archived `rar_looks` paths, calibrates Type I error cleanly on 20,000 independent null cohorts, and compares **both** calibrated and uncalibrated Bayesian stopping!

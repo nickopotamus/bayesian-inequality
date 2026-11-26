@@ -1,0 +1,54 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - .nojekyll
+  render:
+    - index.qmd
+    - 01-panther-dgp-and-grid.qmd
+    - 02-design-a-frequentist.qmd
+    - 03-design-b-bayesian-fixed.qmd
+    - 04-design-c-bayesian-adaptive.qmd
+    - 05-design-d-bayesian-early-stopping.qmd
+    - 06-synthesis-and-comparison.qmd
+
+website:
+  title: "Minority Harm in Clinical Trials (v2)"
+  description: "Frequentist, Bayesian (brms/Stan), and Adaptive Designs Anchored to PANTHER"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: 01-panther-dgp-and-grid.qmd
+        text: "1. PANTHER & DGP"
+      - href: 02-design-a-frequentist.qmd
+        text: "2. Frequentist"
+      - href: 03-design-b-bayesian-fixed.qmd
+        text: "3. Bayesian Fixed"
+      - href: 04-design-c-bayesian-adaptive.qmd
+        text: "4. Bayesian RAR"
+      - href: 05-design-d-bayesian-early-stopping.qmd
+        text: "5. Early Stopping"
+      - href: 06-synthesis-and-comparison.qmd
+        text: "6. Synthesis"
+  page-navigation: true
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-depth: 3
+    code-fold: show
+    code-tools: true
+    df-print: paged
+    fig-width: 10
+    fig-height: 5.5
+    fig-dpi: 180
+    self-contained: false
+
+execute:
+  freeze: false
+  cache: false
+  warning: false
+  message: false

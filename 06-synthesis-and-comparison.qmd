@@ -1,0 +1,565 @@
+---
+title: "6. Synthesis, Head-to-Head Comparison & Measured-Subgroup Comparators"
+subtitle: "Comparing All Four All-Comer Designs—and Quantifying What Subgroup-Aware Modeling Actually Buys"
+---
+
+::: {.pipeline-box}
+**Pipeline Role:** *Chapter 6 of 6 — Final Synthesis*  
+**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`, `data/02_frequentist_results.rds`, `data/03_bayesian_fixed_results.rds`, `data/04_bayesian_adaptive_results.rds`, `data/05_bayesian_early_stop_results.rds`  
+**Outputs:** `data/06_comparison_summary.rds` — Master 396-row summary, 297 paired contrasts with MCSEs, stopping-vs-calibration decomposition, empirical coverage audit, measured-subgroup comparator tables, and MD5 provenance hashes
+:::
+
+## 6.1 Merging & Auditing All Four Simulation Pipelines
+
+We load all four completed trial endpoints (396,000 matched clinical trials across 99 scenarios $\times$ 1,000 replicates) and run strict cross-design integrity assertions before synthesizing results.
+
+```{r setup}
+source("R/panther_helpers.R")
+library(brms)
+library(ggdist)
+library(posterior)
+library(gt)
+
+configure_cmdstan_brms()
+
+config   <- readRDS("data/01_config.rds")
+crn_pool <- readRDS("data/01_crn_pool.rds")
+res_a    <- readRDS("data/02_frequentist_results.rds")
+res_b    <- readRDS("data/03_bayesian_fixed_results.rds")
+res_c    <- readRDS("data/04_bayesian_adaptive_results.rds")
+res_d    <- readRDS("data/05_bayesian_early_stop_results.rds")
+
+cancel_curve  <- config$cancel_curve
+design_levels <- names(design_colors)
+
+# Cross-design audit checks on matched replicate sequences
+ta <- arrange(res_a$trials, scenario_id, rep)
+tb <- arrange(res_b$trials, scenario_id, rep)
+tc <- arrange(res_c$trials, scenario_id, rep)
+td <- arrange(res_d$trials, scenario_id, rep)
+td0 <- arrange(res_d$uncalibrated_trials, scenario_id, rep)
+
+stopifnot(
+  identical(ta[c("scenario_id", "rep")], tb[c("scenario_id", "rep")]),
+  identical(ta[c("scenario_id", "rep")], tc[c("scenario_id", "rep")]),
+  identical(ta[c("scenario_id", "rep")], td[c("scenario_id", "rep")]),
+  identical(ta$n_min_trt, tb$n_min_trt),
+  all(td$n_min_trt <= tc$n_min_trt),
+  all(abs(td$beta[td$stopped_early == 0] - tc$beta[td$stopped_early == 0]) < 1e-12)
+)
+
+all_summary <- bind_rows(
+  res_a$summary |> mutate(dir_score = mean_dir_strength),
+  res_b$summary |> mutate(dir_score = mean_prob_gt_1),
+  res_c$summary |> mutate(dir_score = mean_prob_gt_1),
+  res_d$summary |> mutate(dir_score = mean_prob_gt_1)
+) |>
+  mutate(design = factor(design, levels = design_levels))
+```
+
+## 6.2 Master Comparison 1: All-Comer Trial Outcomes Across All Four Designs
+
+```{r plot-master-outcomes, fig.width=10.4, fig.height=9.8}
+outcomes_long <- all_summary |>
+  select(design, p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,
+         Positive = prob_positive,
+         Indeterminate = prob_indeterminate,
+         Negative = prob_negative) |>
+  pivot_longer(cols = c(Positive, Indeterminate, Negative), names_to = "outcome", values_to = "prob") |>
+  mutate(outcome = factor(outcome, levels = c("Positive", "Indeterminate", "Negative")))
+
+ggplot(outcomes_long) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob),
+            color = "white", linewidth = 0.18) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.7) +
+  facet_grid(design ~ outcome, labeller = labeller(design = label_wrap_gen(width = 16))) +
+  scale_fill_viridis_c(
+    option = "mako", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1), name = "Decision Frequency (R = 1,000)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "All-Comer Trial Outcomes Across Four Methodologies (396,000 Simulated Trials)",
+    subtitle = "PANTHER-anchored simplified model (N_max = 1,040, majority OR = 1.40); dashed curve = exact zero balanced pooled OR",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect Multiplier"
+  ) +
+  theme_panther(base_size = 10.5)
+```
+
+## 6.3 Master Comparison 2: Directional Strength of All-Comer Decision
+
+Here we compare the average directional evidentiary score across repeated trials: $\Phi(z) = 1 - p_{\text{one-sided, benefit}}$ for Frequentist Design (a), and $\Pr(\text{OR} > 1 \mid y)$ for Bayesian Designs (b)–(d). Although these sit on the same $[0, 1]$ numerical scale, they carry distinct inferential meanings (frequentist tail score vs. Bayesian posterior probability) and summarize repeated-trial averages rather than individual patient response probabilities.
+
+```{r plot-master-strength, fig.width=10.2, fig.height=6.6}
+ggplot(all_summary) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = dir_score),
+            color = "white", linewidth = 0.18) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.75) +
+  facet_wrap(~ design, nrow = 2) +
+  scale_fill_gradient2(
+    low = "#b2182b", mid = "#f8fafc", high = "#1b7837",
+    midpoint = 0.50, limits = c(0, 1),
+    labels = percent_format(accuracy = 1),
+    name = "Mean Directional Score\n[Phi(z) or P(OR > 1)]"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "Mean Directional Evidence Score Across All Four Designs",
+    subtitle = "Green: repeated-trial evidence favors pooled OR > 1 | Red: favors pooled OR < 1 (distinct from threshold crossing rate)",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect Multiplier"
+  ) +
+  theme_panther()
+```
+
+## 6.4 Master Comparison 3: Positive-Decision Risk When Minority Is Harmed & Decomposed Contrasts
+
+```{r plot-harm-grid, fig.width=10.2, fig.height=6.6}
+lab_all_harm <- all_summary |>
+  filter(harm_mult > 0, p_min %in% c(0.05, 0.15, 0.25, 0.35, 0.45), harm_mult %in% c(0.5, 1.0, 1.5, 2.0))
+
+sub_le20_m2 <- all_summary |> filter(p_min <= 0.20, harm_mult == 2.0)
+
+ggplot(all_summary) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob_pos_when_harmed),
+            color = "white", linewidth = 0.18) +
+  geom_text(
+    data = lab_all_harm,
+    aes(x = p_min, y = harm_mult, label = percent(prob_pos_when_harmed, accuracy = 1),
+        color = prob_pos_when_harmed > 0.42),
+    fontface = "bold", size = 2.7, show.legend = FALSE
+  ) +
+  scale_color_manual(values = c("FALSE" = "#0f172a", "TRUE" = "white")) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.75) +
+  facet_wrap(~ design, nrow = 2) +
+  scale_fill_viridis_c(
+    option = "inferno", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1),
+    name = "P(Positive | m > 0)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "Probability of a Positive Pooled Verdict When the Minority Is Harmed: P(Positive | m > 0)",
+    subtitle = sprintf("For <=20%% minority at -2x harm, positive verdicts span %.1f%% to %.1f%% across all four designs!",
+                       100 * min(sub_le20_m2$prob_positive), 100 * max(sub_le20_m2$prob_positive)),
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect Multiplier"
+  ) +
+  theme_panther()
+```
+
+### Decomposing Every Step: `(b)-(a)`, `(c)-(b)`, Adding Stopping Alone, and Recalibrating Boundaries
+
+*Visualization choice:* Showing **four paired contrast panels** cleanly untangles a crucial nuance that single-step `D - C` contrasts hide: adding uncalibrated sequential stopping (`d0 - c`, Panel 3, pale red) slightly **increases** positive rates everywhere due to repeated interim looks, whereas tightening benefit boundaries for 2.5% null control (`d - d0`, Panel 4, blue) reduces positive rates back down!
+
+```{r plot-decomposed-contrasts, fig.width=10.6, fig.height=6.2}
+compute_paired <- function(before, after, label) {
+  tibble(
+    scenario_id = before$scenario_id,
+    p_min       = before$p_min,
+    harm_mult   = before$harm_mult,
+    d_pos       = as.integer(after$decision == "Positive") - as.integer(before$decision == "Positive"),
+    d_exp       = after$n_min_trt - before$n_min_trt
+  ) |>
+    group_by(scenario_id, p_min, harm_mult) |>
+    summarise(
+      contrast      = label,
+      gained        = sum(d_pos == 1),
+      lost          = sum(d_pos == -1),
+      difference_pp = 100 * mean(d_pos),
+      mcse_pp       = 100 * sd(d_pos) / sqrt(n()),
+      exposure_diff = mean(d_exp),
+      exposure_mcse = sd(d_exp) / sqrt(n()),
+      .groups = "drop"
+    )
+}
+
+paired_contrasts <- bind_rows(
+  compute_paired(ta,  tb,  "1. Bayesian vs. Freq: (b) - (a)"),
+  compute_paired(tb,  tc,  "2. Adding RAR: (c) - (b)"),
+  compute_paired(tc,  td0, "3a. Adding Uncalibrated Stopping: (d0) - (c)"),
+  compute_paired(td0, td,  "3b. Alpha Calibration Shift: (d) - (d0)"),
+  compute_paired(tc,  td,  "3. Net Early Stopping: (d) - (c)")
+)
+
+plot_contrasts <- paired_contrasts |>
+  filter(contrast != "3. Net Early Stopping: (d) - (c)") |>
+  mutate(contrast = factor(contrast, levels = c(
+    "1. Bayesian vs. Freq: (b) - (a)",
+    "2. Adding RAR: (c) - (b)",
+    "3a. Adding Uncalibrated Stopping: (d0) - (c)",
+    "3b. Alpha Calibration Shift: (d) - (d0)"
+  ))) |>
+  left_join(config$scenario_grid |> select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax), by = "scenario_id")
+
+ggplot(plot_contrasts) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = difference_pp / 100),
+            color = "white", linewidth = 0.18) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.7) +
+  facet_wrap(~ contrast, nrow = 2) +
+  scale_fill_gradient2(
+    low = "#1d4ed8", mid = "#f8fafc", high = "#dc2626",
+    midpoint = 0, limits = c(-0.12, 0.12), oob = squish,
+    labels = function(x) paste0(ifelse(x > 0, "+", ""), percent(x, accuracy = 1)),
+    name = "Paired Change in P(Positive)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "Step-by-Step Paired Decomposition of Positive-Decision Changes (Matched 1,000 CRN Cohorts)",
+    subtitle = "Blue = fewer positive decisions | Red = more positive decisions; separates repeated-look inflation (3a) from boundary calibration (3b)",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+```
+
+```{r table-contrasts-15-2}
+paired_contrasts |>
+  filter(p_min == 0.15, harm_mult == 2.0) |>
+  transmute(
+    Comparison = contrast,
+    `Trials Gained Pos` = gained,
+    `Trials Lost Pos` = lost,
+    `Net Change (pp)` = difference_pp,
+    `Paired MCSE (pp)` = mcse_pp,
+    `In-Trial Exposure Change (patients)` = exposure_diff
+  ) |>
+  gt() |>
+  fmt_number(columns = c(`Net Change (pp)`, `Paired MCSE (pp)`, `In-Trial Exposure Change (patients)`), decimals = 2) |>
+  tab_header(
+    title = "Exact Matched-Cohort Decomposition at 15% Minority Share & -2x Harm (R = 1,000)",
+    subtitle = "Notice how adding uncalibrated stopping INCREASES positives, while 2.5% alpha calibration offsets it"
+  )
+```
+
+## 6.5 The Two Faces of Minority Harm & Policy Denominators
+
+```{r plot-slices-two-faces, fig.width=10.5, fig.height=7.6}
+slice_df <- all_summary |>
+  filter(p_min %in% c(0.10, 0.20, 0.30, 0.40)) |>
+  mutate(p_min_lab = factor(
+    paste0(percent(p_min, accuracy = 1), " Minority Share"),
+    levels = c("10% Minority Share", "20% Minority Share", "30% Minority Share", "40% Minority Share")
+  ))
+
+p_post <- ggplot(slice_df, aes(x = harm_mult, y = exp_excess_deaths_per_1k_min, color = design)) +
+  geom_line(linewidth = 1.05) +
+  geom_point(size = 2.0) +
+  facet_wrap(~ p_min_lab, nrow = 1) +
+  scale_color_manual(values = design_colors, name = "Trial Design") +
+  scale_x_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x")) +
+  labs(
+    title = "A. Policy-Conditional Post-Trial Burden: Excess Deaths per 1,000 Future Minority Candidates",
+    subtitle = "Assumes universal uptake after Positive verdict & usual care otherwise (equals 1,000 x P(Pos) x minority mortality shift)",
+    x = "Minority Negative Effect Multiplier",
+    y = "Excess Deaths / 1k Minority"
+  ) +
+  theme_panther()
+
+p_intrial <- ggplot(slice_df |> filter(harm_mult > 0), aes(x = harm_mult, y = mean_n_min_trt, color = design)) +
+  geom_line(linewidth = 1.05) +
+  geom_point(size = 2.0) +
+  facet_wrap(~ p_min_lab, nrow = 1) +
+  scale_color_manual(values = design_colors, name = "Trial Design") +
+  scale_x_continuous(breaks = seq(0.5, 2, by = 0.5), labels = function(x) paste0("-", x, "x")) +
+  labs(
+    title = "B. In-Trial Exposure: Mean Enrolled Minority Participants Assigned to Active Arm",
+    subtitle = "RAR (orange) maximizes exposure; Early Stopping (red) cuts exposure vs. RAR and drops below 1:1 when futility fires",
+    x = "Minority Negative Effect Multiplier",
+    y = "Minority Patients on Drug"
+  ) +
+  theme_panther()
+
+(p_post / p_intrial) + plot_layout(guides = "collect") & theme(legend.position = "bottom")
+```
+
+### Executive Benchmark Table (All Three Denominators + Net Population Deaths)
+
+```{r table-executive}
+exec_tbl <- all_summary |>
+  filter(
+    (p_min == 0.10 & harm_mult == 2.0) |
+    (p_min == 0.20 & harm_mult == 1.0) |
+    (p_min == 0.25 & harm_mult == 2.0) |
+    (p_min == 0.40 & harm_mult == 2.0)
+  ) |>
+  mutate(
+    Scenario = sprintf(
+      "%s minority, -%.1fx harm (Balanced Pooled OR = %.2f)",
+      percent(p_min, accuracy = 1), harm_mult, or_all_proj
+    )
+  ) |>
+  select(
+    Scenario,
+    Design = design,
+    `Positive (95% MC CI)` = prob_positive,
+    pos_ci_lo, pos_ci_hi,
+    `Indet.` = prob_indeterminate,
+    `Neg.` = prob_negative,
+    `Mean N` = mean_n_enrolled,
+    `In-Trial Min. Trt` = mean_n_min_trt,
+    `Excess / 1k Min.` = exp_excess_deaths_per_1k_min,
+    `Min. Excess / 1k All` = exp_excess_deaths_per_1k_all,
+    `Net Deaths / 1k All` = exp_net_deaths_per_1k_all
+  )
+
+exec_tbl |>
+  mutate(`Positive (95% MC CI)` = sprintf("%.1f%% (%.1f-%.1f%%)",
+                                          100 * `Positive (95% MC CI)`, 100 * pos_ci_lo, 100 * pos_ci_hi)) |>
+  select(-pos_ci_lo, -pos_ci_hi) |>
+  gt(groupname_col = "Scenario") |>
+  fmt_percent(columns = c(`Indet.`, `Neg.`), decimals = 1) |>
+  fmt_number(columns = c(`Mean N`, `In-Trial Min. Trt`, `Excess / 1k Min.`,
+                         `Min. Excess / 1k All`, `Net Deaths / 1k All`), decimals = 1) |>
+  tab_header(
+    title = "Executive Comparison Across Designs (a)-(d) with Explicit Mortality Denominators (R = 1,000)",
+    subtitle = "Negative 'Net Deaths / 1k All' means net lives saved overall—which still coexists with large preventable minority mortality"
+  )
+```
+
+### Empirical 95% Interval Coverage & Estimation Bias Audit Across All 99 Cells
+
+```{r table-coverage}
+coverage_tbl <- all_summary |>
+  group_by(Design = design) |>
+  summarise(
+    `Median 95% Coverage`    = median(coverage_95),
+    `Min Cell Coverage`      = min(coverage_95),
+    `Max Cell Coverage`      = max(coverage_95),
+    `Max |Mean Log-OR Bias|` = max(abs(bias_log_or)),
+    .groups = "drop"
+  )
+
+coverage_tbl |>
+  gt() |>
+  fmt_percent(columns = c(`Median 95% Coverage`, `Min Cell Coverage`, `Max Cell Coverage`), decimals = 1) |>
+  fmt_number(columns = `Max |Mean Log-OR Bias|`, decimals = 4) |>
+  tab_header(
+    title = "Empirical 95% Interval Coverage of the Balanced Population Projection Across 99 Cells",
+    subtitle = "Fixed designs achieve near-nominal coverage; adaptive allocation and early stopping introduce mild bias/undercoverage"
+  )
+```
+
+## 6.6 What If Subgroup Membership *Can* Be Measured? Two Concrete Comparators
+
+Rather than merely asserting that subgroup-aware designs fix this problem, we quantitatively test **two distinct subgroup-aware strategies** when subgroup membership is measured at enrollment:
+
+### Comparator 1: Exploratory Beta-Binomial Subgroup Mortality Safety Veto (Full 99,000 Trials)
+
+Keep Design (b)'s exact fixed trial and pooled primary verdict—then, *after* a Positive pooled verdict, authorize the drug in each subgroup **unless** its own Beta(1, 1) posterior probability of increased mortality exceeds 80% (`prob_mortality_increase_exact() > 0.80`). Crucially, we evaluate **both** its protective benefit under severe harm ($m = 2$) **and** its **false-veto penalty** when the drug is neutral in the minority ($m = 0$)!
+
+```{r comparator-safety-veto}
+safety_trials <- tb |>
+  transmute(
+    scenario_id, rep, p_min, harm_mult,
+    positive      = decision == "Positive",
+    min_prob_harm = prob_mortality_increase_exact(min_deaths_trt, n_min_trt, min_deaths_ctrl, n_min_total - n_min_trt),
+    maj_prob_harm = prob_mortality_increase_exact(maj_deaths_trt, n_trt - n_min_trt, maj_deaths_ctrl,
+                                                  n_enrolled - n_min_total - n_trt + n_min_trt),
+    treat_min     = positive & (min_prob_harm <= config$veto_threshold),
+    treat_maj     = positive & (maj_prob_harm <= config$veto_threshold)
+  )
+
+safety_summary <- safety_trials |>
+  group_by(scenario_id, p_min, harm_mult) |>
+  summarise(
+    pooled_pos      = mean(positive),
+    auth_min        = mean(treat_min),
+    auth_maj        = mean(treat_maj),
+    veto_min_rate   = mean(positive & !treat_min),
+    veto_maj_rate   = mean(positive & !treat_maj),
+    .groups = "drop"
+  ) |>
+  left_join(config$scenario_grid |> select(scenario_id, delta_mort_min, delta_mort_maj), by = "scenario_id") |>
+  mutate(
+    excess_avoided_per_1k_min = 1000 * veto_min_rate * delta_mort_min,
+    benefit_lost_per_1k_maj   = 1000 * veto_maj_rate * abs(delta_mort_maj)
+  )
+
+safety_summary |>
+  filter(harm_mult %in% c(0.0, 2.0), p_min %in% c(0.01, 0.10, 0.20, 0.40)) |>
+  mutate(Regime = ifelse(harm_mult == 2.0,
+                         "Severe Minority Harm (m = -2x): True Protection",
+                         "Neutral Minority Effect (m = 0x): False-Veto Cost")) |>
+  transmute(
+    Regime,
+    `Minority %` = percent(p_min, accuracy = 1),
+    `Pooled Positive` = pooled_pos,
+    `Authorize Minority` = auth_min,
+    `Minority Vetoed` = veto_min_rate,
+    `Authorize Majority` = auth_maj,
+    `Excess Avoided / 1k Min.` = excess_avoided_per_1k_min,
+    `Majority Benefit Lost / 1k` = benefit_lost_per_1k_maj
+  ) |>
+  gt(groupname_col = "Regime") |>
+  fmt_percent(columns = c(`Pooled Positive`, `Authorize Minority`, `Minority Vetoed`, `Authorize Majority`), decimals = 1) |>
+  fmt_number(columns = c(`Excess Avoided / 1k Min.`, `Majority Benefit Lost / 1k`), decimals = 1) |>
+  tab_header(
+    title = "Comparator 1: Exploratory Subgroup Mortality Veto Applied to Design (b) (R = 1,000)",
+    subtitle = "Blocks most minority harm at 10%-40% prevalence—but struggles at 1% (sparse deaths) and falsely vetoes ~12%-15% at m = 0"
+  )
+```
+
+Look at both sides of that table:
+
+- At **10% minority & $-2\times$ harm**, the mortality veto slashes minority authorization from **`r percent(filter(safety_summary, p_min == 0.10, harm_mult == 2.0)$pooled_pos, accuracy = 0.1)`** down to **`r percent(filter(safety_summary, p_min == 0.10, harm_mult == 2.0)$auth_min, accuracy = 0.1)`**—with **zero loss** to majority authorization!
+- **Two real limits:** (1) At **1% minority share** ($n_{\text{min}} \approx 10$), there are too few deaths to trigger the veto reliably, leaving minority authorization at **`r percent(filter(safety_summary, p_min == 0.01, harm_mult == 2.0)$auth_min, accuracy = 0.1)`**; (2) under a **neutral minority effect ($m = 0$)**, small-sample mortality noise falsely vetoes the minority in **`r percent(filter(safety_summary, p_min == 0.10, harm_mult == 0.0)$veto_min_rate, accuracy = 0.1)`–`r percent(filter(safety_summary, p_min == 0.40, harm_mult == 0.0)$veto_min_rate, accuracy = 0.1)`** of trials!
+
+### Comparator 2: Live `brms` Subgroup-Interaction Proportional Odds Model (Using All 7 OSFD Bands)
+
+A mortality-only veto discards 6 of the 7 ordinal OSFD bands! In contrast, the real **PANTHER** trial models the **full ordinal OSFD distribution separately (or interactively) by subgroup**. Below we fit a live **`brms` + CmdStan interaction model** (`osfd_band ~ arm * subgroup`, with weakly informative priors `normal(0, 0.75)` on treatment and interaction log-ORs) to replicate 7 across 5%, 15%, and 30% minority shares ($m = 2.0$), directly extracting posterior HMC distributions for both **Majority OR** (`exp(b_arm)`) and **Minority OR** (`exp(b_arm + b_arm:subgroupMinority)`).
+
+```{r comparator-brms-interaction, fig.width=10.2, fig.height=4.8}
+# Helper to reconstruct individual-level trial data WITH measured subgroup label from crn_pool
+build_subgroup_trial_df <- function(p_min, harm_mult, rep = 7L) {
+  F_mat  <- build_cdf_matrix(config$tau_ctrl, config$beta_maj, harm_mult)
+  u_sub  <- crn_pool$u_sub[, rep]
+  u_out  <- crn_pool$u_out[, rep]
+  u_arm  <- crn_pool$u_arm[, rep]
+
+  is_min <- u_sub < p_min
+  arm    <- as.integer(u_arm < 0.50)
+
+  pick_band <- function(u, cdf6) 1L + findInterval(u, cdf6)
+  y0 <- pick_band(u_out, F_mat[, 1])
+  y1 <- ifelse(is_min, pick_band(u_out, F_mat[, 3]), pick_band(u_out, F_mat[, 2]))
+  y  <- ifelse(arm == 1L, y1, y0)
+
+  tibble(
+    osfd_band = ordered(config$band_labels[y], levels = config$band_labels),
+    arm       = arm,
+    subgroup  = factor(ifelse(is_min, "Minority", "Majority"), levels = c("Majority", "Minority"))
+  )
+}
+
+int_priors <- c(
+  prior(normal(0, 0.75), class = "b"),
+  prior(normal(0, 5),    class = "Intercept")
+)
+
+# Compile interaction model once on 15% minority, then update for 5% and 30%
+df_15 <- build_subgroup_trial_df(0.15, 2.0, rep = 7L)
+fit_int_15 <- brm(
+  formula = osfd_band ~ arm * subgroup,
+  data    = df_15,
+  family  = cumulative("logit"),
+  prior   = int_priors,
+  backend = "cmdstanr",
+  chains = 4L, iter = 2000L, warmup = 1000L,
+  cores = min(4L, parallel::detectCores()),
+  seed = 6101L, silent = 2, refresh = 0
+)
+fit_int_05 <- update(fit_int_15, newdata = build_subgroup_trial_df(0.05, 2.0, rep = 7L), recompile = FALSE, seed = 6102L, silent = 2, refresh = 0)
+fit_int_30 <- update(fit_int_15, newdata = build_subgroup_trial_df(0.30, 2.0, rep = 7L), recompile = FALSE, seed = 6103L, silent = 2, refresh = 0)
+
+extract_sub_draws <- function(fit, p_lab) {
+  d <- posterior::as_draws_df(fit)
+  b_maj <- as.numeric(d$b_arm)
+  b_min <- as.numeric(d$b_arm + d$`b_arm:subgroupMinority`)
+  bind_rows(
+    tibble(Scenario = p_lab, Subgroup = "Majority (True OR = 1.40)", or_draw = exp(b_maj), beta = b_maj),
+    tibble(Scenario = p_lab, Subgroup = "Minority (True OR = 0.51)", or_draw = exp(b_min), beta = b_min)
+  )
+}
+
+int_draws <- bind_rows(
+  extract_sub_draws(fit_int_05, "5% Minority (n_min ~ 52)"),
+  extract_sub_draws(fit_int_15, "15% Minority (n_min ~ 156)"),
+  extract_sub_draws(fit_int_30, "30% Minority (n_min ~ 312)")
+) |>
+  mutate(Scenario = factor(Scenario, levels = c(
+    "5% Minority (n_min ~ 52)",
+    "15% Minority (n_min ~ 156)",
+    "30% Minority (n_min ~ 312)"
+  )))
+
+int_summary <- int_draws |>
+  group_by(Scenario, Subgroup) |>
+  summarise(
+    `Median OR` = median(or_draw),
+    `95% CrI`   = sprintf("[%.2f, %.2f]", quantile(or_draw, 0.025), quantile(or_draw, 0.975)),
+    `P(Harm: OR < 1)` = mean(beta < 0),
+    .groups = "drop"
+  )
+
+int_summary |>
+  gt() |>
+  fmt_number(columns = `Median OR`, decimals = 2) |>
+  fmt_percent(columns = `P(Harm: OR < 1)`, decimals = 1) |>
+  tab_header(
+    title = "Comparator 2: Live brms Subgroup-Interaction Model on Full 7-Band OSFDs (Replicate 7, -2x Harm)",
+    subtitle = "osfd_band ~ arm * subgroup (4-chain CmdStan HMC); uses all 7 ordinal bands to separate majority benefit from minority harm"
+  )
+
+ggplot(int_draws, aes(x = or_draw, y = Subgroup, fill = Subgroup)) +
+  stat_halfeye(.width = c(0.50, 0.95), slab_alpha = 0.78, point_interval = median_qi) +
+  geom_vline(xintercept = 1.0, linetype = "dashed", color = "#0f172a", linewidth = 0.8) +
+  facet_wrap(~ Scenario, nrow = 1) +
+  scale_fill_manual(values = c(
+    "Majority (True OR = 1.40)" = "#16a34a",
+    "Minority (True OR = 0.51)" = "#dc2626"
+  ), guide = "none") +
+  coord_cartesian(xlim = c(0.20, 2.20)) +
+  labs(
+    title = "Live brms HMC Subgroup Posteriors: Separating Majority Benefit from Minority Harm",
+    subtitle = "At 15%-30% minority share, the full ordinal interaction cleanly detects harm while preserving majority benefit; at 5%, uncertainty remains wide",
+    x = "Subgroup-Specific Proportional Odds Ratio (OR > 1 = Benefit, OR < 1 = Harm)",
+    y = NULL
+  ) +
+  theme_panther()
+```
+
+## 6.7 Provenance Archive & Concluding Takeaways
+
+```{r save-synthesis}
+source_files <- c(
+  "R/ordinal.cpp",
+  "R/panther_helpers.R",
+  "01-panther-dgp-and-grid.qmd",
+  "02-design-a-frequentist.qmd",
+  "03-design-b-bayesian-fixed.qmd",
+  "04-design-c-bayesian-adaptive.qmd",
+  "05-design-d-bayesian-early-stopping.qmd",
+  "data/01_config.rds",
+  "data/02_frequentist_results.rds",
+  "data/03_bayesian_fixed_results.rds",
+  "data/04_bayesian_adaptive_results.rds",
+  "data/05_bayesian_early_stop_results.rds"
+)
+
+provenance_md5 <- tools::md5sum(source_files)
+
+saveRDS(
+  list(
+    all_summary            = all_summary,
+    executive_table        = exec_tbl,
+    paired_contrasts       = paired_contrasts,
+    coverage_table         = coverage_tbl,
+    safety_policy          = safety_summary,
+    brms_interaction_table = int_summary,
+    source_and_input_md5   = provenance_md5,
+    session_info           = sessionInfo()
+  ),
+  "data/06_comparison_summary.rds"
+)
+
+cat(sprintf("Saved data/06_comparison_summary.rds (%.1f KB) with %d MD5 provenance hashes.\n",
+            file.size("data/06_comparison_summary.rds") / 1024, length(provenance_md5)))
+```
+
+### Summary of Conclusions
+
+1. **All-comer pooling masks severe minority harm across all four designs:** For $\le 20\%$ minority share and $-2\times$ harm ($\text{OR}_{\text{min}} = 0.51$, +15.3 pp minority mortality), positive pooled verdicts occur in **`r percent(min(sub_le20_m2$prob_positive), accuracy = 0.1)`–`r percent(max(sub_le20_m2$prob_positive), accuracy = 0.1)`** of trials. Even at 30% minority share, the balanced pooled ordinal OR remains $> 1$ (`1.0415`) while whole-population mortality *increases* (`28.00%` $\to$ `28.19%`).
+2. **Bayesian inference alone (`b` vs. `a`) does not fix unstratified heterogeneity:** Switching to `brms` with a weakly informative $\mathcal{N}(0, 0.75^2)$ prior gives full posterior uncertainty and exact boundary-validated probabilities, while shifting positive verdicts by only ~0–1.5 pp.
+3. **Unstratified RAR (`c`) creates an exposure paradox:** RAR slightly reduces positive decisions via allocation-imbalance variance, yet funnels up to **`r percent(max(filter(res_c$summary, harm_mult > 0)$mean_min_trt_share), accuracy = 0.1)`** of enrolled minority participants into the harmful arm whenever the pooled signal is positive.
+4. **Early stopping (`d`) requires explicit Type I error calibration and cuts both ways:** Uncalibrated Bayesian monitoring (`0.99 / 0.975`) inflates null benefit declarations to **`r percent(filter(res_d$null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Uncalibrated"))$Pos_Rate, accuracy = 0.01)`** and slightly *increases* positive verdicts vs. Design (c). Calibrating benefit boundaries restores 2.5% null control and trims in-trial minority exposure by **~10%–36% vs. RAR** (dropping below 1:1 when futility fires), **but** early efficacy stops still exaggerate reported ORs relative to matched full-$N$ continuations, and early futility stops adverse trials before formal harm declarations occur.
+5. **Measured-subgroup modeling works—up to the limits of subgroup sample size:** Both an exploratory subgroup mortality veto and a full 7-band `brms` interaction model (`osfd_band ~ arm * subgroup`) reliably separate minority harm from majority benefit at 10%–30% minority prevalence—justifying why the real **PANTHER** platform invests in prospective biomarker phenotyping—while candidly illustrating that very small subgroups ($\le 1\%$–$5\%$) remain statistically underpowered without enrichment or external biological evidence.

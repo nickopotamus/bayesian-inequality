@@ -1,0 +1,578 @@
+---
+title: "5. Design (d): Adaptive Bayesian Trial with Early Stopping"
+subtitle: "Calibrating Type I Error, Separating Stopping from Boundary Tightening, and Matched Continuation Bias"
+---
+
+::: {.pipeline-box}
+**Pipeline Role:** *Chapter 5 of 6 — Design (d)*  
+**Inputs:** `data/01_config.rds`, `data/04_bayesian_adaptive_results.rds`, `data/03_brms_template.rds`  
+**Outputs:** `data/05_bayesian_early_stop_results.rds` — Calibrated & uncalibrated Design (d) trial records, truncated observed looks, independent 20,000-trial null & 10,000-trial cancellation calibrations, matched continuation bias analysis, and live `brms` HMC boundary validation (fed into Chapter 6)
+:::
+
+## 5.1 Statistical Design: Early Stopping Rules & Why Calibration Matters
+
+Design (d) adds sequential early stopping triggers at interim looks $k \in \{1, 2, 3\}$ ($n = 260, 520, 780$) on top of Design (c)'s exact adaptive paths (`rar_looks`), checked in strict order:
+
+1. **Early Efficacy:** Stop and declare **Positive** if $\Pr(\text{OR} > 1 \mid y_{1:k}) > c_{\text{eff, int}}$.
+2. **Early Harm:** Stop and declare **Negative** if $\Pr(\text{OR} < 1 \mid y_{1:k}) > 0.99$.
+3. **Early Futility:** Stop and declare **Indeterminate (Early Futility)** if $\Pr(\text{OR} > \text{OR}_{\text{fut}} \mid y_{1:k}) < 0.05$, where $\text{OR}_{\text{fut}} = 1.20$ is read dynamically from `config$early_fut_or`.
+4. **Final Analysis ($N = 1{,}040$, if not stopped early):** Positive if $\Pr(\text{OR} > 1) > c_{\text{eff, final}}$; Negative if $\Pr(\text{OR} < 1) > 0.975$; else Indeterminate (Final).
+
+### Why We Evaluate *Both* Uncalibrated and 2.5%-Calibrated Boundaries
+
+A critical lesson from Bayesian adaptive trial design is **repeated-look alpha inflation**:
+
+- Using uncalibrated thresholds ($c_{\text{eff, int}} = 0.99$, $c_{\text{eff, final}} = 0.975$) checks for benefit **four times** rather than once, pushing the one-sided benefit false-discovery rate under a truly inert drug ($\text{OR} = 1.00$) from `2.5%` up to **`~3.6%`**.
+- To make an apples-to-apples comparison with Designs (a) and (b)'s 2.5% one-sided benefit tail—while still showing what happens in an uncalibrated Phase 2 Bayesian platform—we:
+  1. **Tune** a common probit-scale offset $\delta \ge 0$ (`c_int = pnorm(qnorm(0.99) + delta)`, `c_final = pnorm(qnorm(0.975) + delta)`) on **12,000 independent homogeneous-null paths** to match the **2.5% benefit-tail target** (selecting the smallest $\delta$ whose tuning benefit rate $\le 2.50\%$).
+  2. **Validate** both the **Calibrated Design (d)** and the **Uncalibrated rule ($\delta = 0$)** on **20,000 fresh independent homogeneous-null cohorts** AND **10,000 fresh heterogeneous pooled-cancellation cohorts** ($p_{\text{min}}$ at the exact $m = 2$ zero contour!).
+  3. **Save both versions** on our 99,000-trial grid so Chapter 6 can decompose the C $\to$ D shift cleanly into *(i) adding sequential stopping alone* vs. *(ii) tightening boundaries for alpha control*!
+
+## 5.2 Loading Upstream Artifacts & Independent Null / Cancellation Calibration
+
+```{r setup}
+source("R/panther_helpers.R")
+library(brms)
+library(posterior)
+library(gt)
+
+configure_cmdstan_brms()
+
+config        <- readRDS("data/01_config.rds")
+rar_res       <- readRDS("data/04_bayesian_adaptive_results.rds")
+brms_template <- readRDS("data/03_brms_template.rds")
+
+scenario_grid <- config$scenario_grid
+cancel_curve  <- config$cancel_curve
+```
+
+```{r calibrate-design-d}
+# Helper: simulate independent fresh cohorts in batches to keep memory bounded
+simulate_null_batches <- function(seed, n_total_reps, p_min, harm_mult, beta_maj, include_fixed = FALSE) {
+  set.seed(seed)
+  n_workers <- min(6L, max(1L, parallel::detectCores() - 1L))
+  batches   <- split(seq_len(n_total_reps), ceiling(seq_len(n_total_reps) / 500L))
+
+  # Generate batch seeds deterministically on parent so parallel workers are reproducible
+  batch_seeds <- sample.int(1e8L, length(batches))
+
+  out_batches <- parallel::mclapply(seq_along(batches), function(bi) {
+    set.seed(batch_seeds[bi])
+    ids  <- batches[[bi]]
+    nb   <- length(ids)
+    pool <- list(
+      u_sub = matrix(runif(config$n_total * nb), nrow = config$n_total, ncol = nb),
+      u_out = matrix(runif(config$n_total * nb), nrow = config$n_total, ncol = nb),
+      u_arm = matrix(runif(config$n_total * nb), nrow = config$n_total, ncol = nb)
+    )
+    run_one <- function(adaptive, bayesian) {
+      simulate_scenario_paths(
+        pool, config, p_min = p_min, harm_mult = harm_mult,
+        adaptive = adaptive, bayesian = bayesian, beta_maj_override = beta_maj
+      ) |>
+        mutate(scenario_id = 1L, rep = ids[rep]) |>
+        select(scenario_id, rep, look, n_enrolled, prob_gt_1, prob_lt_1, prob_gt_fut, beta, se, max_score)
+    }
+    res <- list(C = run_one(adaptive = TRUE, bayesian = TRUE))
+    if (include_fixed) {
+      res$A <- run_one(adaptive = FALSE, bayesian = FALSE)
+      res$B <- run_one(adaptive = FALSE, bayesian = TRUE)
+    }
+    res
+  }, mc.cores = n_workers)
+
+  stopifnot(!any(vapply(out_batches, inherits, logical(1), "try-error")))
+  nm <- names(out_batches[[1]])
+  setNames(lapply(nm, function(k) bind_rows(lapply(out_batches, `[[`, k))), nm)
+}
+
+# 1. Tune probit offset delta on 12,000 independent homogeneous-null paths
+t0_cal <- proc.time()
+tune_paths <- simulate_null_batches(
+  seed = config$seed_null_tune, n_total_reps = 12000L,
+  p_min = 0.20, harm_mult = 0.0, beta_maj = 0.0, include_fixed = FALSE
+)$C
+
+cand_offsets <- seq(0.00, 0.45, by = 0.025)
+calibration_tbl <- map_dfr(cand_offsets, function(delta) {
+  d_stop <- apply_early_stopping(tune_paths, config, z_offset = delta)
+  x_pos  <- sum(d_stop$decision == "Positive")
+  n_tot  <- nrow(d_stop)
+  tibble(
+    z_offset   = delta,
+    c_interim  = pnorm(qnorm(config$early_eff_thr)   + delta),
+    c_final    = pnorm(qnorm(config$bayes_final_thr) + delta),
+    pos_count  = x_pos,
+    n_tune     = n_tot,
+    tune_rate  = x_pos / n_tot
+  )
+})
+
+# Choose smallest offset achieving realized tuning benefit rate <= 2.5% target
+z_offset_sel <- calibration_tbl |>
+  filter(tune_rate <= config$benefit_error_target) |>
+  slice_head(n = 1) |>
+  pull(z_offset)
+stopifnot(length(z_offset_sel) == 1L)
+
+sel_cal <- filter(calibration_tbl, z_offset == z_offset_sel)
+
+# 2. Evaluate on 20,000 FRESH homogeneous-null cohorts + 10,000 pooled-cancellation cohorts
+eval_null_suite <- function(batch_list, setting_label) {
+  thr <- config$bayes_final_thr
+  dec_fixed <- function(df) {
+    df |>
+      filter(look == max(look)) |>
+      mutate(
+        decision = case_when(
+          prob_gt_1 > thr ~ "Positive",
+          prob_lt_1 > thr ~ "Negative",
+          TRUE            ~ "Indeterminate"
+        ),
+        stop_reason = "Final Analysis"
+      )
+  }
+  all_d <- list(
+    "a) Frequentist Fixed"          = dec_fixed(batch_list$A),
+    "b) Bayesian Fixed"             = dec_fixed(batch_list$B),
+    "c) Bayesian Adaptive (RAR)"    = dec_fixed(batch_list$C),
+    "d) Calibrated Early Stopping"  = apply_early_stopping(batch_list$C, config, z_offset = z_offset_sel),
+    "d0) Uncalibrated (0.99/0.975)" = apply_early_stopping(batch_list$C, config, z_offset = 0)
+  )
+  imap_dfr(all_d, function(df, d_name) {
+    n <- nrow(df)
+    pos <- sum(df$decision == "Positive")
+    neg <- sum(df$decision == "Negative")
+    any_dir <- pos + neg
+    fut <- sum(df$stop_reason == "Early Futility")
+    ci_p <- binom_ci(pos, n)
+    ci_n <- binom_ci(neg, n)
+    ci_a <- binom_ci(any_dir, n)
+    tibble(
+      Setting       = setting_label,
+      Design        = d_name,
+      N_cohorts     = n,
+      Mean_N        = mean(df$n_enrolled),
+      Pos_Count     = pos,
+      Pos_Rate      = pos / n,
+      Pos_CI_Lo     = ci_p$lo,
+      Pos_CI_Hi     = ci_p$hi,
+      Neg_Rate      = neg / n,
+      Neg_CI_Lo     = ci_n$lo,
+      Neg_CI_Hi     = ci_n$hi,
+      Either_Rate   = any_dir / n,
+      Either_CI_Lo  = ci_a$lo,
+      Either_CI_Hi  = ci_a$hi,
+      Futility_Rate = fut / n
+    )
+  })
+}
+
+holdout_homog <- simulate_null_batches(
+  seed = config$seed_null_test, n_total_reps = 20000L,
+  p_min = 0.20, harm_mult = 0.0, beta_maj = 0.0, include_fixed = TRUE
+)
+p_cancel_2 <- tail(cancel_curve$p_min, 1)
+holdout_cancel <- simulate_null_batches(
+  seed = config$seed_cancel_test, n_total_reps = 10000L,
+  p_min = p_cancel_2, harm_mult = 2.0, beta_maj = config$beta_maj, include_fixed = TRUE
+)
+
+null_rates <- bind_rows(
+  eval_null_suite(holdout_homog,  "Homogeneous Null (OR = 1.00 for all)"),
+  eval_null_suite(holdout_cancel, sprintf("Pooled Cancellation (p_min = %.2f%%, m = -2x)", 100 * p_cancel_2))
+)
+
+cat(sprintf(
+  "Calibration completed in %.1f sec | Selected probit offset = %.3f -> interim cut = %.4f, final cut = %.4f\n",
+  (proc.time() - t0_cal)[["elapsed"]], z_offset_sel, sel_cal$c_interim, sel_cal$c_final
+))
+
+null_rates |>
+  transmute(
+    Setting,
+    Design,
+    `Mean N` = round(Mean_N),
+    `Benefit False Discovery (95% CI)` = sprintf("%.2f%% (%.2f-%.2f%%)", 100 * Pos_Rate, 100 * Pos_CI_Lo, 100 * Pos_CI_Hi),
+    `Harm False Discovery (95% CI)`    = sprintf("%.2f%% (%.2f-%.2f%%)", 100 * Neg_Rate, 100 * Neg_CI_Lo, 100 * Neg_CI_Hi),
+    `Either Direction`                 = percent(Either_Rate, accuracy = 0.01),
+    `Early Futility`                   = percent(Futility_Rate, accuracy = 0.1)
+  ) |>
+  gt(groupname_col = "Setting") |>
+  tab_header(
+    title = "Independent Null & Pooled-Cancellation Error Calibration (20,000 + 10,000 Fresh Cohorts)",
+    subtitle = sprintf("Uncalibrated 0.99/0.975 inflates benefit error to %.2f%%; probit offset +%.3f (%.3f / %.3f) restores ~2.5%% control",
+                       100 * filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Uncalibrated"))$Pos_Rate,
+                       z_offset_sel, sel_cal$c_interim, sel_cal$c_final)
+  )
+```
+
+Look how cleanly that resolves the calibration question:
+
+- Under the **uncalibrated** `0.99 / 0.975` rule (`d0`), 20,000 fresh homogeneous-null trials produce a **`r percent(filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Uncalibrated"))$Pos_Rate, accuracy = 0.01)`** benefit false-discovery rate—clearly above the 2.5% benchmark of Designs (a) and (b).
+- Applying a probit-scale offset of **`r sprintf("+%.3f", z_offset_sel)`** (raising the interim efficacy cutoff from `0.990` to **`r sprintf("%.4f", sel_cal$c_interim)`** and the final benefit cutoff from `0.975` to **`r sprintf("%.4f", sel_cal$c_final)`**) brings the independent holdout benefit false-discovery rate right on target at **`r percent(filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Calibrated"))$Pos_Rate, accuracy = 0.01)`** (and **`r percent(filter(null_rates, str_detect(Setting, "Cancellation"), str_detect(Design, "Calibrated"))$Pos_Rate, accuracy = 0.01)`** under heterogeneous pooled cancellation!), while terminating **`r percent(filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Calibrated"))$Futility_Rate, accuracy = 0.1)`** of inert trials early for futility!
+- Notice also why the harm false-discovery rate under the null is much smaller (`~0.8%` vs. `~2.5%`): our futility rule ($\Pr(\text{OR} > 1.20) < 0.05$) stops unfavorable trajectories early for futility before they accumulate enough sample size to cross the `0.99` harm boundary!
+
+## 5.3 Applying Design (d) to the 99,000 Matched Adaptive Paths & `brms` Validation
+
+Because Design (d) follows the **exact same continuation policy** as Design (c) until a stopping rule fires, applying `apply_early_stopping()` directly to `rar_res$looks` guarantees perfect sample-path coupling between (c) and (d). We compute **both** our primary calibrated Design (d) (`z_offset = z_offset_sel`) and the uncalibrated replay (`z_offset = 0`).
+
+```{r run-design-d}
+summarize_d_trials <- function(trials_df, label_name) {
+  trials_df |>
+    left_join(
+      scenario_grid |> select(scenario_id, beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),
+      by = "scenario_id"
+    ) |>
+    mutate(
+      or_map          = exp(beta),
+      cert_strength   = pmax(prob_gt_1, prob_lt_1),
+      covers_proj     = abs(beta - beta_all_proj) <= qnorm(0.975) * se,
+      pos_when_harmed = as.integer(decision == "Positive" & harm_mult > 0)
+    ) -> t_enriched
+
+  sm <- t_enriched |>
+    group_by(scenario_id, p_min, harm_mult) |>
+    summarise(
+      design               = label_name,
+      n_reps               = n(),
+      pos_count            = sum(decision == "Positive"),
+      prob_positive        = mean(decision == "Positive"),
+      prob_indeterminate   = mean(decision == "Indeterminate"),
+      prob_negative        = mean(decision == "Negative"),
+      prob_pos_when_harmed = mean(pos_when_harmed),
+      positive_mcse        = sqrt(prob_positive * (1 - prob_positive) / n()),
+      prob_stopped_early   = mean(stopped_early),
+      prob_early_eff       = mean(stop_reason == "Early Efficacy"),
+      prob_early_fut       = mean(stop_reason == "Early Futility"),
+      prob_early_harm      = mean(stop_reason == "Early Harm"),
+      geom_mean_or         = exp(mean(beta)),
+      bias_log_or          = mean(beta - beta_all_proj),
+      coverage_95          = mean(covers_proj),
+      mean_prob_gt_1       = mean(prob_gt_1),
+      median_prob_gt_1     = median(prob_gt_1),
+      mean_cert_strength   = mean(cert_strength),
+      mean_n_enrolled      = mean(n_enrolled),
+      mean_trt_share       = mean(trt_share),
+      mean_n_min_trt       = mean(n_min_trt),
+      mean_min_trt_share   = mean(min_trt_share, na.rm = TRUE),
+      max_score            = max(max_score),
+      .groups = "drop"
+    ) |>
+    mutate(
+      pos_ci_lo = ifelse(pos_count == 0, 0, qbeta(0.025, pos_count, n_reps - pos_count + 1)),
+      pos_ci_hi = ifelse(pos_count == n_reps, 1, qbeta(0.975, pos_count + 1, n_reps - pos_count))
+    ) |>
+    left_join(
+      scenario_grid |> select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax,
+                              beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),
+      by = "scenario_id"
+    ) |>
+    mutate(
+      exp_excess_deaths_per_1k_min = prob_pos_when_harmed * delta_mort_min * 1000,
+      exp_excess_deaths_per_1k_all = p_min * exp_excess_deaths_per_1k_min,
+      exp_net_deaths_per_1k_all    = prob_positive * delta_mort_all * 1000,
+      exp_in_trial_excess_deaths   = mean_n_min_trt * delta_mort_min
+    )
+  list(trials = t_enriched, summary = sm)
+}
+
+d_cal   <- summarize_d_trials(apply_early_stopping(rar_res$looks, config, z_offset = z_offset_sel), "d) Bayesian Early Stopping")
+d_uncal <- summarize_d_trials(apply_early_stopping(rar_res$looks, config, z_offset = 0),            "d0) Uncalibrated Early Stopping")
+
+es_trials  <- d_cal$trials
+es_summary <- d_cal$summary
+
+# Retain only observed looks up to stop_look for Design (d)
+es_looks <- rar_res$looks |>
+  inner_join(select(es_trials, scenario_id, rep, stop_look), by = c("scenario_id", "rep")) |>
+  filter(look <= stop_look)
+
+# Audit assertions
+stopifnot(
+  nrow(es_trials) == nrow(rar_res$trials),
+  all(es_trials$n_min_trt <= rar_res$trials$n_min_trt),
+  all(es_trials$max_score < 1e-6)
+)
+```
+
+### Validating Observed Design (d) Stopping Boundaries Against Live `brms` HMC
+
+We pick the observed Design (d) looks closest to the **calibrated** interim efficacy (`r sprintf("%.4f", sel_cal$c_interim)`), calibrated final benefit (`r sprintf("%.4f", sel_cal$c_final)`), interim harm (`0.010`), and futility (`0.050`) boundaries and refit each with 16,000-draw live `brms` + CmdStan HMC:
+
+```{r validate-d-brms}
+d_val_specs <- tibble(
+  look_target = c(1L, 2L, 3L, 4L),
+  tail_col    = c("prob_gt_1", "prob_gt_fut", "prob_gt_1", "prob_gt_1"),
+  boundary    = c(sel_cal$c_interim, config$early_fut_thr, 1 - config$early_harm_thr, sel_cal$c_final),
+  desc        = c(sprintf("Look 1: Calibrated Efficacy (%.4f)", sel_cal$c_interim),
+                  "Look 2: Futility P(OR>1.20) (0.0500)",
+                  "Look 3: Early Harm (0.0100)",
+                  sprintf("Look 4: Calibrated Final (%.4f)", sel_cal$c_final))
+)
+
+d_brms_val <- pmap_dfr(d_val_specs, function(look_target, tail_col, boundary, desc) {
+  sub <- es_looks |> filter(look == look_target)
+  idx <- which.min(abs(sub[[tail_col]] - boundary))
+  row <- sub[idx, ]
+  n0  <- as.numeric(row[1, paste0("n0_", 1:7)])
+  n1  <- as.numeric(row[1, paste0("n1_", 1:7)])
+  df  <- counts_to_trial_df(n0, n1, config$band_labels)
+
+  hmc <- fit_brms_po(
+    df, template_fit = brms_template,
+    prior_sd_beta = config$prior_sd_beta, prior_sd_tau = config$prior_sd_tau,
+    futility_or = config$early_fut_or,
+    chains = 4L, iter = 5000L, warmup = 1000L, seed = 5500L + look_target
+  )
+  lap_tail <- row[[tail_col]]
+  hmc_tail <- if (tail_col == "prob_gt_1") hmc$summary$prob_gt_1 else hmc$summary$prob_gt_fut
+
+  tibble(
+    Check           = desc,
+    `Active Share`  = percent(row$trt_share, accuracy = 0.1),
+    `Laplace Tail`  = lap_tail,
+    `brms HMC Tail` = hmc_tail,
+    `|Diff|`        = abs(lap_tail - hmc_tail),
+    `R-hat`         = hmc$summary$rhat,
+    `Same Side`     = (lap_tail > boundary) == (hmc_tail > boundary)
+  )
+})
+
+d_brms_val |>
+  gt() |>
+  fmt_number(columns = c(`Laplace Tail`, `brms HMC Tail`, `|Diff|`, `R-hat`), decimals = 4) |>
+  tab_header(
+    title = "Observed Design (d) Stopping-Boundary Validation vs. Live brms HMC (16,000 Draws)",
+    subtitle = sprintf("Max absolute tail discrepancy across observed calibrated boundaries: %.4f", max(d_brms_val$`|Diff|`))
+  )
+```
+
+## 5.4 Visualizing Design (d): Decisions, Sample Size Savings & Matched Continuation Bias
+
+### 1. Three-Way All-Comer Outcomes & Safety-Recognition Cost
+
+```{r plot-d-outcomes, fig.width=10.5, fig.height=4.8}
+es_long <- es_summary |>
+  select(p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,
+         Positive = prob_positive, Indeterminate = prob_indeterminate, Negative = prob_negative) |>
+  pivot_longer(cols = c(Positive, Indeterminate, Negative), names_to = "outcome", values_to = "prob") |>
+  mutate(outcome = factor(outcome, levels = c("Positive", "Indeterminate", "Negative")))
+
+ggplot(es_long) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob),
+            color = "white", linewidth = 0.2) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  facet_wrap(~ outcome) +
+  scale_fill_viridis_c(
+    option = "mako", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1), name = "Decision Frequency (R = 1,000)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "Design (d) Calibrated Adaptive Early Stopping: All-Comer Decision Frequencies",
+    subtitle = sprintf("Interim looks n = 260, 520, 780 (Calibrated Eff > %.3f, Harm > 0.99, Fut P(OR>1.20) < 0.05; Final > %.3f)",
+                       sel_cal$c_interim, sel_cal$c_final),
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+```
+
+Notice a subtle **safety-recognition cost** hidden in the Negative panel: at **49% minority share and $-2\times$ harm**, Design (c) declares pooled harm (`Negative`) in **`r percent(filter(rar_res$summary, p_min == 0.49, harm_mult == 2.0)$prob_negative, accuracy = 0.1)`** of trials, whereas Design (d) declares `Negative` in only **`r percent(filter(es_summary, p_min == 0.49, harm_mult == 2.0)$prob_negative, accuracy = 0.1)`** of trials—because early futility stops adverse trials before negative evidence reaches 99% certainty! Stopping early for futility prevents continuation *without* formally documenting harm.
+
+### 2. Expected Sample Size & Positive-Decision Risk When Minority Is Harmed
+
+```{r plot-d-stopping-mechanics, fig.width=10.5, fig.height=5.2}
+lab_d_n <- es_summary |>
+  filter(p_min %in% c(0.05, 0.15, 0.25, 0.35, 0.45), harm_mult %in% c(0.0, 1.0, 2.0))
+
+p_d_n <- ggplot(es_summary) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = mean_n_enrolled),
+            color = "white", linewidth = 0.2) +
+  geom_text(
+    data = lab_d_n,
+    aes(x = p_min, y = harm_mult, label = round(mean_n_enrolled),
+        color = mean_n_enrolled < 860),
+    fontface = "bold", size = 2.9, show.legend = FALSE
+  ) +
+  scale_color_manual(values = c("FALSE" = "#0f172a", "TRUE" = "white")) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  scale_fill_viridis_c(option = "viridis", limits = c(480, 1040), name = "Mean Enrolled N") +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "A. Expected Trial Sample Size (Max N = 1,040)",
+    subtitle = "Stops earliest in strong-benefit and strong-futility\nzones; runs longest in the ambiguous middle",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+
+lab_d_harm <- es_summary |>
+  filter(harm_mult > 0, p_min %in% c(0.05, 0.15, 0.25, 0.35, 0.45), harm_mult %in% c(0.5, 1.0, 1.5, 2.0))
+
+p_d_harm <- ggplot(es_summary) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob_pos_when_harmed),
+            color = "white", linewidth = 0.2) +
+  geom_text(
+    data = lab_d_harm,
+    aes(x = p_min, y = harm_mult, label = percent(prob_pos_when_harmed, accuracy = 1),
+        color = prob_pos_when_harmed > 0.42),
+    fontface = "bold", size = 2.9, show.legend = FALSE
+  ) +
+  scale_color_manual(values = c("FALSE" = "#0f172a", "TRUE" = "white")) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  scale_fill_viridis_c(
+    option = "inferno", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1), name = "P(Positive | m > 0)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "B. Positive Verdict When Minority Harmed",
+    subtitle = "Calibrated boundaries align null error to 2.5%,\nyet high positive rates persist at <=15% minority",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+
+p_d_n + p_d_harm
+```
+
+### 3. In-Trial Exposure Reduction vs. Matched Continuation Exaggeration
+
+To properly measure how much **stopping early for efficacy exaggerates effect estimates**, we must **not** merely plot stopped positive trials in isolation (which double-conditions on significance). Instead, because Designs (c) and (d) share identical replicate IDs, we match each early-stopped positive trial in Design (d) against **its exact continuation counterfactual in Design (c) at $N = 1{,}040$**!
+
+```{r plot-d-matched-continuation, fig.width=10.2, fig.height=7.4}
+es_vs_rar <- es_summary |>
+  select(scenario_id, p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,
+         n_min_trt_d = mean_n_min_trt) |>
+  left_join(
+    rar_res$summary |> select(scenario_id, n_min_trt_c = mean_n_min_trt),
+    by = "scenario_id"
+  ) |>
+  mutate(
+    min_trt_saved     = n_min_trt_c - n_min_trt_d,
+    pct_saved_vs_c    = ifelse(n_min_trt_c > 0, min_trt_saved / n_min_trt_c, NA_real_)
+  )
+
+harm_saved <- es_vs_rar |> filter(harm_mult > 0)
+
+# Matched early-efficacy continuation counterfactuals (D at stop vs. same trial continued to N=1,040 in C)
+matched_cd <- es_trials |>
+  select(scenario_id, rep, p_min, harm_mult, stop_look, stop_reason, decision,
+         beta_at_stop = beta) |>
+  mutate(
+    beta_if_continued = rar_res$trials$beta,
+    full_decision     = rar_res$trials$decision
+  )
+
+paired_early_tbl <- matched_cd |>
+  filter(stop_reason == "Early Efficacy") |>
+  group_by(scenario_id, p_min, harm_mult, stop_look) |>
+  summarise(
+    n_stopped                = n(),
+    geom_or_at_stop          = exp(mean(beta_at_stop)),
+    geom_or_if_continued     = exp(mean(beta_if_continued)),
+    mean_paired_log_or_diff  = mean(beta_at_stop - beta_if_continued),
+    paired_mcse              = if (n() > 1) sd(beta_at_stop - beta_if_continued) / sqrt(n()) else NA_real_,
+    .groups = "drop"
+  )
+
+p_saved <- ggplot(harm_saved) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = min_trt_saved),
+            color = "white", linewidth = 0.2) +
+  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +
+  scale_fill_viridis_c(option = "crest", name = "Minority Patients\nSpared vs. (c) RAR") +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0.25, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "A. Mean In-Trial Minority Patients Spared Harmful Arm: (c) RAR minus (d) Early Stopping",
+    subtitle = sprintf("Across harmful cells, D exposes %.1f%% to %.1f%% fewer minority participants than C (%.1f to %.1f fewer per trial)",
+                       100 * min(harm_saved$pct_saved_vs_c), 100 * max(harm_saved$pct_saved_vs_c),
+                       min(harm_saved$min_trt_saved), max(harm_saved$min_trt_saved)),
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+
+p_matched_bias <- paired_early_tbl |>
+  filter(p_min %in% c(0.05, 0.15, 0.25), harm_mult == 1.5) |>
+  mutate(
+    p_min_lab = factor(
+      paste0(percent(p_min, accuracy = 1), " minority (-1.5x harm)"),
+      levels = c("5% minority (-1.5x harm)", "15% minority (-1.5x harm)", "25% minority (-1.5x harm)")
+    ),
+    look_lab  = factor(sprintf("Look %d\n(n=%d)", stop_look, config$interim_n[stop_look]),
+                       levels = sprintf("Look %d\n(n=%d)", 1:3, config$interim_n[1:3]))
+  ) |>
+  pivot_longer(c(geom_or_at_stop, geom_or_if_continued), names_to = "stage", values_to = "geom_or") |>
+  mutate(stage = recode(stage,
+                        geom_or_at_stop      = "At Early Efficacy Stop (Design d)",
+                        geom_or_if_continued = "Same Trials Continued to N=1,040 (Design c)")) |>
+  ggplot(aes(x = look_lab, y = geom_or, color = stage, group = stage)) +
+  geom_line(linewidth = 1.0) +
+  geom_point(size = 3.0) +
+  geom_text(
+    data = paired_early_tbl |>
+      filter(p_min %in% c(0.05, 0.15, 0.25), harm_mult == 1.5) |>
+      mutate(
+        p_min_lab = factor(
+          paste0(percent(p_min, accuracy = 1), " minority (-1.5x harm)"),
+          levels = c("5% minority (-1.5x harm)", "15% minority (-1.5x harm)", "25% minority (-1.5x harm)")
+        ),
+        look_lab  = factor(sprintf("Look %d\n(n=%d)", stop_look, config$interim_n[stop_look]),
+                           levels = sprintf("Look %d\n(n=%d)", 1:3, config$interim_n[1:3]))
+      ),
+    aes(x = look_lab, y = geom_or_at_stop, label = paste0("n=", n_stopped)),
+    inherit.aes = FALSE, vjust = -1.0, size = 2.8, fontface = "bold", color = "#991b1b"
+  ) +
+  facet_wrap(~ p_min_lab) +
+  scale_color_manual(values = c(
+    "At Early Efficacy Stop (Design d)"            = "#dc2626",
+    "Same Trials Continued to N=1,040 (Design c)"  = "#1d4ed8"
+  ), name = NULL) +
+  scale_y_continuous(limits = c(1.15, 2.05)) +
+  labs(
+    title = "B. Matched Continuation Exaggeration in Early Efficacy Stops (Exact Same Replicates)",
+    subtitle = "Comparing geometric mean OR at early stop vs. continuing those exact trials to N = 1,040 in Design (c)",
+    x = NULL,
+    y = "Geometric Mean All-Comer OR"
+  ) +
+  theme_panther()
+
+p_saved / p_matched_bias + plot_layout(heights = c(1, 0.95))
+```
+
+Look how crystal-clear Panel B is compared to an unadjusted boxplot: matching the **exact same replicates** shows directly how much the early-stopped OR drops when those trials continue to $N = 1{,}040$! At `15%` minority and `-1.5x` harm, Look-1 early efficacy stops ($n = 260$) report a geometric mean OR of **`r sprintf("%.2f", filter(paired_early_tbl, p_min == 0.15, harm_mult == 1.5, stop_look == 1)$geom_or_at_stop)`**, whereas those **exact same trials** regress down to **`r sprintf("%.2f", filter(paired_early_tbl, p_min == 0.15, harm_mult == 1.5, stop_look == 1)$geom_or_if_continued)`** if continued to $N = 1{,}040$!
+
+## 5.5 Saving Outputs for Chapter 6 Synthesis
+
+```{r save-d}
+saveRDS(
+  list(
+    design               = "d) Bayesian Early Stopping",
+    summary              = es_summary,
+    trials               = es_trials,
+    looks                = es_looks,
+    uncalibrated_summary = d_uncal$summary,
+    uncalibrated_trials  = d_uncal$trials,
+    calibration          = calibration_tbl,
+    z_offset             = z_offset_sel,
+    null_rates           = null_rates,
+    paired_early_tbl     = paired_early_tbl,
+    validation           = d_brms_val
+  ),
+  "data/05_bayesian_early_stop_results.rds"
+)
+cat(sprintf("Saved data/05_bayesian_early_stop_results.rds (%.2f MB)\n",
+            file.size("data/05_bayesian_early_stop_results.rds") / (1024^2)))
+```
+
+Finally, **[Chapter 6](06-synthesis-and-comparison.qmd)** merges all four saved endpoints into our definitive head-to-head comparison and evaluates **two measured-subgroup comparators**: an exploratory mortality safety veto *and* a live `brms` subgroup-interaction proportional odds model.
