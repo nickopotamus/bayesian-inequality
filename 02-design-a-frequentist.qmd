@@ -1,30 +1,27 @@
 ---
-title: "2. Design (a): Standard Fixed-Sample Frequentist Trial"
-subtitle: "Fixed 1:1 Allocation at N = 1,040 Analyzed with Checked Analytic Proportional Odds MLE"
+title: "2. Design (a): Standard fixed-sample frequentist trial"
+subtitle: "Fixed 1:1 allocation at N = 1,040 analysed with checked analytic proportional odds MLE"
 ---
 
-::: {.pipeline-box}
-**Pipeline Role:** *Chapter 2 of 6 — Design (a)*  
-**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`  
+::: pipeline-box
+**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`\
 **Outputs:** `data/02_frequentist_results.rds` — 99,000 trial-level frequentist records, 99 scenario summaries (with exact Clopper-Pearson MC intervals and empirical 95% coverage), and 21-trial `MASS::polr()` equivalence checks (fed into Chapters 3 and 6)
 :::
 
-## 2.1 Statistical Design of the Frequentist Benchmark
+## 2.1 Statistical design of the frequentist benchmark
 
-Design (a) represents a conventional **two-arm, fixed-sample frequentist RCT**:
+Design (a) represents a conventional two-arm, fixed-sample frequentist RCT:
 
 - **Randomization & sample size:** $N = 1{,}040$ participants assigned independently with 50% Bernoulli probability to active treatment vs. usual care (expected 520 per arm).
-- **Analysis model:** Unstratified all-comer **proportional odds (cumulative logistic) maximum likelihood model** over the 7 prespecified OSFD bands:
-  $$\text{logit}\, P(Y_i \le k \mid \text{arm}_i) = \tau_{c,k} - \beta(\text{arm}_i - \bar{x}), \qquad k \in \{1, \dots, 6\}$$
-  where centering $\text{arm}_i - \bar{x}$ leaves the MLE $\hat{\beta}$ and its Wald standard error mathematically invariant while matching the exact centered coordinate system used by `brms` in Chapters 3–5.
+- **Analysis model:** Unstratified all-comer proportional odds (cumulative logistic) maximum likelihood model over the 7 prespecified OSFD bands: $$\text{logit}\, P(Y_i \le k \mid \text{arm}_i) = \tau_{c,k} - \beta(\text{arm}_i - \bar{x}), \qquad k \in \{1, \dots, 6\}$$ where centering $\text{arm}_i - \bar{x}$ leaves the MLE $\hat{\beta}$ and its Wald standard error mathematically invariant while matching the exact centered coordinate system used by `brms` in Chapters 3–5.
 - **Solver auditability:** Rather than calling a general-purpose black-box optimizer that can silently accept near-singular Hessians, we run our checked analytic Newton-Raphson solver (`R/ordinal.cpp`), which verifies exact score tolerance ($< 10^{-6}$), strict threshold ordering, and positive-definite observed information via Cholesky factorization—aborting immediately if any fit fails.
-- **Decision rule (two-sided $\alpha = 0.05$, $|z| > 1.96$):**
+- **Decision rule (two-sided** $\alpha = 0.05$, $|z| > 1.96$):
   - **Positive:** $z > 1.96$ ($\hat{\beta} > 0$, two-sided $p < 0.05$).
   - **Negative:** $z < -1.96$ ($\hat{\beta} < 0$, two-sided $p < 0.05$).
   - **Indeterminate:** $|z| \le 1.96$ ($p \ge 0.05$; does *not* establish equivalence or absence of effect).
 - **Strength of decision:** We report both frequentist $-\log_{10}(p)$ (where $-\log_{10}(0.05) \approx 1.30$) and the directional score $\Phi(z) = 1 - p_{\text{one-sided, benefit}} \in (0, 1)$. Note that $\Phi(z)$ is a frequentist tail score, *not* a posterior probability; averaging it across simulated trials describes repeated-study evidentiary strength rather than an individual patient's probability of benefit.
 
-## 2.2 Loading Upstream Artifacts & Verifying the C++ MLE Against `MASS::polr()`
+## 2.2 Loading upstream artifacts and verifying the C++ MLE against `MASS::polr()`
 
 ```{r setup}
 source("R/panther_helpers.R")
@@ -37,7 +34,7 @@ scenario_grid <- config$scenario_grid
 cancel_curve  <- config$cancel_curve
 ```
 
-Before executing 99,000 trials, we independently verify `ordinal_fit_cpp()` against `MASS::polr()` across **21 diverse simulated trials** spanning small ($n = 260$) and full ($N = 1{,}040$) sample sizes, low to high minority shares, and neutral to $-2\times$ harm.
+Before executing 99,000 trials, we independently verify `ordinal_fit_cpp()` against `MASS::polr()` across 21 diverse simulated trials spanning small ($n = 260$) and full ($N = 1{,}040$) sample sizes, low to high minority shares, and neutral to $-2\times$ harm.
 
 ```{r verify-mle-21}
 val_specs <- crossing(
@@ -108,7 +105,7 @@ mle_validation |>
   )
 ```
 
-## 2.3 Running the 99,000-Trial Frequentist Sweep & Checking Empirical Coverage
+## 2.3 Running the 99,000-trial frequentist sweep
 
 We execute all 99 scenarios $\times$ 1,000 replicates in parallel across cores using `simulate_scenario_paths()` (invoking `R/ordinal.cpp`) and verify that every single fit converged with gradient $< 10^{-6}$ and strictly positive SE.
 
@@ -216,11 +213,11 @@ cat(sprintf(
 
 Notice that empirical 95% Wald interval coverage of the balanced population projection stays close to nominal across the entire 99-cell surface (median **`r percent(median(freq_summary$coverage_95), accuracy = 0.1)`**, range **`r percent(min(freq_summary$coverage_95), accuracy = 0.1)`–`r percent(max(freq_summary$coverage_95), accuracy = 0.1)`**), confirming that model-based curvature remains well-behaved under balanced 1:1 allocation even when the underlying mixture departs from proportional odds.
 
-## 2.4 Visualizing Design (a): All-Comer Outcomes, Decision Strength & Minority Harm Risk
+## 2.4 Visualizing design (a): All-comer outcomes, decision strength, and minority harm risk
 
-### 1. Three-Way All-Comer Trial Outcomes
+### 1. Three-way all-comer trial outcomes
 
-*Visualization choice:* Seamless `geom_rect()` tiles aligned across three horizontal facets (**Positive**, **Indeterminate**, **Negative**) with the exact numerical zero-projection contour overlaid in dark dashed ink ensure zero visual gaps at the 1% and 49% boundary columns and make the entire decision partition readable at a glance.
+*Visualization choice:* Seamless `geom_rect()` tiles aligned across three horizontal facets (Positive, Indeterminate, Negative) with the exact numerical zero-projection contour overlaid in dark dashed ink ensure zero visual gaps at the 1% and 49% boundary columns and make the entire decision partition readable at a glance.
 
 ```{r plot-a-outcomes, fig.width=10.5, fig.height=4.8}
 freq_long <- freq_summary |>
@@ -250,9 +247,9 @@ ggplot(freq_long) +
   theme_panther()
 ```
 
-### 2. Strength of Frequentist Decision & Positive-Decision Risk When Minority Is Harmed
+### 2. Strength of frequentist decision and positive-decision risk when minority is harmed
 
-*Visualization choice:* Panel A plots median $-\log_{10}(p)$ (capped at 4) so readers can gauge evidentiary strength beyond the binary $p < 0.05$ cutoff. Panel B displays the probability of a **Positive pooled verdict when the minority is truly harmed ($m > 0$)** using high-contrast adaptive text colors (dark ink on bright yellow tiles, white ink on dark purple/black tiles).
+*Visualization choice:* Panel A plots median $-\log_{10}(p)$ (capped at 4) so readers can gauge evidentiary strength beyond the binary $p < 0.05$ cutoff. Panel B displays the probability of a Positive pooled verdict when the minority is truly harmed ($m > 0$) using high-contrast adaptive text colors (dark ink on bright yellow tiles, white ink on dark purple/black tiles).
 
 ```{r plot-a-strength-harm, fig.width=10.5, fig.height=5.2}
 p_str <- ggplot(freq_summary) +
@@ -310,7 +307,7 @@ p_harm <- ggplot(freq_summary) +
 p_str + p_harm
 ```
 
-### Key Quantitative Benchmarks for Design (a)
+### Key quantitative benchmarks for design (a)
 
 ```{r table-a-highlights}
 ex_5_2  <- filter(freq_summary, p_min == 0.05, harm_mult == 2.0)
@@ -344,11 +341,11 @@ freq_summary |>
 
 All key numbers computed directly from the 99,000 saved trials:
 
-- At **5% minority share and $-2\times$ harm**, Design (a) declares a Positive pooled result in **`r percent(ex_5_2$prob_positive, accuracy = 0.1)`** of trials (95% MC CI: `r percent(ex_5_2$pos_ci_lo, accuracy = 0.1)`–`r percent(ex_5_2$pos_ci_hi, accuracy = 0.1)`), projecting **`r sprintf("%.1f", ex_5_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 future minority candidates under universal adoption.
-- At **10% minority share and $-2\times$ harm**, Design (a) declares Positive in **`r percent(ex_10_2$prob_positive, accuracy = 0.1)`** of trials—projecting **`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 minority candidates (**`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_all)`** per 1,000 all-comers), even while net all-comer mortality decreases by **`r sprintf("%.1f", abs(ex_10_2$exp_net_deaths_per_1k_all))`** deaths per 1,000 due to majority survival gains.
-- At **40% minority share and $-2\times$ harm**, Positive declarations drop to **`r percent(ex_40_2$prob_positive, accuracy = 0.1)`**, while pooled Negative declarations reach **`r percent(ex_40_2$prob_negative, accuracy = 0.1)`** (rising to **`r percent(ex_49_2$prob_negative, accuracy = 0.1)`** at 49% minority share).
+- At **5%** minority share and$-2\times$ harm, Design (a) declares a Positive pooled result in **`r percent(ex_5_2$prob_positive, accuracy = 0.1)`** of trials (95% MC CI: `r percent(ex_5_2$pos_ci_lo, accuracy = 0.1)`–`r percent(ex_5_2$pos_ci_hi, accuracy = 0.1)`), projecting **`r sprintf("%.1f", ex_5_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 future minority candidates under universal adoption.
+- At 10% minority share and $-2\times$ harm, Design (a) declares Positive in **`r percent(ex_10_2$prob_positive, accuracy = 0.1)`** of trials—projecting **`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 minority candidates (**`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_all)`** per 1,000 all-comers), even while net all-comer mortality decreases by **`r sprintf("%.1f", abs(ex_10_2$exp_net_deaths_per_1k_all))`** deaths per 1,000 due to majority survival gains.
+- At 40% minority share and$-2\times$ harm, Positive declarations drop to **`r percent(ex_40_2$prob_positive, accuracy = 0.1)`**, while pooled Negative declarations reach **`r percent(ex_40_2$prob_negative, accuracy = 0.1)`** (rising to **`r percent(ex_49_2$prob_negative, accuracy = 0.1)`** at 49% minority share).
 
-## 2.5 Saving Outputs for Downstream Chapters
+## 2.5 Saving outputs for downstream chapters
 
 ```{r save-a}
 saveRDS(
@@ -364,4 +361,4 @@ cat(sprintf("Saved data/02_frequentist_results.rds (%.2f MB)\n",
             file.size("data/02_frequentist_results.rds") / (1024^2)))
 ```
 
-Next, **[Chapter 3](03-design-b-bayesian-fixed.qmd)** fits a live **`brms` + CmdStan** Bayesian proportional odds model to the exact same 1:1 cohorts, validates our centered-arm Laplace solver directly against real HMC/NUTS at the decision boundaries, and runs the 99,000-trial Bayesian fixed-sample sweep.
+Next, [**Chapter 3**](03-design-b-bayesian-fixed.qmd) fits a live **`brms` +** `CmdStan` Bayesian proportional odds model to the exact same 1:1 cohorts, validates our centered-arm Laplace solver directly against real HMC/NUTS at the decision boundaries, and runs the 99,000-trial Bayesian fixed-sample sweep.

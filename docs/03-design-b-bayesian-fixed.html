@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>3. Design (b): Fixed-Sample Trial Analyzed with Bayesian Methodology (brms) – Minority Harm in Clinical Trials (v2)</title>
+<title>3. Design (b): fixed-sample trial analysed with Bayesian methodology (brms) – Minority Harm in Clinical Trials</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -144,7 +144,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Minority Harm in Clinical Trials (v2)</span>
+    <span class="navbar-title">Minority Harm in Clinical Trials</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -156,6 +156,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./00-proseva-binary-primer.html"> 
+<span class="menu-text">0. PROSEVA Primer</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./01-panther-dgp-and-grid.html"> 
@@ -197,18 +201,18 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#statistical-design-switching-only-the-inferential-framework" id="toc-statistical-design-switching-only-the-inferential-framework" class="nav-link active" data-scroll-target="#statistical-design-switching-only-the-inferential-framework">3.1 Statistical Design: Switching Only the Inferential Framework</a>
+  <li><a href="#statistical-design-switching-only-the-inferential-framework" id="toc-statistical-design-switching-only-the-inferential-framework" class="nav-link active" data-scroll-target="#statistical-design-switching-only-the-inferential-framework">3.1 Statistical design: Switching only the inferential framework</a>
   <ul class="collapse">
   <li><a href="#why-these-exact-priors-and-coordinates" id="toc-why-these-exact-priors-and-coordinates" class="nav-link" data-scroll-target="#why-these-exact-priors-and-coordinates">Why These Exact Priors and Coordinates?</a></li>
   </ul></li>
-  <li><a href="#fitting-the-live-brms-cmdstan-cumulative-logit-model" id="toc-fitting-the-live-brms-cmdstan-cumulative-logit-model" class="nav-link" data-scroll-target="#fitting-the-live-brms-cmdstan-cumulative-logit-model">3.2 Fitting the Live <code>brms</code> + CmdStan Cumulative Logit Model</a></li>
-  <li><a href="#four-full-brms-hmc-posterior-case-studies-across-regimes" id="toc-four-full-brms-hmc-posterior-case-studies-across-regimes" class="nav-link" data-scroll-target="#four-full-brms-hmc-posterior-case-studies-across-regimes">3.3 Four Full <code>brms</code> HMC Posterior Case Studies Across Regimes</a></li>
-  <li><a href="#running-the-99000-trial-bayesian-fixed-sample-sweep" id="toc-running-the-99000-trial-bayesian-fixed-sample-sweep" class="nav-link" data-scroll-target="#running-the-99000-trial-bayesian-fixed-sample-sweep">3.4 Running the 99,000-Trial Bayesian Fixed-Sample Sweep</a>
+  <li><a href="#fitting-the-live-brms-cmdstan-cumulative-logit-model" id="toc-fitting-the-live-brms-cmdstan-cumulative-logit-model" class="nav-link" data-scroll-target="#fitting-the-live-brms-cmdstan-cumulative-logit-model">3.2 Fitting the Live <code>brms</code> + <code>CmdStan</code> Cumulative Logit Model</a></li>
+  <li><a href="#four-full-brms-hmc-posterior-case-studies-across-regimes" id="toc-four-full-brms-hmc-posterior-case-studies-across-regimes" class="nav-link" data-scroll-target="#four-full-brms-hmc-posterior-case-studies-across-regimes">3.3 Four full <code>brms</code> HMC posterior case studies across regimes</a></li>
+  <li><a href="#running-the-99000-trial-bayesian-fixed-sample-sweep" id="toc-running-the-99000-trial-bayesian-fixed-sample-sweep" class="nav-link" data-scroll-target="#running-the-99000-trial-bayesian-fixed-sample-sweep">3.4 Running the 99,000-trial Bayesian fixed-sample sweep</a>
   <ul class="collapse">
-  <li><a href="#boundary-targeted-validation-against-live-brms-hmcnuts" id="toc-boundary-targeted-validation-against-live-brms-hmcnuts" class="nav-link" data-scroll-target="#boundary-targeted-validation-against-live-brms-hmcnuts">Boundary-Targeted Validation Against Live <code>brms</code> HMC/NUTS</a></li>
+  <li><a href="#boundary-targeted-validation-against-live-brms-hmcnuts" id="toc-boundary-targeted-validation-against-live-brms-hmcnuts" class="nav-link" data-scroll-target="#boundary-targeted-validation-against-live-brms-hmcnuts">Boundary-targeted validation against live <code>brms</code> HMC/NUTS</a></li>
   </ul></li>
-  <li><a href="#visualizing-design-b-outcomes-posterior-strength-paired-shift-vs.-frequentist" id="toc-visualizing-design-b-outcomes-posterior-strength-paired-shift-vs.-frequentist" class="nav-link" data-scroll-target="#visualizing-design-b-outcomes-posterior-strength-paired-shift-vs.-frequentist">3.5 Visualizing Design (b): Outcomes, Posterior Strength &amp; Paired Shift vs.&nbsp;Frequentist</a></li>
-  <li><a href="#saving-outputs-for-downstream-chapters" id="toc-saving-outputs-for-downstream-chapters" class="nav-link" data-scroll-target="#saving-outputs-for-downstream-chapters">3.6 Saving Outputs for Downstream Chapters</a></li>
+  <li><a href="#visualising-design-b-outcomes-posterior-strength-and-paired-shift-vs-frequentist" id="toc-visualising-design-b-outcomes-posterior-strength-and-paired-shift-vs-frequentist" class="nav-link" data-scroll-target="#visualising-design-b-outcomes-posterior-strength-and-paired-shift-vs-frequentist">3.5 Visualising design (b): Outcomes, posterior strength, and paired shift vs frequentist</a></li>
+  <li><a href="#saving-outputs-for-downstream-chapters" id="toc-saving-outputs-for-downstream-chapters" class="nav-link" data-scroll-target="#saving-outputs-for-downstream-chapters">3.6 Saving outputs for downstream chapters</a></li>
   </ul>
 </nav>
     </div>
@@ -217,8 +221,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">3. Design (b): Fixed-Sample Trial Analyzed with Bayesian Methodology (<code>brms</code>)</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
-<p class="subtitle lead">Live Stan/CmdStan Cumulative Logit Inference, Boundary Validation &amp; 99,000-Trial Sweep</p>
+<div class="quarto-title-block"><div><h1 class="title">3. Design (b): fixed-sample trial analysed with Bayesian methodology (<code>brms</code>)</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<p class="subtitle lead">Live Stan/CmdStan cumulative logit Inference, boundary validation, and 99,000-trial sweep</p>
 </div>
 
 
@@ -236,15 +240,14 @@ window.Quarto = {
 
 
 <div class="pipeline-box">
-<p><strong>Pipeline Role:</strong> <em>Chapter 3 of 6 — Design (b)</em><br>
-<strong>Inputs:</strong> <code>data/01_config.rds</code>, <code>data/01_crn_pool.rds</code>, <code>data/02_frequentist_results.rds</code><br>
+<p><strong>Inputs:</strong> <code>data/01_config.rds</code>, <code>data/01_crn_pool.rds</code>, <code>data/02_frequentist_results.rds</code><br>
 <strong>Outputs:</strong><br>
 - <code>data/03_bayesian_fixed_results.rds</code> — 99,000 Bayesian fixed-sample trials, 99 scenario summaries (with coverage and paired contrasts vs.&nbsp;Design a), and boundary-targeted <code>brms</code> HMC validation<br>
 - <code>data/03_brms_template.rds</code> — Compiled <code>brms</code> + CmdStan cumulative logit template model reused with zero recompilation in Chapters 4 and 5</p>
 </div>
 <section id="statistical-design-switching-only-the-inferential-framework" class="level2">
-<h2 class="anchored" data-anchor-id="statistical-design-switching-only-the-inferential-framework">3.1 Statistical Design: Switching Only the Inferential Framework</h2>
-<p>In Design (b), trial conduct is <strong>identical</strong> to Design (a): the exact same <span class="math inline">\(N = 1{,}040\)</span> patients and 1:1 treatment assignments from <code>data/01_crn_pool.rds</code>. We switch only the analysis from frequentist MLE to a <strong>Bayesian cumulative logistic (proportional odds) model</strong>, matching PANTHER’s core modeling structure and <code>brms</code>’s internal centered-predictor parameterization:</p>
+<h2 class="anchored" data-anchor-id="statistical-design-switching-only-the-inferential-framework">3.1 Statistical design: Switching only the inferential framework</h2>
+<p>In Design (b), trial conduct is identical to Design (a): the exact same <span class="math inline">\(N = 1{,}040\)</span> patients and 1:1 treatment assignments from <code>data/01_crn_pool.rds</code>. We switch only the analysis from frequentist MLE to a Bayesian cumulative logistic (proportional odds) model, matching PANTHER’s core modeling structure and <code>brms</code>’s internal centered-predictor parameterization:</p>
 <p><span class="math display">\[\begin{aligned}
 Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta_i = \beta\,(\text{arm}_i - \bar{x}) \\
 \beta &amp;\sim \mathcal{N}(0,\; 0.75^2) \\
@@ -253,8 +256,8 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 <section id="why-these-exact-priors-and-coordinates" class="level3">
 <h3 class="anchored" data-anchor-id="why-these-exact-priors-and-coordinates">Why These Exact Priors and Coordinates?</h3>
 <ul>
-<li><strong>Weakly informative skeptical log-OR prior <span class="math inline">\(\beta \sim \mathcal{N}(0, 0.75^2)\)</span>:</strong> Places 95% prior probability on <span class="math inline">\(\text{OR} \in [0.23,\; 4.35]\)</span> centered symmetrically at <span class="math inline">\(\text{OR} = 1.00\)</span>. It gently regularizes implausible extreme effects in small interim cohorts while letting an <span class="math inline">\(N = 1{,}040\)</span> trial (<span class="math inline">\(\text{SE} \approx 0.11\)</span>) dominate the posterior.</li>
-<li><strong>Exact coordinate matching (<code>Xc = arm - mean(arm)</code>):</strong> Inside <code>brms::cumulative("logit")</code>, Stan automatically centers population-level predictors before applying the <code>Intercept</code> prior to the ordered thresholds <span class="math inline">\(\tau_{c,1:6}\)</span>. Our compiled C++ solver <code>R/ordinal.cpp</code> uses this <strong>exact same centered-arm coordinate system</strong> and keeps all 7 bands intact, eliminating the tiny prior mismatch that would otherwise arise under uncentered control-arm coordinates.</li>
+<li><strong>Weakly informative skeptical log-OR prior</strong> <span class="math inline">\(\beta \sim \mathcal{N}(0, 0.75^2)\)</span>: Places 95% prior probability on <span class="math inline">\(\text{OR} \in [0.23,\; 4.35]\)</span> centered symmetrically at <span class="math inline">\(\text{OR} = 1.00\)</span>. It gently regularizes implausible extreme effects in small interim cohorts while letting an <span class="math inline">\(N = 1{,}040\)</span> trial (<span class="math inline">\(\text{SE} \approx 0.11\)</span>) dominate the posterior.</li>
+<li><strong>Exact coordinate matching (<code>Xc = arm - mean(arm)</code>):</strong> Inside <code>brms::cumulative("logit")</code>, Stan automatically centers population-level predictors before applying the <code>Intercept</code> prior to the ordered thresholds <span class="math inline">\(\tau_{c,1:6}\)</span>. Our compiled C++ solver <code>R/ordinal.cpp</code> uses this exact same centered-arm coordinate system and keeps all 7 bands intact, eliminating the tiny prior mismatch that would otherwise arise under uncentered control-arm coordinates.</li>
 <li><strong>Decision rule (matching Design a’s 2.5% one-sided tails):</strong>
 <ul>
 <li><strong>Positive:</strong> <span class="math inline">\(\Pr(\text{OR} &gt; 1 \mid y) &gt; 0.975\)</span></li>
@@ -265,7 +268,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 </section>
 </section>
 <section id="fitting-the-live-brms-cmdstan-cumulative-logit-model" class="level2">
-<h2 class="anchored" data-anchor-id="fitting-the-live-brms-cmdstan-cumulative-logit-model">3.2 Fitting the Live <code>brms</code> + CmdStan Cumulative Logit Model</h2>
+<h2 class="anchored" data-anchor-id="fitting-the-live-brms-cmdstan-cumulative-logit-model">3.2 Fitting the Live <code>brms</code> + <code>CmdStan</code> Cumulative Logit Model</h2>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -365,23 +368,23 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 <span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
-<div id="hgjvlntwns" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#hgjvlntwns table {
+<div id="yvhzagdlqq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yvhzagdlqq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#hgjvlntwns thead, #hgjvlntwns tbody, #hgjvlntwns tfoot, #hgjvlntwns tr, #hgjvlntwns td, #hgjvlntwns th {
+#yvhzagdlqq thead, #yvhzagdlqq tbody, #yvhzagdlqq tfoot, #yvhzagdlqq tr, #yvhzagdlqq td, #yvhzagdlqq th {
   border-style: none;
 }
 
-#hgjvlntwns p {
+#yvhzagdlqq p {
   margin: 0;
   padding: 0;
 }
 
-#hgjvlntwns .gt_table {
+#yvhzagdlqq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -407,12 +410,12 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-left-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_caption {
+#yvhzagdlqq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#hgjvlntwns .gt_title {
+#yvhzagdlqq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -424,7 +427,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-bottom-width: 0;
 }
 
-#hgjvlntwns .gt_subtitle {
+#yvhzagdlqq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -436,7 +439,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-top-width: 0;
 }
 
-#hgjvlntwns .gt_heading {
+#yvhzagdlqq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -448,13 +451,13 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-right-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_bottom_border {
+#yvhzagdlqq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_col_headings {
+#yvhzagdlqq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -469,7 +472,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-right-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_col_heading {
+#yvhzagdlqq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -489,7 +492,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   overflow-x: hidden;
 }
 
-#hgjvlntwns .gt_column_spanner_outer {
+#yvhzagdlqq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -501,15 +504,15 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 4px;
 }
 
-#hgjvlntwns .gt_column_spanner_outer:first-child {
+#yvhzagdlqq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#hgjvlntwns .gt_column_spanner_outer:last-child {
+#yvhzagdlqq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#hgjvlntwns .gt_column_spanner {
+#yvhzagdlqq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -521,11 +524,11 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   width: 100%;
 }
 
-#hgjvlntwns .gt_spanner_row {
+#yvhzagdlqq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#hgjvlntwns .gt_group_heading {
+#yvhzagdlqq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -551,7 +554,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   text-align: left;
 }
 
-#hgjvlntwns .gt_empty_group_heading {
+#yvhzagdlqq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -566,15 +569,15 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   vertical-align: middle;
 }
 
-#hgjvlntwns .gt_from_md > :first-child {
+#yvhzagdlqq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#hgjvlntwns .gt_from_md > :last-child {
+#yvhzagdlqq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#hgjvlntwns .gt_row {
+#yvhzagdlqq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -593,7 +596,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   overflow-x: hidden;
 }
 
-#hgjvlntwns .gt_stub {
+#yvhzagdlqq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -606,7 +609,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#hgjvlntwns .gt_stub_row_group {
+#yvhzagdlqq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -620,15 +623,15 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   vertical-align: top;
 }
 
-#hgjvlntwns .gt_row_group_first td {
+#yvhzagdlqq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#hgjvlntwns .gt_row_group_first th {
+#yvhzagdlqq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#hgjvlntwns .gt_summary_row {
+#yvhzagdlqq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -638,16 +641,16 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#hgjvlntwns .gt_first_summary_row {
+#yvhzagdlqq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_first_summary_row.thick {
+#yvhzagdlqq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#hgjvlntwns .gt_last_summary_row {
+#yvhzagdlqq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -657,7 +660,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-bottom-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_grand_summary_row {
+#yvhzagdlqq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -667,7 +670,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#hgjvlntwns .gt_first_grand_summary_row {
+#yvhzagdlqq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -677,7 +680,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-top-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_last_grand_summary_row_top {
+#yvhzagdlqq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -687,11 +690,11 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-bottom-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_striped {
+#yvhzagdlqq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#hgjvlntwns .gt_table_body {
+#yvhzagdlqq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -700,7 +703,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-bottom-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_footnotes {
+#yvhzagdlqq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -714,7 +717,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-right-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_footnote {
+#yvhzagdlqq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -723,7 +726,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#hgjvlntwns .gt_sourcenotes {
+#yvhzagdlqq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -737,7 +740,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-right-color: #D3D3D3;
 }
 
-#hgjvlntwns .gt_sourcenote {
+#yvhzagdlqq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -745,72 +748,72 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#hgjvlntwns .gt_left {
+#yvhzagdlqq .gt_left {
   text-align: left;
 }
 
-#hgjvlntwns .gt_center {
+#yvhzagdlqq .gt_center {
   text-align: center;
 }
 
-#hgjvlntwns .gt_right {
+#yvhzagdlqq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#hgjvlntwns .gt_font_normal {
+#yvhzagdlqq .gt_font_normal {
   font-weight: normal;
 }
 
-#hgjvlntwns .gt_font_bold {
+#yvhzagdlqq .gt_font_bold {
   font-weight: bold;
 }
 
-#hgjvlntwns .gt_font_italic {
+#yvhzagdlqq .gt_font_italic {
   font-style: italic;
 }
 
-#hgjvlntwns .gt_super {
+#yvhzagdlqq .gt_super {
   font-size: 65%;
 }
 
-#hgjvlntwns .gt_footnote_marks {
+#yvhzagdlqq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#hgjvlntwns .gt_asterisk {
+#yvhzagdlqq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#hgjvlntwns .gt_indent_1 {
+#yvhzagdlqq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#hgjvlntwns .gt_indent_2 {
+#yvhzagdlqq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#hgjvlntwns .gt_indent_3 {
+#yvhzagdlqq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#hgjvlntwns .gt_indent_4 {
+#yvhzagdlqq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#hgjvlntwns .gt_indent_5 {
+#yvhzagdlqq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#hgjvlntwns .katex-display {
+#yvhzagdlqq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#hgjvlntwns div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yvhzagdlqq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -878,8 +881,8 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 </div>
 </section>
 <section id="four-full-brms-hmc-posterior-case-studies-across-regimes" class="level2">
-<h2 class="anchored" data-anchor-id="four-full-brms-hmc-posterior-case-studies-across-regimes">3.3 Four Full <code>brms</code> HMC Posterior Case Studies Across Regimes</h2>
-<p>Using <code>update(brms_template, newdata = ..., recompile = FALSE)</code> lets us refit genuine 4-chain Stan HMC/NUTS posteriors in under a second per trial! Below we fit <strong>four realized trials</strong> (all from replicate 7) spanning weak to overwhelming minority harm, visualizing the exact HMC posterior densities via <code>ggdist::stat_halfeye()</code> and comparing them directly against the centered-arm Laplace approximation.</p>
+<h2 class="anchored" data-anchor-id="four-full-brms-hmc-posterior-case-studies-across-regimes">3.3 Four full <code>brms</code> HMC posterior case studies across regimes</h2>
+<p>Using <code>update(brms_template, newdata = ..., recompile = FALSE)</code> lets us refit genuine 4-chain Stan HMC/NUTS posteriors. Below we fit four realised trials (all from replicate 7) spanning weak to overwhelming minority harm, visualizing the exact HMC posterior densities via <code>ggdist::stat_halfeye()</code> and comparing them directly against the centered-arm Laplace approximation.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -960,8 +963,8 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 </div>
 </section>
 <section id="running-the-99000-trial-bayesian-fixed-sample-sweep" class="level2">
-<h2 class="anchored" data-anchor-id="running-the-99000-trial-bayesian-fixed-sample-sweep">3.4 Running the 99,000-Trial Bayesian Fixed-Sample Sweep</h2>
-<p>Running 4-chain Stan HMC across 99,000 trials would require ~20+ hours, whereas our checked C++ Newton-Laplace solver (<code>R/ordinal.cpp</code>) targets the <strong>exact same centered-arm posterior</strong> in ~2 seconds across all 99,000 trials. Below we run the full sweep and immediately validate it <strong>directly against live <code>brms</code> HMC/NUTS on the actual borderline trials closest to every decision threshold</strong>.</p>
+<h2 class="anchored" data-anchor-id="running-the-99000-trial-bayesian-fixed-sample-sweep">3.4 Running the 99,000-trial Bayesian fixed-sample sweep</h2>
+<p>Running 4-chain Stan HMC across 99,000 trials would require ~20+ hours, whereas our checked C++ Newton-Laplace solver (<code>R/ordinal.cpp</code>) targets the exact same centered-arm posterior in ~2 seconds across all 99,000 trials. Below we run the full sweep and immediately validate it directly against live <code>brms</code> HMC/NUTS on the actual borderline trials closest to every decision threshold.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1063,8 +1066,8 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 </details>
 </div>
 <section id="boundary-targeted-validation-against-live-brms-hmcnuts" class="level3">
-<h3 class="anchored" data-anchor-id="boundary-targeted-validation-against-live-brms-hmcnuts">Boundary-Targeted Validation Against Live <code>brms</code> HMC/NUTS</h3>
-<p>Average agreement across easy scenarios does not prove accuracy near decision thresholds! Below, we deliberately pick the <strong>5 fixed-sample trials closest to each critical posterior boundary</strong> (<code>0.025</code>, <code>0.975</code>, <code>0.99</code>, <code>0.01</code> on <code>P(OR &gt; 1)</code>, plus <code>0.05</code> on <code>P(OR &gt; 1.20)</code>), refit each one with <strong>real <code>brms</code> + CmdStan HMC (4 chains <span class="math inline">\(\times\)</span> 4,000 post-warmup draws = 16,000 draws)</strong>, and report exact tail discrepancies, MCMC diagnostics, and whether Laplace and HMC land on the same side of the threshold.</p>
+<h3 class="anchored" data-anchor-id="boundary-targeted-validation-against-live-brms-hmcnuts">Boundary-targeted validation against live <code>brms</code> HMC/NUTS</h3>
+<p>Average agreement across easy scenarios does not prove accuracy near decision thresholds! Below, we deliberately pick the 5 fixed-sample trials closest to each critical posterior boundary (<code>0.025</code>, <code>0.975</code>, <code>0.99</code>, <code>0.01</code> on <code>P(OR &gt; 1)</code>, plus <code>0.05</code> on <code>P(OR &gt; 1.20)</code>), refit each one with real <code>brms</code> + <code>CmdStan</code> HMC (4 chains <span class="math inline">\(\times\)</span> 4,000 post-warmup draws = 16,000 draws), and report exact tail discrepancies, MCMC diagnostics, and whether Laplace and HMC land on the same side of the threshold.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1116,23 +1119,23 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 <span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
-<div id="xtuaqhyzdm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#xtuaqhyzdm table {
+<div id="fpxlajpqlp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#fpxlajpqlp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#xtuaqhyzdm thead, #xtuaqhyzdm tbody, #xtuaqhyzdm tfoot, #xtuaqhyzdm tr, #xtuaqhyzdm td, #xtuaqhyzdm th {
+#fpxlajpqlp thead, #fpxlajpqlp tbody, #fpxlajpqlp tfoot, #fpxlajpqlp tr, #fpxlajpqlp td, #fpxlajpqlp th {
   border-style: none;
 }
 
-#xtuaqhyzdm p {
+#fpxlajpqlp p {
   margin: 0;
   padding: 0;
 }
 
-#xtuaqhyzdm .gt_table {
+#fpxlajpqlp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1158,12 +1161,12 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-left-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_caption {
+#fpxlajpqlp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#xtuaqhyzdm .gt_title {
+#fpxlajpqlp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1175,7 +1178,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-bottom-width: 0;
 }
 
-#xtuaqhyzdm .gt_subtitle {
+#fpxlajpqlp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1187,7 +1190,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-top-width: 0;
 }
 
-#xtuaqhyzdm .gt_heading {
+#fpxlajpqlp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1199,13 +1202,13 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-right-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_bottom_border {
+#fpxlajpqlp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_col_headings {
+#fpxlajpqlp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1220,7 +1223,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-right-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_col_heading {
+#fpxlajpqlp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1240,7 +1243,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   overflow-x: hidden;
 }
 
-#xtuaqhyzdm .gt_column_spanner_outer {
+#fpxlajpqlp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1252,15 +1255,15 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 4px;
 }
 
-#xtuaqhyzdm .gt_column_spanner_outer:first-child {
+#fpxlajpqlp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#xtuaqhyzdm .gt_column_spanner_outer:last-child {
+#fpxlajpqlp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#xtuaqhyzdm .gt_column_spanner {
+#fpxlajpqlp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1272,11 +1275,11 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   width: 100%;
 }
 
-#xtuaqhyzdm .gt_spanner_row {
+#fpxlajpqlp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#xtuaqhyzdm .gt_group_heading {
+#fpxlajpqlp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1302,7 +1305,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   text-align: left;
 }
 
-#xtuaqhyzdm .gt_empty_group_heading {
+#fpxlajpqlp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1317,15 +1320,15 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   vertical-align: middle;
 }
 
-#xtuaqhyzdm .gt_from_md > :first-child {
+#fpxlajpqlp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#xtuaqhyzdm .gt_from_md > :last-child {
+#fpxlajpqlp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#xtuaqhyzdm .gt_row {
+#fpxlajpqlp .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1344,7 +1347,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   overflow-x: hidden;
 }
 
-#xtuaqhyzdm .gt_stub {
+#fpxlajpqlp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1357,7 +1360,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#xtuaqhyzdm .gt_stub_row_group {
+#fpxlajpqlp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1371,15 +1374,15 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   vertical-align: top;
 }
 
-#xtuaqhyzdm .gt_row_group_first td {
+#fpxlajpqlp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#xtuaqhyzdm .gt_row_group_first th {
+#fpxlajpqlp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#xtuaqhyzdm .gt_summary_row {
+#fpxlajpqlp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1389,16 +1392,16 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#xtuaqhyzdm .gt_first_summary_row {
+#fpxlajpqlp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_first_summary_row.thick {
+#fpxlajpqlp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#xtuaqhyzdm .gt_last_summary_row {
+#fpxlajpqlp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1408,7 +1411,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-bottom-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_grand_summary_row {
+#fpxlajpqlp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1418,7 +1421,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#xtuaqhyzdm .gt_first_grand_summary_row {
+#fpxlajpqlp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1428,7 +1431,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-top-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_last_grand_summary_row_top {
+#fpxlajpqlp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1438,11 +1441,11 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-bottom-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_striped {
+#fpxlajpqlp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#xtuaqhyzdm .gt_table_body {
+#fpxlajpqlp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1451,7 +1454,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-bottom-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_footnotes {
+#fpxlajpqlp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1465,7 +1468,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-right-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_footnote {
+#fpxlajpqlp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1474,7 +1477,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#xtuaqhyzdm .gt_sourcenotes {
+#fpxlajpqlp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1488,7 +1491,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   border-right-color: #D3D3D3;
 }
 
-#xtuaqhyzdm .gt_sourcenote {
+#fpxlajpqlp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1496,72 +1499,72 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
   padding-right: 5px;
 }
 
-#xtuaqhyzdm .gt_left {
+#fpxlajpqlp .gt_left {
   text-align: left;
 }
 
-#xtuaqhyzdm .gt_center {
+#fpxlajpqlp .gt_center {
   text-align: center;
 }
 
-#xtuaqhyzdm .gt_right {
+#fpxlajpqlp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#xtuaqhyzdm .gt_font_normal {
+#fpxlajpqlp .gt_font_normal {
   font-weight: normal;
 }
 
-#xtuaqhyzdm .gt_font_bold {
+#fpxlajpqlp .gt_font_bold {
   font-weight: bold;
 }
 
-#xtuaqhyzdm .gt_font_italic {
+#fpxlajpqlp .gt_font_italic {
   font-style: italic;
 }
 
-#xtuaqhyzdm .gt_super {
+#fpxlajpqlp .gt_super {
   font-size: 65%;
 }
 
-#xtuaqhyzdm .gt_footnote_marks {
+#fpxlajpqlp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#xtuaqhyzdm .gt_asterisk {
+#fpxlajpqlp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#xtuaqhyzdm .gt_indent_1 {
+#fpxlajpqlp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#xtuaqhyzdm .gt_indent_2 {
+#fpxlajpqlp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#xtuaqhyzdm .gt_indent_3 {
+#fpxlajpqlp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#xtuaqhyzdm .gt_indent_4 {
+#fpxlajpqlp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#xtuaqhyzdm .gt_indent_5 {
+#fpxlajpqlp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#xtuaqhyzdm .katex-display {
+#fpxlajpqlp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#xtuaqhyzdm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#fpxlajpqlp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1648,11 +1651,11 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 </div>
 </div>
 </div>
-<p>Across all five adversarial boundary trials, the maximum absolute discrepancy between our C++ centered-arm Laplace tail and 16,000-draw <code>brms</code> HMC/NUTS is <strong>0.0017</strong> (on the order of MCMC Monte Carlo noise itself!). Empirical 95% credible interval coverage of the balanced population projection across the 99 grid cells is <strong>95.3%</strong> (range <strong>94.7%–95.9%</strong>).</p>
+<p>Across all five adversarial boundary trials, the maximum absolute discrepancy between our C++ centered-arm Laplace tail and 16,000-draw <code>brms</code> HMC/NUTS is <strong>0.0017</strong> (on the order of MCMC Monte Carlo noise). Empirical 95% credible interval coverage of the balanced population projection across the 99 grid cells is <strong>95.3%</strong> (range <strong>94.7%–95.9%</strong>).</p>
 </section>
 </section>
-<section id="visualizing-design-b-outcomes-posterior-strength-paired-shift-vs.-frequentist" class="level2">
-<h2 class="anchored" data-anchor-id="visualizing-design-b-outcomes-posterior-strength-paired-shift-vs.-frequentist">3.5 Visualizing Design (b): Outcomes, Posterior Strength &amp; Paired Shift vs.&nbsp;Frequentist</h2>
+<section id="visualising-design-b-outcomes-posterior-strength-and-paired-shift-vs-frequentist" class="level2">
+<h2 class="anchored" data-anchor-id="visualising-design-b-outcomes-posterior-strength-and-paired-shift-vs-frequentist">3.5 Visualising design (b): Outcomes, posterior strength, and paired shift vs frequentist</h2>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1763,10 +1766,10 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 </div>
 </div>
 </div>
-<p>Across all 99 scenarios, switching solely from frequentist MLE to weakly informative Bayesian inference shifts the Positive decision frequency by <strong>-1.40 to +0.00 percentage points</strong> (mean <strong>-0.56 pp</strong>), and leaves in-trial minority exposure strictly unchanged. Bayesian inference yields richer posterior probability statements, <strong>but provides virtually zero structural protection against unstratified minority harm</strong>.</p>
+<p>Across all 99 scenarios, switching solely from frequentist MLE to weakly informative Bayesian inference shifts the Positive decision frequency by <strong>-1.40 to +0.00</strong> percentage points (mean -0.56 pp), and leaves in-trial minority exposure strictly unchanged. Bayesian inference yields richer posterior probability statements, but provides virtually zero structural protection against unstratified minority harm.</p>
 </section>
 <section id="saving-outputs-for-downstream-chapters" class="level2">
-<h2 class="anchored" data-anchor-id="saving-outputs-for-downstream-chapters">3.6 Saving Outputs for Downstream Chapters</h2>
+<h2 class="anchored" data-anchor-id="saving-outputs-for-downstream-chapters">3.6 Saving outputs for downstream chapters</h2>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1787,7 +1790,7 @@ Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta
 <pre><code>Saved data/03_bayesian_fixed_results.rds (6.40 MB) and data/03_brms_template.rds</code></pre>
 </div>
 </div>
-<p>Next, <strong><a href="./04-design-c-bayesian-adaptive.html">Chapter 4</a></strong> adds <strong>Response-Adaptive Randomization (RAR)</strong> across 4 sequential enrollment blocks without early stopping, archives all 396,000 interim looks, validates imbalanced adaptive posteriors with live <code>brms</code> HMC, and quantifies the <strong>RAR exposure paradox</strong>.</p>
+<p>Next, <a href="./04-design-c-bayesian-adaptive.html"><strong>Chapter 4</strong></a> adds Response-Adaptive Randomization (RAR) across 4 sequential enrollment blocks without early stopping, archives all 396,000 interim looks, validates imbalanced adaptive posteriors with live <code>brms</code> HMC, and quantifies the RAR exposure paradox.</p>
 
 
 <!-- -->
@@ -2264,465 +2267,464 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb19" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "3. Design (b): Fixed-Sample Trial Analyzed with Bayesian Methodology (`brms`)"</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Live Stan/CmdStan Cumulative Logit Inference, Boundary Validation &amp; 99,000-Trial Sweep"</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "3. Design (b): fixed-sample trial analysed with Bayesian methodology (`brms`)"</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Live Stan/CmdStan cumulative logit Inference, boundary validation, and 99,000-trial sweep"</span></span>
 <span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>::: {.pipeline-box}</span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>**Pipeline Role:** *Chapter 3 of 6 — Design (b)*  </span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>**Inputs:** <span class="in">`data/01_config.rds`</span>, <span class="in">`data/01_crn_pool.rds`</span>, <span class="in">`data/02_frequentist_results.rds`</span>  </span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>**Outputs:**  </span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/03_bayesian_fixed_results.rds`</span> — 99,000 Bayesian fixed-sample trials, 99 scenario summaries (with coverage and paired contrasts vs. Design a), and boundary-targeted <span class="in">`brms`</span> HMC validation  </span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/03_brms_template.rds`</span> — Compiled <span class="in">`brms`</span> + CmdStan cumulative logit template model reused with zero recompilation in Chapters 4 and 5</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.1 Statistical Design: Switching Only the Inferential Framework</span></span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>In Design (b), trial conduct is **identical** to Design (a): the exact same $N = 1{,}040$ patients and 1:1 treatment assignments from `data/01_crn_pool.rds`. We switch only the analysis from frequentist MLE to a **Bayesian cumulative logistic (proportional odds) model**, matching PANTHER's core modeling structure and <span class="in">`brms`</span>'s internal centered-predictor parameterization:</span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>$$\begin{aligned}</span>
-<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta_i = \beta\,(\text{arm}_i - \bar{x}) <span class="sc">\\</span></span>
-<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>\beta &amp;\sim \mathcal{N}(0,\; 0.75^2) <span class="sc">\\</span></span>
-<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>\tau_{c,k} &amp;\sim \mathcal{N}(0,\; 5^2), \qquad \tau_{c,1} &lt; \tau_{c,2} &lt; \dots &lt; \tau_{c,6}</span>
-<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>\end{aligned}$$</span>
-<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why These Exact Priors and Coordinates?</span></span>
-<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Weakly informative skeptical log-OR prior $\beta \sim \mathcal{N}(0, 0.75^2)$:** Places 95% prior probability on $\text{OR} \in <span class="co">[</span><span class="ot">0.23,\; 4.35</span><span class="co">]</span>$ centered symmetrically at $\text{OR} = 1.00$. It gently regularizes implausible extreme effects in small interim cohorts while letting an $N = 1{,}040$ trial ($\text{SE} \approx 0.11$) dominate the posterior.</span>
-<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Exact coordinate matching (`Xc = arm - mean(arm)`):** Inside `brms::cumulative("logit")`, Stan automatically centers population-level predictors before applying the `Intercept` prior to the ordered thresholds $\tau_{c,1:6}$. Our compiled C++ solver `R/ordinal.cpp` uses this **exact same centered-arm coordinate system** and keeps all 7 bands intact, eliminating the tiny prior mismatch that would otherwise arise under uncentered control-arm coordinates.</span>
-<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Decision rule (matching Design a's 2.5% one-sided tails):**</span>
-<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Positive:** $\Pr(\text{OR} &gt; 1 \mid y) &gt; 0.975$</span>
-<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Negative:** $\Pr(\text{OR} &lt; 1 \mid y) &gt; 0.975$ (i.e., $\Pr(\text{OR} &gt; 1 \mid y) &lt; 0.025$)</span>
-<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Indeterminate:** $0.025 \le \Pr(\text{OR} &gt; 1 \mid y) \le 0.975$</span>
-<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.2 Fitting the Live `brms` + CmdStan Cumulative Logit Model</span></span>
-<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
-<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a><span class="in">source("R/panther_helpers.R")</span></span>
-<span id="cb19-37"><a href="#cb19-37" aria-hidden="true" tabindex="-1"></a><span class="in">library(brms)</span></span>
-<span id="cb19-38"><a href="#cb19-38" aria-hidden="true" tabindex="-1"></a><span class="in">library(ggdist)</span></span>
-<span id="cb19-39"><a href="#cb19-39" aria-hidden="true" tabindex="-1"></a><span class="in">library(posterior)</span></span>
-<span id="cb19-40"><a href="#cb19-40" aria-hidden="true" tabindex="-1"></a><span class="in">library(gt)</span></span>
-<span id="cb19-41"><a href="#cb19-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-42"><a href="#cb19-42" aria-hidden="true" tabindex="-1"></a><span class="in">cmdstan_ver &lt;- configure_cmdstan_brms()</span></span>
-<span id="cb19-43"><a href="#cb19-43" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf("Active Stan backend: brms %s + cmdstanr %s (CmdStan %s)\n",</span></span>
-<span id="cb19-44"><a href="#cb19-44" aria-hidden="true" tabindex="-1"></a><span class="in">            packageVersion("brms"), packageVersion("cmdstanr"), cmdstan_ver))</span></span>
-<span id="cb19-45"><a href="#cb19-45" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-46"><a href="#cb19-46" aria-hidden="true" tabindex="-1"></a><span class="in">config       &lt;- readRDS("data/01_config.rds")</span></span>
-<span id="cb19-47"><a href="#cb19-47" aria-hidden="true" tabindex="-1"></a><span class="in">crn_pool     &lt;- readRDS("data/01_crn_pool.rds")</span></span>
-<span id="cb19-48"><a href="#cb19-48" aria-hidden="true" tabindex="-1"></a><span class="in">freq_results &lt;- readRDS("data/02_frequentist_results.rds")</span></span>
-<span id="cb19-49"><a href="#cb19-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-50"><a href="#cb19-50" aria-hidden="true" tabindex="-1"></a><span class="in">scenario_grid &lt;- config$scenario_grid</span></span>
-<span id="cb19-51"><a href="#cb19-51" aria-hidden="true" tabindex="-1"></a><span class="in">cancel_curve  &lt;- config$cancel_curve</span></span>
-<span id="cb19-52"><a href="#cb19-52" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb19-53"><a href="#cb19-53" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-54"><a href="#cb19-54" aria-hidden="true" tabindex="-1"></a>We compile and fit our canonical <span class="in">`brms`</span> model live via <span class="in">`cmdstanr`</span> on replicate 7 of a representative mixed scenario (<span class="in">`p_min = 20%`</span>, <span class="in">`harm_mult = 1.0`</span>), inspect the exact Stan code (<span class="in">`make_stancode()`</span>) to verify <span class="in">`Xc`</span> centering and prior placement, check MCMC convergence diagnostics ($\hat{R}$, bulk/tail ESS, divergences), and run a posterior predictive check (<span class="in">`pp_check`</span>).</span>
-<span id="cb19-55"><a href="#cb19-55" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-56"><a href="#cb19-56" aria-hidden="true" tabindex="-1"></a><span class="in">```{r fit-brms-template, fig.width=9.5, fig.height=4.4}</span></span>
-<span id="cb19-57"><a href="#cb19-57" aria-hidden="true" tabindex="-1"></a><span class="in"># Extract replicate 7 from the exact Design (a) fixed 1:1 cohort at (p_min = 20%, m = 1.0)</span></span>
-<span id="cb19-58"><a href="#cb19-58" aria-hidden="true" tabindex="-1"></a><span class="in">demo_row &lt;- freq_results$trials |&gt; filter(p_min == 0.20, harm_mult == 1.0, rep == 7L)</span></span>
-<span id="cb19-59"><a href="#cb19-59" aria-hidden="true" tabindex="-1"></a><span class="in">demo_n0  &lt;- as.numeric(demo_row[1, paste0("n0_", 1:7)])</span></span>
-<span id="cb19-60"><a href="#cb19-60" aria-hidden="true" tabindex="-1"></a><span class="in">demo_n1  &lt;- as.numeric(demo_row[1, paste0("n1_", 1:7)])</span></span>
-<span id="cb19-61"><a href="#cb19-61" aria-hidden="true" tabindex="-1"></a><span class="in">demo_df  &lt;- counts_to_trial_df(demo_n0, demo_n1, config$band_labels)</span></span>
-<span id="cb19-62"><a href="#cb19-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-63"><a href="#cb19-63" aria-hidden="true" tabindex="-1"></a><span class="in">brms_priors &lt;- c(</span></span>
-<span id="cb19-64"><a href="#cb19-64" aria-hidden="true" tabindex="-1"></a><span class="in">  prior(normal(0, 0.75), class = "b"),</span></span>
-<span id="cb19-65"><a href="#cb19-65" aria-hidden="true" tabindex="-1"></a><span class="in">  prior(normal(0, 5),    class = "Intercept")</span></span>
-<span id="cb19-66"><a href="#cb19-66" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb19-67"><a href="#cb19-67" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-68"><a href="#cb19-68" aria-hidden="true" tabindex="-1"></a><span class="in"># Inspect exact Stan model lines generated by brms</span></span>
-<span id="cb19-69"><a href="#cb19-69" aria-hidden="true" tabindex="-1"></a><span class="in">stancode_lines &lt;- strsplit(</span></span>
-<span id="cb19-70"><a href="#cb19-70" aria-hidden="true" tabindex="-1"></a><span class="in">  make_stancode(osfd_band ~ arm, data = demo_df, family = cumulative("logit"), prior = brms_priors),</span></span>
-<span id="cb19-71"><a href="#cb19-71" aria-hidden="true" tabindex="-1"></a><span class="in">  "\n"</span></span>
-<span id="cb19-72"><a href="#cb19-72" aria-hidden="true" tabindex="-1"></a><span class="in">)[[1]]</span></span>
-<span id="cb19-73"><a href="#cb19-73" aria-hidden="true" tabindex="-1"></a><span class="in">cat("Key Stan lines generated by brms::make_stancode():\n")</span></span>
-<span id="cb19-74"><a href="#cb19-74" aria-hidden="true" tabindex="-1"></a><span class="in">cat(paste(stancode_lines[grep("Xc\\[|ordered_logistic|lprior \\+= normal_lpdf|mu \\+=", stancode_lines)], collapse = "\n"), "\n\n")</span></span>
-<span id="cb19-75"><a href="#cb19-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-76"><a href="#cb19-76" aria-hidden="true" tabindex="-1"></a><span class="in"># Compile and sample the live brms + CmdStan template fit (saved for fast reuse in Ch. 4-5)</span></span>
-<span id="cb19-77"><a href="#cb19-77" aria-hidden="true" tabindex="-1"></a><span class="in">demo_brms &lt;- fit_brms_po(</span></span>
-<span id="cb19-78"><a href="#cb19-78" aria-hidden="true" tabindex="-1"></a><span class="in">  demo_df,</span></span>
-<span id="cb19-79"><a href="#cb19-79" aria-hidden="true" tabindex="-1"></a><span class="in">  template_fit  = NULL,</span></span>
-<span id="cb19-80"><a href="#cb19-80" aria-hidden="true" tabindex="-1"></a><span class="in">  prior_sd_beta = config$prior_sd_beta,</span></span>
-<span id="cb19-81"><a href="#cb19-81" aria-hidden="true" tabindex="-1"></a><span class="in">  prior_sd_tau  = config$prior_sd_tau,</span></span>
-<span id="cb19-82"><a href="#cb19-82" aria-hidden="true" tabindex="-1"></a><span class="in">  futility_or   = config$early_fut_or,</span></span>
-<span id="cb19-83"><a href="#cb19-83" aria-hidden="true" tabindex="-1"></a><span class="in">  chains = 4L, iter = 2000L, warmup = 1000L, seed = 20260301L</span></span>
-<span id="cb19-84"><a href="#cb19-84" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb19-85"><a href="#cb19-85" aria-hidden="true" tabindex="-1"></a><span class="in">brms_template &lt;- demo_brms$fit</span></span>
-<span id="cb19-86"><a href="#cb19-86" aria-hidden="true" tabindex="-1"></a><span class="in">saveRDS(brms_template, "data/03_brms_template.rds")</span></span>
-<span id="cb19-87"><a href="#cb19-87" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-88"><a href="#cb19-88" aria-hidden="true" tabindex="-1"></a><span class="in">demo_brms$summary |&gt;</span></span>
-<span id="cb19-89"><a href="#cb19-89" aria-hidden="true" tabindex="-1"></a><span class="in">  transmute(</span></span>
-<span id="cb19-90"><a href="#cb19-90" aria-hidden="true" tabindex="-1"></a><span class="in">    `Mean Log-OR` = mean_beta,</span></span>
-<span id="cb19-91"><a href="#cb19-91" aria-hidden="true" tabindex="-1"></a><span class="in">    `Posterior SD` = sd_beta,</span></span>
-<span id="cb19-92"><a href="#cb19-92" aria-hidden="true" tabindex="-1"></a><span class="in">    `Median OR` = median_or,</span></span>
-<span id="cb19-93"><a href="#cb19-93" aria-hidden="true" tabindex="-1"></a><span class="in">    `95% CrI (OR)` = sprintf("[%.3f, %.3f]", ci_low_or, ci_high_or),</span></span>
-<span id="cb19-94"><a href="#cb19-94" aria-hidden="true" tabindex="-1"></a><span class="in">    `P(OR &gt; 1)` = percent(prob_gt_1, accuracy = 0.1),</span></span>
-<span id="cb19-95"><a href="#cb19-95" aria-hidden="true" tabindex="-1"></a><span class="in">    `P(OR &gt; 1.20)` = percent(prob_gt_fut, accuracy = 0.1),</span></span>
-<span id="cb19-96"><a href="#cb19-96" aria-hidden="true" tabindex="-1"></a><span class="in">    `R-hat` = rhat,</span></span>
-<span id="cb19-97"><a href="#cb19-97" aria-hidden="true" tabindex="-1"></a><span class="in">    `Bulk ESS` = round(ess_bulk),</span></span>
-<span id="cb19-98"><a href="#cb19-98" aria-hidden="true" tabindex="-1"></a><span class="in">    `Tail ESS` = round(ess_tail),</span></span>
-<span id="cb19-99"><a href="#cb19-99" aria-hidden="true" tabindex="-1"></a><span class="in">    `Divergences` = divergences</span></span>
-<span id="cb19-100"><a href="#cb19-100" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb19-101"><a href="#cb19-101" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
-<span id="cb19-102"><a href="#cb19-102" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(`Mean Log-OR`, `Posterior SD`, `Median OR`), decimals = 4) |&gt;</span></span>
-<span id="cb19-103"><a href="#cb19-103" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = `R-hat`, decimals = 4) |&gt;</span></span>
-<span id="cb19-104"><a href="#cb19-104" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
-<span id="cb19-105"><a href="#cb19-105" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Live brms + CmdStan HMC Diagnostics (Replicate 7: 20% Minority, -1.0x Harm)",</span></span>
-<span id="cb19-106"><a href="#cb19-106" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "4 chains x 1,000 post-warmup draws; zero divergences and R-hat = 1.000 confirm clean NUTS geometry"</span></span>
-<span id="cb19-107"><a href="#cb19-107" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb19-108"><a href="#cb19-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-109"><a href="#cb19-109" aria-hidden="true" tabindex="-1"></a><span class="in"># Posterior predictive check across all 7 OSFD bands by treatment arm</span></span>
-<span id="cb19-110"><a href="#cb19-110" aria-hidden="true" tabindex="-1"></a><span class="in">pp_check(brms_template, type = "bars_grouped", group = "arm", ndraws = 100) +</span></span>
-<span id="cb19-111"><a href="#cb19-111" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(breaks = 1:7, labels = config$band_labels) +</span></span>
-<span id="cb19-112"><a href="#cb19-112" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
-<span id="cb19-113"><a href="#cb19-113" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Posterior Predictive Check (brms): Observed vs. Replicated 7-Band OSFD Counts",</span></span>
-<span id="cb19-114"><a href="#cb19-114" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "arm = 0 (Usual Care) vs. arm = 1 (Active Intervention); dark bars = observed data, points/intervals = 100 posterior predictive draws",</span></span>
-<span id="cb19-115"><a href="#cb19-115" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "28-Day OSFD Band",</span></span>
-<span id="cb19-116"><a href="#cb19-116" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Patient Count"</span></span>
-<span id="cb19-117"><a href="#cb19-117" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb19-118"><a href="#cb19-118" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther() +</span></span>
-<span id="cb19-119"><a href="#cb19-119" aria-hidden="true" tabindex="-1"></a><span class="in">  theme(axis.text.x = element_text(angle = 25, hjust = 1))</span></span>
-<span id="cb19-120"><a href="#cb19-120" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb19-121"><a href="#cb19-121" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-122"><a href="#cb19-122" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.3 Four Full `brms` HMC Posterior Case Studies Across Regimes</span></span>
-<span id="cb19-123"><a href="#cb19-123" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-124"><a href="#cb19-124" aria-hidden="true" tabindex="-1"></a>Using <span class="in">`update(brms_template, newdata = ..., recompile = FALSE)`</span> lets us refit genuine 4-chain Stan HMC/NUTS posteriors in under a second per trial! Below we fit **four realized trials** (all from replicate 7) spanning weak to overwhelming minority harm, visualizing the exact HMC posterior densities via <span class="in">`ggdist::stat_halfeye()`</span> and comparing them directly against the centered-arm Laplace approximation.</span>
-<span id="cb19-125"><a href="#cb19-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-126"><a href="#cb19-126" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-b-posteriors, fig.width=10.0, fig.height=5.0}</span></span>
-<span id="cb19-127"><a href="#cb19-127" aria-hidden="true" tabindex="-1"></a><span class="in">anchor_specs &lt;- tibble(</span></span>
-<span id="cb19-128"><a href="#cb19-128" aria-hidden="true" tabindex="-1"></a><span class="in">  label = factor(c(</span></span>
-<span id="cb19-129"><a href="#cb19-129" aria-hidden="true" tabindex="-1"></a><span class="in">    "5% minority, -2x harm\n(Strong positive pooled signal)",</span></span>
-<span id="cb19-130"><a href="#cb19-130" aria-hidden="true" tabindex="-1"></a><span class="in">    "20% minority, -1x harm\n(Diluted positive signal)",</span></span>
-<span id="cb19-131"><a href="#cb19-131" aria-hidden="true" tabindex="-1"></a><span class="in">    "35% minority, -2x harm\n(Near zero-projection contour)",</span></span>
-<span id="cb19-132"><a href="#cb19-132" aria-hidden="true" tabindex="-1"></a><span class="in">    "49% minority, -2x harm\n(Minority harm dominates)"</span></span>
-<span id="cb19-133"><a href="#cb19-133" aria-hidden="true" tabindex="-1"></a><span class="in">  ), levels = c(</span></span>
-<span id="cb19-134"><a href="#cb19-134" aria-hidden="true" tabindex="-1"></a><span class="in">    "5% minority, -2x harm\n(Strong positive pooled signal)",</span></span>
-<span id="cb19-135"><a href="#cb19-135" aria-hidden="true" tabindex="-1"></a><span class="in">    "20% minority, -1x harm\n(Diluted positive signal)",</span></span>
-<span id="cb19-136"><a href="#cb19-136" aria-hidden="true" tabindex="-1"></a><span class="in">    "35% minority, -2x harm\n(Near zero-projection contour)",</span></span>
-<span id="cb19-137"><a href="#cb19-137" aria-hidden="true" tabindex="-1"></a><span class="in">    "49% minority, -2x harm\n(Minority harm dominates)"</span></span>
-<span id="cb19-138"><a href="#cb19-138" aria-hidden="true" tabindex="-1"></a><span class="in">  )),</span></span>
-<span id="cb19-139"><a href="#cb19-139" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min     = c(0.05, 0.20, 0.35, 0.49),</span></span>
-<span id="cb19-140"><a href="#cb19-140" aria-hidden="true" tabindex="-1"></a><span class="in">  harm_mult = c(2.0,  1.0,  2.0,  2.0)</span></span>
-<span id="cb19-141"><a href="#cb19-141" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb19-142"><a href="#cb19-142" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-143"><a href="#cb19-143" aria-hidden="true" tabindex="-1"></a><span class="in">anchor_fits &lt;- pmap(anchor_specs, function(label, p_min, harm_mult) {</span></span>
-<span id="cb19-144"><a href="#cb19-144" aria-hidden="true" tabindex="-1"></a><span class="in">  row &lt;- freq_results$trials |&gt; filter(p_min == !!p_min, harm_mult == !!harm_mult, rep == 7L)</span></span>
-<span id="cb19-145"><a href="#cb19-145" aria-hidden="true" tabindex="-1"></a><span class="in">  n0  &lt;- as.numeric(row[1, paste0("n0_", 1:7)])</span></span>
-<span id="cb19-146"><a href="#cb19-146" aria-hidden="true" tabindex="-1"></a><span class="in">  n1  &lt;- as.numeric(row[1, paste0("n1_", 1:7)])</span></span>
-<span id="cb19-147"><a href="#cb19-147" aria-hidden="true" tabindex="-1"></a><span class="in">  df  &lt;- counts_to_trial_df(n0, n1, config$band_labels)</span></span>
-<span id="cb19-148"><a href="#cb19-148" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-149"><a href="#cb19-149" aria-hidden="true" tabindex="-1"></a><span class="in">  hmc &lt;- fit_brms_po(</span></span>
-<span id="cb19-150"><a href="#cb19-150" aria-hidden="true" tabindex="-1"></a><span class="in">    df, template_fit = brms_template,</span></span>
-<span id="cb19-151"><a href="#cb19-151" aria-hidden="true" tabindex="-1"></a><span class="in">    prior_sd_beta = config$prior_sd_beta, prior_sd_tau = config$prior_sd_tau,</span></span>
-<span id="cb19-152"><a href="#cb19-152" aria-hidden="true" tabindex="-1"></a><span class="in">    futility_or = config$early_fut_or,</span></span>
-<span id="cb19-153"><a href="#cb19-153" aria-hidden="true" tabindex="-1"></a><span class="in">    chains = 4L, iter = 2000L, warmup = 1000L, seed = 3000L + round(100 * p_min)</span></span>
-<span id="cb19-154"><a href="#cb19-154" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb19-155"><a href="#cb19-155" aria-hidden="true" tabindex="-1"></a><span class="in">  lap &lt;- ordinal_fit_cpp(n0, n1, config$prior_sd_beta, config$prior_sd_tau)</span></span>
-<span id="cb19-156"><a href="#cb19-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-157"><a href="#cb19-157" aria-hidden="true" tabindex="-1"></a><span class="in">  list(</span></span>
-<span id="cb19-158"><a href="#cb19-158" aria-hidden="true" tabindex="-1"></a><span class="in">    draws = tibble(label = label, or_draw = exp(hmc$draws_beta)),</span></span>
-<span id="cb19-159"><a href="#cb19-159" aria-hidden="true" tabindex="-1"></a><span class="in">    meta  = hmc$summary |&gt;</span></span>
-<span id="cb19-160"><a href="#cb19-160" aria-hidden="true" tabindex="-1"></a><span class="in">      mutate(</span></span>
-<span id="cb19-161"><a href="#cb19-161" aria-hidden="true" tabindex="-1"></a><span class="in">        label = label,</span></span>
-<span id="cb19-162"><a href="#cb19-162" aria-hidden="true" tabindex="-1"></a><span class="in">        lap_prob_gt_1 = pnorm(lap$beta / lap$se),</span></span>
-<span id="cb19-163"><a href="#cb19-163" aria-hidden="true" tabindex="-1"></a><span class="in">        lap_median_or = exp(lap$beta),</span></span>
-<span id="cb19-164"><a href="#cb19-164" aria-hidden="true" tabindex="-1"></a><span class="in">        abs_diff_prob = abs(prob_gt_1 - lap_prob_gt_1)</span></span>
-<span id="cb19-165"><a href="#cb19-165" aria-hidden="true" tabindex="-1"></a><span class="in">      )</span></span>
-<span id="cb19-166"><a href="#cb19-166" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb19-167"><a href="#cb19-167" aria-hidden="true" tabindex="-1"></a><span class="in">})</span></span>
-<span id="cb19-168"><a href="#cb19-168" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-169"><a href="#cb19-169" aria-hidden="true" tabindex="-1"></a><span class="in">anchor_draws &lt;- map_dfr(anchor_fits, "draws")</span></span>
-<span id="cb19-170"><a href="#cb19-170" aria-hidden="true" tabindex="-1"></a><span class="in">anchor_meta  &lt;- map_dfr(anchor_fits, "meta") |&gt;</span></span>
-<span id="cb19-171"><a href="#cb19-171" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(txt = sprintf("HMC P(OR&gt;1) = %s\n(Laplace = %s)",</span></span>
-<span id="cb19-172"><a href="#cb19-172" aria-hidden="true" tabindex="-1"></a><span class="in">                       percent(prob_gt_1, accuracy = 0.1),</span></span>
-<span id="cb19-173"><a href="#cb19-173" aria-hidden="true" tabindex="-1"></a><span class="in">                       percent(lap_prob_gt_1, accuracy = 0.1)))</span></span>
-<span id="cb19-174"><a href="#cb19-174" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-175"><a href="#cb19-175" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(anchor_draws, aes(x = or_draw, y = fct_rev(label), fill = after_stat(x &gt; 1))) +</span></span>
-<span id="cb19-176"><a href="#cb19-176" aria-hidden="true" tabindex="-1"></a><span class="in">  stat_halfeye(.width = c(0.50, 0.95), slab_alpha = 0.78, point_interval = median_qi) +</span></span>
-<span id="cb19-177"><a href="#cb19-177" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_vline(xintercept = 1.0, linetype = "dashed", color = "#0f172a", linewidth = 0.8) +</span></span>
-<span id="cb19-178"><a href="#cb19-178" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_text(data = anchor_meta, aes(x = 1.84, y = fct_rev(label), label = txt),</span></span>
-<span id="cb19-179"><a href="#cb19-179" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, fontface = "bold", size = 3.0, hjust = 1, color = "#1e293b") +</span></span>
-<span id="cb19-180"><a href="#cb19-180" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_manual(</span></span>
-<span id="cb19-181"><a href="#cb19-181" aria-hidden="true" tabindex="-1"></a><span class="in">    values = c("FALSE" = "#ef4444", "TRUE" = "#16a34a"),</span></span>
-<span id="cb19-182"><a href="#cb19-182" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = c("OR &lt;= 1 (Harm)", "OR &gt; 1 (Benefit)"),</span></span>
-<span id="cb19-183"><a href="#cb19-183" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "Posterior Mass (brms HMC)"</span></span>
-<span id="cb19-184"><a href="#cb19-184" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb19-185"><a href="#cb19-185" aria-hidden="true" tabindex="-1"></a><span class="in">  coord_cartesian(xlim = c(0.58, 1.88)) +</span></span>
-<span id="cb19-186"><a href="#cb19-186" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
-<span id="cb19-187"><a href="#cb19-187" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Live brms + CmdStan HMC Posteriors of the All-Comer Odds Ratio (Replicate 7, N = 1,040)",</span></span>
-<span id="cb19-188"><a href="#cb19-188" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Half-eye slabs with 50% (thick) and 95% (thin) credible intervals; Laplace matches HMC tails to within ~0.002",</span></span>
-<span id="cb19-189"><a href="#cb19-189" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "All-Comer Proportional Odds Ratio (OR &gt; 1 = Composite Benefit)",</span></span>
-<span id="cb19-190"><a href="#cb19-190" aria-hidden="true" tabindex="-1"></a><span class="in">    y = NULL</span></span>
-<span id="cb19-191"><a href="#cb19-191" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb19-192"><a href="#cb19-192" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
-<span id="cb19-193"><a href="#cb19-193" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb19-194"><a href="#cb19-194" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-195"><a href="#cb19-195" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.4 Running the 99,000-Trial Bayesian Fixed-Sample Sweep</span></span>
-<span id="cb19-196"><a href="#cb19-196" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-197"><a href="#cb19-197" aria-hidden="true" tabindex="-1"></a>Running 4-chain Stan HMC across 99,000 trials would require ~20+ hours, whereas our checked C++ Newton-Laplace solver (<span class="in">`R/ordinal.cpp`</span>) targets the **exact same centered-arm posterior** in ~2 seconds across all 99,000 trials. Below we run the full sweep and immediately validate it **directly against live `brms` HMC/NUTS on the actual borderline trials closest to every decision threshold**.</span>
-<span id="cb19-198"><a href="#cb19-198" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-199"><a href="#cb19-199" aria-hidden="true" tabindex="-1"></a><span class="in">```{r run-design-b}</span></span>
-<span id="cb19-200"><a href="#cb19-200" aria-hidden="true" tabindex="-1"></a><span class="in">t0 &lt;- proc.time()</span></span>
-<span id="cb19-201"><a href="#cb19-201" aria-hidden="true" tabindex="-1"></a><span class="in">n_workers &lt;- min(6L, max(1L, parallel::detectCores() - 1L))</span></span>
-<span id="cb19-202"><a href="#cb19-202" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-203"><a href="#cb19-203" aria-hidden="true" tabindex="-1"></a><span class="in">bf_list &lt;- parallel::mclapply(</span></span>
-<span id="cb19-204"><a href="#cb19-204" aria-hidden="true" tabindex="-1"></a><span class="in">  seq_len(nrow(scenario_grid)),</span></span>
-<span id="cb19-205"><a href="#cb19-205" aria-hidden="true" tabindex="-1"></a><span class="in">  function(i) {</span></span>
-<span id="cb19-206"><a href="#cb19-206" aria-hidden="true" tabindex="-1"></a><span class="in">    sc &lt;- scenario_grid[i, ]</span></span>
-<span id="cb19-207"><a href="#cb19-207" aria-hidden="true" tabindex="-1"></a><span class="in">    simulate_scenario_paths(</span></span>
-<span id="cb19-208"><a href="#cb19-208" aria-hidden="true" tabindex="-1"></a><span class="in">      crn_pool, config,</span></span>
-<span id="cb19-209"><a href="#cb19-209" aria-hidden="true" tabindex="-1"></a><span class="in">      p_min = sc$p_min, harm_mult = sc$harm_mult,</span></span>
-<span id="cb19-210"><a href="#cb19-210" aria-hidden="true" tabindex="-1"></a><span class="in">      adaptive = FALSE, bayesian = TRUE</span></span>
-<span id="cb19-211"><a href="#cb19-211" aria-hidden="true" tabindex="-1"></a><span class="in">    ) |&gt;</span></span>
-<span id="cb19-212"><a href="#cb19-212" aria-hidden="true" tabindex="-1"></a><span class="in">      mutate(scenario_id = sc$scenario_id, p_min = sc$p_min, harm_mult = sc$harm_mult, .before = 1)</span></span>
-<span id="cb19-213"><a href="#cb19-213" aria-hidden="true" tabindex="-1"></a><span class="in">  },</span></span>
-<span id="cb19-214"><a href="#cb19-214" aria-hidden="true" tabindex="-1"></a><span class="in">  mc.cores = n_workers,</span></span>
-<span id="cb19-215"><a href="#cb19-215" aria-hidden="true" tabindex="-1"></a><span class="in">  mc.set.seed = FALSE</span></span>
-<span id="cb19-216"><a href="#cb19-216" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb19-217"><a href="#cb19-217" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(!any(vapply(bf_list, inherits, logical(1), "try-error")))</span></span>
-<span id="cb19-218"><a href="#cb19-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-219"><a href="#cb19-219" aria-hidden="true" tabindex="-1"></a><span class="in">thr &lt;- config$bayes_final_thr</span></span>
-<span id="cb19-220"><a href="#cb19-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-221"><a href="#cb19-221" aria-hidden="true" tabindex="-1"></a><span class="in">bayes_fixed_trials &lt;- bind_rows(bf_list) |&gt;</span></span>
-<span id="cb19-222"><a href="#cb19-222" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(</span></span>
-<span id="cb19-223"><a href="#cb19-223" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_grid |&gt; select(scenario_id, beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),</span></span>
-<span id="cb19-224"><a href="#cb19-224" aria-hidden="true" tabindex="-1"></a><span class="in">    by = "scenario_id"</span></span>
-<span id="cb19-225"><a href="#cb19-225" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb19-226"><a href="#cb19-226" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
-<span id="cb19-227"><a href="#cb19-227" aria-hidden="true" tabindex="-1"></a><span class="in">    or_map          = exp(beta),</span></span>
-<span id="cb19-228"><a href="#cb19-228" aria-hidden="true" tabindex="-1"></a><span class="in">    cert_strength   = pmax(prob_gt_1, prob_lt_1),</span></span>
-<span id="cb19-229"><a href="#cb19-229" aria-hidden="true" tabindex="-1"></a><span class="in">    covers_proj     = abs(beta - beta_all_proj) &lt;= qnorm(0.975) * se,</span></span>
-<span id="cb19-230"><a href="#cb19-230" aria-hidden="true" tabindex="-1"></a><span class="in">    decision        = case_when(</span></span>
-<span id="cb19-231"><a href="#cb19-231" aria-hidden="true" tabindex="-1"></a><span class="in">      prob_gt_1 &gt; thr ~ "Positive",</span></span>
-<span id="cb19-232"><a href="#cb19-232" aria-hidden="true" tabindex="-1"></a><span class="in">      prob_lt_1 &gt; thr ~ "Negative",</span></span>
-<span id="cb19-233"><a href="#cb19-233" aria-hidden="true" tabindex="-1"></a><span class="in">      TRUE            ~ "Indeterminate"</span></span>
-<span id="cb19-234"><a href="#cb19-234" aria-hidden="true" tabindex="-1"></a><span class="in">    ),</span></span>
-<span id="cb19-235"><a href="#cb19-235" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_when_harmed = as.integer(decision == "Positive" &amp; harm_mult &gt; 0)</span></span>
-<span id="cb19-236"><a href="#cb19-236" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb19-237"><a href="#cb19-237" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-238"><a href="#cb19-238" aria-hidden="true" tabindex="-1"></a><span class="in"># Verify exact cohort alignment with Design (a)</span></span>
-<span id="cb19-239"><a href="#cb19-239" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(</span></span>
-<span id="cb19-240"><a href="#cb19-240" aria-hidden="true" tabindex="-1"></a><span class="in">  nrow(bayes_fixed_trials) == nrow(freq_results$trials),</span></span>
-<span id="cb19-241"><a href="#cb19-241" aria-hidden="true" tabindex="-1"></a><span class="in">  identical(bayes_fixed_trials$n_min_trt, freq_results$trials$n_min_trt),</span></span>
-<span id="cb19-242"><a href="#cb19-242" aria-hidden="true" tabindex="-1"></a><span class="in">  all(bayes_fixed_trials$max_score &lt; 1e-6),</span></span>
-<span id="cb19-243"><a href="#cb19-243" aria-hidden="true" tabindex="-1"></a><span class="in">  all(bayes_fixed_trials$se &gt; 0)</span></span>
-<span id="cb19-244"><a href="#cb19-244" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb19-245"><a href="#cb19-245" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-246"><a href="#cb19-246" aria-hidden="true" tabindex="-1"></a><span class="in">elapsed_b &lt;- (proc.time() - t0)[["elapsed"]]</span></span>
-<span id="cb19-247"><a href="#cb19-247" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
-<span id="cb19-248"><a href="#cb19-248" aria-hidden="true" tabindex="-1"></a><span class="in">  "Design (b) completed %s Bayesian fixed-sample trials in %.1f sec (max |score| = %.2e).\n",</span></span>
-<span id="cb19-249"><a href="#cb19-249" aria-hidden="true" tabindex="-1"></a><span class="in">  comma(nrow(bayes_fixed_trials)), elapsed_b, max(bayes_fixed_trials$max_score)</span></span>
-<span id="cb19-250"><a href="#cb19-250" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
-<span id="cb19-251"><a href="#cb19-251" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-252"><a href="#cb19-252" aria-hidden="true" tabindex="-1"></a><span class="in">bayes_fixed_summary &lt;- bayes_fixed_trials |&gt;</span></span>
-<span id="cb19-253"><a href="#cb19-253" aria-hidden="true" tabindex="-1"></a><span class="in">  group_by(scenario_id, p_min, harm_mult) |&gt;</span></span>
-<span id="cb19-254"><a href="#cb19-254" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(</span></span>
-<span id="cb19-255"><a href="#cb19-255" aria-hidden="true" tabindex="-1"></a><span class="in">    design               = "b) Bayesian Fixed",</span></span>
-<span id="cb19-256"><a href="#cb19-256" aria-hidden="true" tabindex="-1"></a><span class="in">    n_reps               = n(),</span></span>
-<span id="cb19-257"><a href="#cb19-257" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_count            = sum(decision == "Positive"),</span></span>
-<span id="cb19-258"><a href="#cb19-258" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_positive        = mean(decision == "Positive"),</span></span>
-<span id="cb19-259"><a href="#cb19-259" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_indeterminate   = mean(decision == "Indeterminate"),</span></span>
-<span id="cb19-260"><a href="#cb19-260" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_negative        = mean(decision == "Negative"),</span></span>
-<span id="cb19-261"><a href="#cb19-261" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_pos_when_harmed = mean(pos_when_harmed),</span></span>
-<span id="cb19-262"><a href="#cb19-262" aria-hidden="true" tabindex="-1"></a><span class="in">    positive_mcse        = sqrt(prob_positive * (1 - prob_positive) / n()),</span></span>
-<span id="cb19-263"><a href="#cb19-263" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_mean_or         = exp(mean(beta)),</span></span>
-<span id="cb19-264"><a href="#cb19-264" aria-hidden="true" tabindex="-1"></a><span class="in">    bias_log_or          = mean(beta - beta_all_proj),</span></span>
-<span id="cb19-265"><a href="#cb19-265" aria-hidden="true" tabindex="-1"></a><span class="in">    coverage_95          = mean(covers_proj),</span></span>
-<span id="cb19-266"><a href="#cb19-266" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_prob_gt_1       = mean(prob_gt_1),</span></span>
-<span id="cb19-267"><a href="#cb19-267" aria-hidden="true" tabindex="-1"></a><span class="in">    median_prob_gt_1     = median(prob_gt_1),</span></span>
-<span id="cb19-268"><a href="#cb19-268" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_cert_strength   = mean(cert_strength),</span></span>
-<span id="cb19-269"><a href="#cb19-269" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_n_enrolled      = mean(n_enrolled),</span></span>
-<span id="cb19-270"><a href="#cb19-270" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_n_min_trt       = mean(n_min_trt),</span></span>
-<span id="cb19-271"><a href="#cb19-271" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_min_trt_share   = mean(min_trt_share, na.rm = TRUE),</span></span>
-<span id="cb19-272"><a href="#cb19-272" aria-hidden="true" tabindex="-1"></a><span class="in">    max_score            = max(max_score),</span></span>
-<span id="cb19-273"><a href="#cb19-273" aria-hidden="true" tabindex="-1"></a><span class="in">    .groups = "drop"</span></span>
-<span id="cb19-274"><a href="#cb19-274" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb19-275"><a href="#cb19-275" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
-<span id="cb19-276"><a href="#cb19-276" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_ci_lo = ifelse(pos_count == 0, 0, qbeta(0.025, pos_count, n_reps - pos_count + 1)),</span></span>
-<span id="cb19-277"><a href="#cb19-277" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_ci_hi = ifelse(pos_count == n_reps, 1, qbeta(0.975, pos_count + 1, n_reps - pos_count))</span></span>
-<span id="cb19-278"><a href="#cb19-278" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb19-279"><a href="#cb19-279" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(</span></span>
-<span id="cb19-280"><a href="#cb19-280" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_grid |&gt; select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax,</span></span>
-<span id="cb19-281"><a href="#cb19-281" aria-hidden="true" tabindex="-1"></a><span class="in">                            beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),</span></span>
-<span id="cb19-282"><a href="#cb19-282" aria-hidden="true" tabindex="-1"></a><span class="in">    by = "scenario_id"</span></span>
-<span id="cb19-283"><a href="#cb19-283" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb19-284"><a href="#cb19-284" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
-<span id="cb19-285"><a href="#cb19-285" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_excess_deaths_per_1k_min = prob_pos_when_harmed * delta_mort_min * 1000,</span></span>
-<span id="cb19-286"><a href="#cb19-286" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_excess_deaths_per_1k_all = p_min * exp_excess_deaths_per_1k_min,</span></span>
-<span id="cb19-287"><a href="#cb19-287" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_net_deaths_per_1k_all    = prob_positive * delta_mort_all * 1000,</span></span>
-<span id="cb19-288"><a href="#cb19-288" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_in_trial_excess_deaths   = mean_n_min_trt * delta_mort_min</span></span>
-<span id="cb19-289"><a href="#cb19-289" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb19-290"><a href="#cb19-290" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb19-291"><a href="#cb19-291" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-292"><a href="#cb19-292" aria-hidden="true" tabindex="-1"></a><span class="fu">### Boundary-Targeted Validation Against Live `brms` HMC/NUTS</span></span>
-<span id="cb19-293"><a href="#cb19-293" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-294"><a href="#cb19-294" aria-hidden="true" tabindex="-1"></a>Average agreement across easy scenarios does not prove accuracy near decision thresholds! Below, we deliberately pick the **5 fixed-sample trials closest to each critical posterior boundary** (`0.025`, `0.975`, `0.99`, `0.01` on `P(OR &gt; 1)`, plus `0.05` on `P(OR &gt; 1.20)`), refit each one with **real `brms` + CmdStan HMC (4 chains $\times$ 4,000 post-warmup draws = 16,000 draws)**, and report exact tail discrepancies, MCMC diagnostics, and whether Laplace and HMC land on the same side of the threshold.</span>
-<span id="cb19-295"><a href="#cb19-295" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-296"><a href="#cb19-296" aria-hidden="true" tabindex="-1"></a><span class="in">```{r validate-brms-boundaries}</span></span>
-<span id="cb19-297"><a href="#cb19-297" aria-hidden="true" tabindex="-1"></a><span class="in">boundary_specs &lt;- tibble(</span></span>
-<span id="cb19-298"><a href="#cb19-298" aria-hidden="true" tabindex="-1"></a><span class="in">  target_label = c("Final Harm (0.025)", "Final Benefit (0.975)", "Interim Harm (0.010)",</span></span>
-<span id="cb19-299"><a href="#cb19-299" aria-hidden="true" tabindex="-1"></a><span class="in">                   "Interim Benefit (0.990)", "Futility P(OR&gt;1.20) (0.050)"),</span></span>
-<span id="cb19-300"><a href="#cb19-300" aria-hidden="true" tabindex="-1"></a><span class="in">  tail_col     = c("prob_gt_1", "prob_gt_1", "prob_gt_1", "prob_gt_1", "prob_gt_fut"),</span></span>
-<span id="cb19-301"><a href="#cb19-301" aria-hidden="true" tabindex="-1"></a><span class="in">  boundary     = c(0.025, 0.975, 0.010, 0.990, 0.050)</span></span>
-<span id="cb19-302"><a href="#cb19-302" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb19-303"><a href="#cb19-303" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-304"><a href="#cb19-304" aria-hidden="true" tabindex="-1"></a><span class="in">brms_boundary_val &lt;- pmap_dfr(boundary_specs, function(target_label, tail_col, boundary) {</span></span>
-<span id="cb19-305"><a href="#cb19-305" aria-hidden="true" tabindex="-1"></a><span class="in">  idx &lt;- which.min(abs(bayes_fixed_trials[[tail_col]] - boundary))</span></span>
-<span id="cb19-306"><a href="#cb19-306" aria-hidden="true" tabindex="-1"></a><span class="in">  row &lt;- bayes_fixed_trials[idx, ]</span></span>
-<span id="cb19-307"><a href="#cb19-307" aria-hidden="true" tabindex="-1"></a><span class="in">  n0  &lt;- as.numeric(row[1, paste0("n0_", 1:7)])</span></span>
-<span id="cb19-308"><a href="#cb19-308" aria-hidden="true" tabindex="-1"></a><span class="in">  n1  &lt;- as.numeric(row[1, paste0("n1_", 1:7)])</span></span>
-<span id="cb19-309"><a href="#cb19-309" aria-hidden="true" tabindex="-1"></a><span class="in">  df  &lt;- counts_to_trial_df(n0, n1, config$band_labels)</span></span>
-<span id="cb19-310"><a href="#cb19-310" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-311"><a href="#cb19-311" aria-hidden="true" tabindex="-1"></a><span class="in">  hmc &lt;- fit_brms_po(</span></span>
-<span id="cb19-312"><a href="#cb19-312" aria-hidden="true" tabindex="-1"></a><span class="in">    df, template_fit = brms_template,</span></span>
-<span id="cb19-313"><a href="#cb19-313" aria-hidden="true" tabindex="-1"></a><span class="in">    prior_sd_beta = config$prior_sd_beta, prior_sd_tau = config$prior_sd_tau,</span></span>
-<span id="cb19-314"><a href="#cb19-314" aria-hidden="true" tabindex="-1"></a><span class="in">    futility_or = config$early_fut_or,</span></span>
-<span id="cb19-315"><a href="#cb19-315" aria-hidden="true" tabindex="-1"></a><span class="in">    chains = 4L, iter = 5000L, warmup = 1000L, seed = 4000L + idx %% 1000L</span></span>
-<span id="cb19-316"><a href="#cb19-316" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb19-317"><a href="#cb19-317" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-318"><a href="#cb19-318" aria-hidden="true" tabindex="-1"></a><span class="in">  lap_tail &lt;- row[[tail_col]]</span></span>
-<span id="cb19-319"><a href="#cb19-319" aria-hidden="true" tabindex="-1"></a><span class="in">  hmc_tail &lt;- if (tail_col == "prob_gt_1") hmc$summary$prob_gt_1 else hmc$summary$prob_gt_fut</span></span>
-<span id="cb19-320"><a href="#cb19-320" aria-hidden="true" tabindex="-1"></a><span class="in">  hmc_mcse &lt;- sqrt(hmc_tail * (1 - hmc_tail) / hmc$summary$ess_bulk)</span></span>
-<span id="cb19-321"><a href="#cb19-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-322"><a href="#cb19-322" aria-hidden="true" tabindex="-1"></a><span class="in">  tibble(</span></span>
-<span id="cb19-323"><a href="#cb19-323" aria-hidden="true" tabindex="-1"></a><span class="in">    Boundary       = target_label,</span></span>
-<span id="cb19-324"><a href="#cb19-324" aria-hidden="true" tabindex="-1"></a><span class="in">    Threshold      = boundary,</span></span>
-<span id="cb19-325"><a href="#cb19-325" aria-hidden="true" tabindex="-1"></a><span class="in">    `Laplace Tail` = lap_tail,</span></span>
-<span id="cb19-326"><a href="#cb19-326" aria-hidden="true" tabindex="-1"></a><span class="in">    `brms HMC Tail` = hmc_tail,</span></span>
-<span id="cb19-327"><a href="#cb19-327" aria-hidden="true" tabindex="-1"></a><span class="in">    `|Diff|`       = abs(lap_tail - hmc_tail),</span></span>
-<span id="cb19-328"><a href="#cb19-328" aria-hidden="true" tabindex="-1"></a><span class="in">    `HMC MCSE`     = hmc_mcse,</span></span>
-<span id="cb19-329"><a href="#cb19-329" aria-hidden="true" tabindex="-1"></a><span class="in">    `R-hat`        = hmc$summary$rhat,</span></span>
-<span id="cb19-330"><a href="#cb19-330" aria-hidden="true" tabindex="-1"></a><span class="in">    `Bulk ESS`     = round(hmc$summary$ess_bulk),</span></span>
-<span id="cb19-331"><a href="#cb19-331" aria-hidden="true" tabindex="-1"></a><span class="in">    `Same Side`    = (lap_tail &gt; boundary) == (hmc_tail &gt; boundary)</span></span>
-<span id="cb19-332"><a href="#cb19-332" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb19-333"><a href="#cb19-333" aria-hidden="true" tabindex="-1"></a><span class="in">})</span></span>
-<span id="cb19-334"><a href="#cb19-334" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-335"><a href="#cb19-335" aria-hidden="true" tabindex="-1"></a><span class="in">brms_boundary_val |&gt;</span></span>
-<span id="cb19-336"><a href="#cb19-336" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
-<span id="cb19-337"><a href="#cb19-337" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(Threshold, `Laplace Tail`, `brms HMC Tail`, `|Diff|`, `HMC MCSE`, `R-hat`), decimals = 4) |&gt;</span></span>
-<span id="cb19-338"><a href="#cb19-338" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
-<span id="cb19-339"><a href="#cb19-339" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Boundary-Targeted Validation: Fast Centered-Arm Laplace vs. Live brms HMC (16,000 Draws)",</span></span>
-<span id="cb19-340"><a href="#cb19-340" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = sprintf("Worst-case absolute tail discrepancy right at decision boundaries: %.4f (all R-hat &lt;= %.4f)",</span></span>
-<span id="cb19-341"><a href="#cb19-341" aria-hidden="true" tabindex="-1"></a><span class="in">                       max(brms_boundary_val$`|Diff|`), max(brms_boundary_val$`R-hat`))</span></span>
-<span id="cb19-342"><a href="#cb19-342" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb19-343"><a href="#cb19-343" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb19-344"><a href="#cb19-344" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-345"><a href="#cb19-345" aria-hidden="true" tabindex="-1"></a>Across all five adversarial boundary trials, the maximum absolute discrepancy between our C++ centered-arm Laplace tail and 16,000-draw <span class="in">`brms`</span> HMC/NUTS is **`r sprintf("%.4f", max(brms_boundary_val[["|Diff|"]]))`** (on the order of MCMC Monte Carlo noise itself!). Empirical 95% credible interval coverage of the balanced population projection across the 99 grid cells is **`r percent(median(bayes_fixed_summary$coverage_95), accuracy = 0.1)`** (range **`r percent(min(bayes_fixed_summary$coverage_95), accuracy = 0.1)`–`r percent(max(bayes_fixed_summary$coverage_95), accuracy = 0.1)`**).</span>
-<span id="cb19-346"><a href="#cb19-346" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-347"><a href="#cb19-347" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.5 Visualizing Design (b): Outcomes, Posterior Strength &amp; Paired Shift vs. Frequentist</span></span>
-<span id="cb19-348"><a href="#cb19-348" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-349"><a href="#cb19-349" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-b-outcomes, fig.width=10.5, fig.height=4.8}</span></span>
-<span id="cb19-350"><a href="#cb19-350" aria-hidden="true" tabindex="-1"></a><span class="in">bf_long &lt;- bayes_fixed_summary |&gt;</span></span>
-<span id="cb19-351"><a href="#cb19-351" aria-hidden="true" tabindex="-1"></a><span class="in">  select(p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,</span></span>
-<span id="cb19-352"><a href="#cb19-352" aria-hidden="true" tabindex="-1"></a><span class="in">         Positive = prob_positive, Indeterminate = prob_indeterminate, Negative = prob_negative) |&gt;</span></span>
-<span id="cb19-353"><a href="#cb19-353" aria-hidden="true" tabindex="-1"></a><span class="in">  pivot_longer(cols = c(Positive, Indeterminate, Negative), names_to = "outcome", values_to = "prob") |&gt;</span></span>
-<span id="cb19-354"><a href="#cb19-354" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(outcome = factor(outcome, levels = c("Positive", "Indeterminate", "Negative")))</span></span>
-<span id="cb19-355"><a href="#cb19-355" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-356"><a href="#cb19-356" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(bf_long) +</span></span>
-<span id="cb19-357"><a href="#cb19-357" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob),</span></span>
-<span id="cb19-358"><a href="#cb19-358" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
-<span id="cb19-359"><a href="#cb19-359" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
-<span id="cb19-360"><a href="#cb19-360" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
-<span id="cb19-361"><a href="#cb19-361" aria-hidden="true" tabindex="-1"></a><span class="in">  facet_wrap(~ outcome) +</span></span>
-<span id="cb19-362"><a href="#cb19-362" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_viridis_c(</span></span>
-<span id="cb19-363"><a href="#cb19-363" aria-hidden="true" tabindex="-1"></a><span class="in">    option = "mako", direction = -1, limits = c(0, 1),</span></span>
-<span id="cb19-364"><a href="#cb19-364" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = percent_format(accuracy = 1), name = "Decision Frequency (R = 1,000)"</span></span>
-<span id="cb19-365"><a href="#cb19-365" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb19-366"><a href="#cb19-366" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +</span></span>
-<span id="cb19-367"><a href="#cb19-367" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
-<span id="cb19-368"><a href="#cb19-368" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
-<span id="cb19-369"><a href="#cb19-369" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Design (b) Bayesian Fixed Trial: All-Comer Decision Frequencies",</span></span>
-<span id="cb19-370"><a href="#cb19-370" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "N = 1,040 (1:1 allocation), centered-arm prior beta ~ N(0, 0.75^2), P(OR &gt; 1) &gt; 97.5%",</span></span>
-<span id="cb19-371"><a href="#cb19-371" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
-<span id="cb19-372"><a href="#cb19-372" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
-<span id="cb19-373"><a href="#cb19-373" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb19-374"><a href="#cb19-374" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
-<span id="cb19-375"><a href="#cb19-375" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb19-376"><a href="#cb19-376" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-377"><a href="#cb19-377" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-b-strength-diff, fig.width=10.5, fig.height=5.2}</span></span>
-<span id="cb19-378"><a href="#cb19-378" aria-hidden="true" tabindex="-1"></a><span class="in">p_b_str &lt;- ggplot(bayes_fixed_summary) +</span></span>
-<span id="cb19-379"><a href="#cb19-379" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = mean_prob_gt_1),</span></span>
-<span id="cb19-380"><a href="#cb19-380" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
-<span id="cb19-381"><a href="#cb19-381" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
-<span id="cb19-382"><a href="#cb19-382" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
-<span id="cb19-383"><a href="#cb19-383" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_gradient2(</span></span>
-<span id="cb19-384"><a href="#cb19-384" aria-hidden="true" tabindex="-1"></a><span class="in">    low = "#b2182b", mid = "#f8fafc", high = "#1b7837",</span></span>
-<span id="cb19-385"><a href="#cb19-385" aria-hidden="true" tabindex="-1"></a><span class="in">    midpoint = 0.50, limits = c(0, 1),</span></span>
-<span id="cb19-386"><a href="#cb19-386" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = percent_format(accuracy = 1),</span></span>
-<span id="cb19-387"><a href="#cb19-387" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "Mean P(OR &gt; 1 | y)"</span></span>
-<span id="cb19-388"><a href="#cb19-388" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb19-389"><a href="#cb19-389" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +</span></span>
-<span id="cb19-390"><a href="#cb19-390" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
-<span id="cb19-391"><a href="#cb19-391" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
-<span id="cb19-392"><a href="#cb19-392" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "A. Posterior Strength: Mean P(OR &gt; 1 | y)",</span></span>
-<span id="cb19-393"><a href="#cb19-393" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Average repeated-trial posterior probability of\npooled benefit (distinct from threshold crossing)",</span></span>
-<span id="cb19-394"><a href="#cb19-394" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
-<span id="cb19-395"><a href="#cb19-395" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
-<span id="cb19-396"><a href="#cb19-396" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb19-397"><a href="#cb19-397" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
-<span id="cb19-398"><a href="#cb19-398" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-399"><a href="#cb19-399" aria-hidden="true" tabindex="-1"></a><span class="in"># Matched within-replicate paired contrast: Design (b) minus Design (a)</span></span>
-<span id="cb19-400"><a href="#cb19-400" aria-hidden="true" tabindex="-1"></a><span class="in">paired_ba &lt;- tibble(</span></span>
-<span id="cb19-401"><a href="#cb19-401" aria-hidden="true" tabindex="-1"></a><span class="in">  scenario_id = bayes_fixed_trials$scenario_id,</span></span>
-<span id="cb19-402"><a href="#cb19-402" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min       = bayes_fixed_trials$p_min,</span></span>
-<span id="cb19-403"><a href="#cb19-403" aria-hidden="true" tabindex="-1"></a><span class="in">  harm_mult   = bayes_fixed_trials$harm_mult,</span></span>
-<span id="cb19-404"><a href="#cb19-404" aria-hidden="true" tabindex="-1"></a><span class="in">  diff_pos    = as.integer(bayes_fixed_trials$decision == "Positive") -</span></span>
-<span id="cb19-405"><a href="#cb19-405" aria-hidden="true" tabindex="-1"></a><span class="in">                as.integer(freq_results$trials$decision == "Positive")</span></span>
-<span id="cb19-406"><a href="#cb19-406" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
-<span id="cb19-407"><a href="#cb19-407" aria-hidden="true" tabindex="-1"></a><span class="in">  group_by(scenario_id, p_min, harm_mult) |&gt;</span></span>
-<span id="cb19-408"><a href="#cb19-408" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(</span></span>
-<span id="cb19-409"><a href="#cb19-409" aria-hidden="true" tabindex="-1"></a><span class="in">    diff_pp       = 100 * mean(diff_pos),</span></span>
-<span id="cb19-410"><a href="#cb19-410" aria-hidden="true" tabindex="-1"></a><span class="in">    paired_mcse   = 100 * sd(diff_pos) / sqrt(n()),</span></span>
-<span id="cb19-411"><a href="#cb19-411" aria-hidden="true" tabindex="-1"></a><span class="in">    gained        = sum(diff_pos == 1),</span></span>
-<span id="cb19-412"><a href="#cb19-412" aria-hidden="true" tabindex="-1"></a><span class="in">    lost          = sum(diff_pos == -1),</span></span>
-<span id="cb19-413"><a href="#cb19-413" aria-hidden="true" tabindex="-1"></a><span class="in">    .groups = "drop"</span></span>
-<span id="cb19-414"><a href="#cb19-414" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb19-415"><a href="#cb19-415" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(scenario_grid |&gt; select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax), by = "scenario_id")</span></span>
-<span id="cb19-416"><a href="#cb19-416" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-417"><a href="#cb19-417" aria-hidden="true" tabindex="-1"></a><span class="in">p_b_diff &lt;- ggplot(paired_ba) +</span></span>
-<span id="cb19-418"><a href="#cb19-418" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = diff_pp / 100),</span></span>
-<span id="cb19-419"><a href="#cb19-419" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
-<span id="cb19-420"><a href="#cb19-420" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
-<span id="cb19-421"><a href="#cb19-421" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
-<span id="cb19-422"><a href="#cb19-422" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_gradient2(</span></span>
-<span id="cb19-423"><a href="#cb19-423" aria-hidden="true" tabindex="-1"></a><span class="in">    low = "#1d4ed8", mid = "#f8fafc", high = "#dc2626",</span></span>
-<span id="cb19-424"><a href="#cb19-424" aria-hidden="true" tabindex="-1"></a><span class="in">    midpoint = 0, limits = c(-0.06, 0.06), oob = squish,</span></span>
-<span id="cb19-425"><a href="#cb19-425" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = function(x) paste0(ifelse(x &gt; 0, "+", ""), percent(x, accuracy = 1)),</span></span>
-<span id="cb19-426"><a href="#cb19-426" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "Diff: (b) - (a)"</span></span>
-<span id="cb19-427"><a href="#cb19-427" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb19-428"><a href="#cb19-428" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +</span></span>
-<span id="cb19-429"><a href="#cb19-429" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
-<span id="cb19-430"><a href="#cb19-430" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
-<span id="cb19-431"><a href="#cb19-431" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "B. Matched Shift in Positive Rate: (b) - (a)",</span></span>
-<span id="cb19-432"><a href="#cb19-432" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Weak N(0, 0.75^2) prior shrinks only borderline\npositive calls (0 to -1.5 pp across 1,000 reps)",</span></span>
-<span id="cb19-433"><a href="#cb19-433" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
-<span id="cb19-434"><a href="#cb19-434" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
-<span id="cb19-435"><a href="#cb19-435" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb19-436"><a href="#cb19-436" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
-<span id="cb19-437"><a href="#cb19-437" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-438"><a href="#cb19-438" aria-hidden="true" tabindex="-1"></a><span class="in">p_b_str + p_b_diff</span></span>
-<span id="cb19-439"><a href="#cb19-439" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb19-440"><a href="#cb19-440" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-441"><a href="#cb19-441" aria-hidden="true" tabindex="-1"></a>Across all 99 scenarios, switching solely from frequentist MLE to weakly informative Bayesian inference shifts the Positive decision frequency by **`r sprintf("%.2f", min(paired_ba$diff_pp))` to `r sprintf("%+.2f", max(paired_ba$diff_pp))` percentage points** (mean **`r sprintf("%.2f", mean(paired_ba$diff_pp))` pp**), and leaves in-trial minority exposure strictly unchanged. Bayesian inference yields richer posterior probability statements, **but provides virtually zero structural protection against unstratified minority harm**.</span>
-<span id="cb19-442"><a href="#cb19-442" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-443"><a href="#cb19-443" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.6 Saving Outputs for Downstream Chapters</span></span>
-<span id="cb19-444"><a href="#cb19-444" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-445"><a href="#cb19-445" aria-hidden="true" tabindex="-1"></a><span class="in">```{r save-b}</span></span>
-<span id="cb19-446"><a href="#cb19-446" aria-hidden="true" tabindex="-1"></a><span class="in">saveRDS(</span></span>
-<span id="cb19-447"><a href="#cb19-447" aria-hidden="true" tabindex="-1"></a><span class="in">  list(</span></span>
-<span id="cb19-448"><a href="#cb19-448" aria-hidden="true" tabindex="-1"></a><span class="in">    design     = "b) Bayesian Fixed",</span></span>
-<span id="cb19-449"><a href="#cb19-449" aria-hidden="true" tabindex="-1"></a><span class="in">    summary    = bayes_fixed_summary,</span></span>
-<span id="cb19-450"><a href="#cb19-450" aria-hidden="true" tabindex="-1"></a><span class="in">    trials     = bayes_fixed_trials,</span></span>
-<span id="cb19-451"><a href="#cb19-451" aria-hidden="true" tabindex="-1"></a><span class="in">    paired_ba  = paired_ba,</span></span>
-<span id="cb19-452"><a href="#cb19-452" aria-hidden="true" tabindex="-1"></a><span class="in">    validation = brms_boundary_val</span></span>
-<span id="cb19-453"><a href="#cb19-453" aria-hidden="true" tabindex="-1"></a><span class="in">  ),</span></span>
-<span id="cb19-454"><a href="#cb19-454" aria-hidden="true" tabindex="-1"></a><span class="in">  "data/03_bayesian_fixed_results.rds"</span></span>
-<span id="cb19-455"><a href="#cb19-455" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb19-456"><a href="#cb19-456" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf("Saved data/03_bayesian_fixed_results.rds (%.2f MB) and data/03_brms_template.rds\n",</span></span>
-<span id="cb19-457"><a href="#cb19-457" aria-hidden="true" tabindex="-1"></a><span class="in">            file.size("data/03_bayesian_fixed_results.rds") / (1024^2)))</span></span>
-<span id="cb19-458"><a href="#cb19-458" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb19-459"><a href="#cb19-459" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-460"><a href="#cb19-460" aria-hidden="true" tabindex="-1"></a>Next, **[Chapter 4](04-design-c-bayesian-adaptive.qmd)** adds **Response-Adaptive Randomization (RAR)** across 4 sequential enrollment blocks without early stopping, archives all 396,000 interim looks, validates imbalanced adaptive posteriors with live `brms` HMC, and quantifies the **RAR exposure paradox**.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>::: pipeline-box</span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>**Inputs:** <span class="in">`data/01_config.rds`</span>, <span class="in">`data/01_crn_pool.rds`</span>, <span class="in">`data/02_frequentist_results.rds`</span>\</span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a>**Outputs:**\</span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/03_bayesian_fixed_results.rds`</span> — 99,000 Bayesian fixed-sample trials, 99 scenario summaries (with coverage and paired contrasts vs. Design a), and boundary-targeted <span class="in">`brms`</span> HMC validation\</span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/03_brms_template.rds`</span> — Compiled <span class="in">`brms`</span> + CmdStan cumulative logit template model reused with zero recompilation in Chapters 4 and 5</span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.1 Statistical design: Switching only the inferential framework</span></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>In Design (b), trial conduct is identical to Design (a): the exact same $N = 1{,}040$ patients and 1:1 treatment assignments from <span class="in">`data/01_crn_pool.rds`</span>. We switch only the analysis from frequentist MLE to a Bayesian cumulative logistic (proportional odds) model, matching PANTHER's core modeling structure and <span class="in">`brms`</span>'s internal centered-predictor parameterization:</span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>$$\begin{aligned}</span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>Y_i &amp;\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta_i = \beta\,(\text{arm}_i - \bar{x}) <span class="sc">\\</span></span>
+<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>\beta &amp;\sim \mathcal{N}(0,\; 0.75^2) <span class="sc">\\</span></span>
+<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>\tau_{c,k} &amp;\sim \mathcal{N}(0,\; 5^2), \qquad \tau_{c,1} &lt; \tau_{c,2} &lt; \dots &lt; \tau_{c,6}</span>
+<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>\end{aligned}$$</span>
+<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why These Exact Priors and Coordinates?</span></span>
+<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Weakly informative skeptical log-OR prior** $\beta \sim \mathcal{N}(0, 0.75^2)$: Places 95% prior probability on $\text{OR} \in <span class="co">[</span><span class="ot">0.23,\; 4.35</span><span class="co">]</span>$ centered symmetrically at $\text{OR} = 1.00$. It gently regularizes implausible extreme effects in small interim cohorts while letting an $N = 1{,}040$ trial ($\text{SE} \approx 0.11$) dominate the posterior.</span>
+<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Exact coordinate matching (`Xc = arm - mean(arm)`):** Inside <span class="in">`brms::cumulative("logit")`</span>, Stan automatically centers population-level predictors before applying the <span class="in">`Intercept`</span> prior to the ordered thresholds $\tau_{c,1:6}$. Our compiled C++ solver <span class="in">`R/ordinal.cpp`</span> uses this exact same centered-arm coordinate system and keeps all 7 bands intact, eliminating the tiny prior mismatch that would otherwise arise under uncentered control-arm coordinates.</span>
+<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Decision rule (matching Design a's 2.5% one-sided tails):**</span>
+<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Positive:** $\Pr(\text{OR} &gt; 1 \mid y) &gt; 0.975$</span>
+<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Negative:** $\Pr(\text{OR} &lt; 1 \mid y) &gt; 0.975$ (i.e., $\Pr(\text{OR} &gt; 1 \mid y) &lt; 0.025$)</span>
+<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Indeterminate:** $0.025 \le \Pr(\text{OR} &gt; 1 \mid y) \le 0.975$</span>
+<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.2 Fitting the Live `brms` + `CmdStan` Cumulative Logit Model</span></span>
+<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
+<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a><span class="in">source("R/panther_helpers.R")</span></span>
+<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a><span class="in">library(brms)</span></span>
+<span id="cb19-37"><a href="#cb19-37" aria-hidden="true" tabindex="-1"></a><span class="in">library(ggdist)</span></span>
+<span id="cb19-38"><a href="#cb19-38" aria-hidden="true" tabindex="-1"></a><span class="in">library(posterior)</span></span>
+<span id="cb19-39"><a href="#cb19-39" aria-hidden="true" tabindex="-1"></a><span class="in">library(gt)</span></span>
+<span id="cb19-40"><a href="#cb19-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-41"><a href="#cb19-41" aria-hidden="true" tabindex="-1"></a><span class="in">cmdstan_ver &lt;- configure_cmdstan_brms()</span></span>
+<span id="cb19-42"><a href="#cb19-42" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf("Active Stan backend: brms %s + cmdstanr %s (CmdStan %s)\n",</span></span>
+<span id="cb19-43"><a href="#cb19-43" aria-hidden="true" tabindex="-1"></a><span class="in">            packageVersion("brms"), packageVersion("cmdstanr"), cmdstan_ver))</span></span>
+<span id="cb19-44"><a href="#cb19-44" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-45"><a href="#cb19-45" aria-hidden="true" tabindex="-1"></a><span class="in">config       &lt;- readRDS("data/01_config.rds")</span></span>
+<span id="cb19-46"><a href="#cb19-46" aria-hidden="true" tabindex="-1"></a><span class="in">crn_pool     &lt;- readRDS("data/01_crn_pool.rds")</span></span>
+<span id="cb19-47"><a href="#cb19-47" aria-hidden="true" tabindex="-1"></a><span class="in">freq_results &lt;- readRDS("data/02_frequentist_results.rds")</span></span>
+<span id="cb19-48"><a href="#cb19-48" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-49"><a href="#cb19-49" aria-hidden="true" tabindex="-1"></a><span class="in">scenario_grid &lt;- config$scenario_grid</span></span>
+<span id="cb19-50"><a href="#cb19-50" aria-hidden="true" tabindex="-1"></a><span class="in">cancel_curve  &lt;- config$cancel_curve</span></span>
+<span id="cb19-51"><a href="#cb19-51" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb19-52"><a href="#cb19-52" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-53"><a href="#cb19-53" aria-hidden="true" tabindex="-1"></a>We compile and fit our canonical <span class="in">`brms`</span> model live via <span class="in">`cmdstanr`</span> on replicate 7 of a representative mixed scenario (<span class="in">`p_min = 20%`</span>, <span class="in">`harm_mult = 1.0`</span>), inspect the exact Stan code (<span class="in">`make_stancode()`</span>) to verify <span class="in">`Xc`</span> centering and prior placement, check MCMC convergence diagnostics ($\hat{R}$, bulk/tail ESS, divergences), and run a posterior predictive check (<span class="in">`pp_check`</span>).</span>
+<span id="cb19-54"><a href="#cb19-54" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-55"><a href="#cb19-55" aria-hidden="true" tabindex="-1"></a><span class="in">```{r fit-brms-template, fig.width=9.5, fig.height=4.4}</span></span>
+<span id="cb19-56"><a href="#cb19-56" aria-hidden="true" tabindex="-1"></a><span class="in"># Extract replicate 7 from the exact Design (a) fixed 1:1 cohort at (p_min = 20%, m = 1.0)</span></span>
+<span id="cb19-57"><a href="#cb19-57" aria-hidden="true" tabindex="-1"></a><span class="in">demo_row &lt;- freq_results$trials |&gt; filter(p_min == 0.20, harm_mult == 1.0, rep == 7L)</span></span>
+<span id="cb19-58"><a href="#cb19-58" aria-hidden="true" tabindex="-1"></a><span class="in">demo_n0  &lt;- as.numeric(demo_row[1, paste0("n0_", 1:7)])</span></span>
+<span id="cb19-59"><a href="#cb19-59" aria-hidden="true" tabindex="-1"></a><span class="in">demo_n1  &lt;- as.numeric(demo_row[1, paste0("n1_", 1:7)])</span></span>
+<span id="cb19-60"><a href="#cb19-60" aria-hidden="true" tabindex="-1"></a><span class="in">demo_df  &lt;- counts_to_trial_df(demo_n0, demo_n1, config$band_labels)</span></span>
+<span id="cb19-61"><a href="#cb19-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-62"><a href="#cb19-62" aria-hidden="true" tabindex="-1"></a><span class="in">brms_priors &lt;- c(</span></span>
+<span id="cb19-63"><a href="#cb19-63" aria-hidden="true" tabindex="-1"></a><span class="in">  prior(normal(0, 0.75), class = "b"),</span></span>
+<span id="cb19-64"><a href="#cb19-64" aria-hidden="true" tabindex="-1"></a><span class="in">  prior(normal(0, 5),    class = "Intercept")</span></span>
+<span id="cb19-65"><a href="#cb19-65" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb19-66"><a href="#cb19-66" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-67"><a href="#cb19-67" aria-hidden="true" tabindex="-1"></a><span class="in"># Inspect exact Stan model lines generated by brms</span></span>
+<span id="cb19-68"><a href="#cb19-68" aria-hidden="true" tabindex="-1"></a><span class="in">stancode_lines &lt;- strsplit(</span></span>
+<span id="cb19-69"><a href="#cb19-69" aria-hidden="true" tabindex="-1"></a><span class="in">  make_stancode(osfd_band ~ arm, data = demo_df, family = cumulative("logit"), prior = brms_priors),</span></span>
+<span id="cb19-70"><a href="#cb19-70" aria-hidden="true" tabindex="-1"></a><span class="in">  "\n"</span></span>
+<span id="cb19-71"><a href="#cb19-71" aria-hidden="true" tabindex="-1"></a><span class="in">)[[1]]</span></span>
+<span id="cb19-72"><a href="#cb19-72" aria-hidden="true" tabindex="-1"></a><span class="in">cat("Key Stan lines generated by brms::make_stancode():\n")</span></span>
+<span id="cb19-73"><a href="#cb19-73" aria-hidden="true" tabindex="-1"></a><span class="in">cat(paste(stancode_lines[grep("Xc\\[|ordered_logistic|lprior \\+= normal_lpdf|mu \\+=", stancode_lines)], collapse = "\n"), "\n\n")</span></span>
+<span id="cb19-74"><a href="#cb19-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-75"><a href="#cb19-75" aria-hidden="true" tabindex="-1"></a><span class="in"># Compile and sample the live brms + CmdStan template fit (saved for fast reuse in Ch. 4-5)</span></span>
+<span id="cb19-76"><a href="#cb19-76" aria-hidden="true" tabindex="-1"></a><span class="in">demo_brms &lt;- fit_brms_po(</span></span>
+<span id="cb19-77"><a href="#cb19-77" aria-hidden="true" tabindex="-1"></a><span class="in">  demo_df,</span></span>
+<span id="cb19-78"><a href="#cb19-78" aria-hidden="true" tabindex="-1"></a><span class="in">  template_fit  = NULL,</span></span>
+<span id="cb19-79"><a href="#cb19-79" aria-hidden="true" tabindex="-1"></a><span class="in">  prior_sd_beta = config$prior_sd_beta,</span></span>
+<span id="cb19-80"><a href="#cb19-80" aria-hidden="true" tabindex="-1"></a><span class="in">  prior_sd_tau  = config$prior_sd_tau,</span></span>
+<span id="cb19-81"><a href="#cb19-81" aria-hidden="true" tabindex="-1"></a><span class="in">  futility_or   = config$early_fut_or,</span></span>
+<span id="cb19-82"><a href="#cb19-82" aria-hidden="true" tabindex="-1"></a><span class="in">  chains = 4L, iter = 2000L, warmup = 1000L, seed = 20260301L</span></span>
+<span id="cb19-83"><a href="#cb19-83" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb19-84"><a href="#cb19-84" aria-hidden="true" tabindex="-1"></a><span class="in">brms_template &lt;- demo_brms$fit</span></span>
+<span id="cb19-85"><a href="#cb19-85" aria-hidden="true" tabindex="-1"></a><span class="in">saveRDS(brms_template, "data/03_brms_template.rds")</span></span>
+<span id="cb19-86"><a href="#cb19-86" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-87"><a href="#cb19-87" aria-hidden="true" tabindex="-1"></a><span class="in">demo_brms$summary |&gt;</span></span>
+<span id="cb19-88"><a href="#cb19-88" aria-hidden="true" tabindex="-1"></a><span class="in">  transmute(</span></span>
+<span id="cb19-89"><a href="#cb19-89" aria-hidden="true" tabindex="-1"></a><span class="in">    `Mean Log-OR` = mean_beta,</span></span>
+<span id="cb19-90"><a href="#cb19-90" aria-hidden="true" tabindex="-1"></a><span class="in">    `Posterior SD` = sd_beta,</span></span>
+<span id="cb19-91"><a href="#cb19-91" aria-hidden="true" tabindex="-1"></a><span class="in">    `Median OR` = median_or,</span></span>
+<span id="cb19-92"><a href="#cb19-92" aria-hidden="true" tabindex="-1"></a><span class="in">    `95% CrI (OR)` = sprintf("[%.3f, %.3f]", ci_low_or, ci_high_or),</span></span>
+<span id="cb19-93"><a href="#cb19-93" aria-hidden="true" tabindex="-1"></a><span class="in">    `P(OR &gt; 1)` = percent(prob_gt_1, accuracy = 0.1),</span></span>
+<span id="cb19-94"><a href="#cb19-94" aria-hidden="true" tabindex="-1"></a><span class="in">    `P(OR &gt; 1.20)` = percent(prob_gt_fut, accuracy = 0.1),</span></span>
+<span id="cb19-95"><a href="#cb19-95" aria-hidden="true" tabindex="-1"></a><span class="in">    `R-hat` = rhat,</span></span>
+<span id="cb19-96"><a href="#cb19-96" aria-hidden="true" tabindex="-1"></a><span class="in">    `Bulk ESS` = round(ess_bulk),</span></span>
+<span id="cb19-97"><a href="#cb19-97" aria-hidden="true" tabindex="-1"></a><span class="in">    `Tail ESS` = round(ess_tail),</span></span>
+<span id="cb19-98"><a href="#cb19-98" aria-hidden="true" tabindex="-1"></a><span class="in">    `Divergences` = divergences</span></span>
+<span id="cb19-99"><a href="#cb19-99" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb19-100"><a href="#cb19-100" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
+<span id="cb19-101"><a href="#cb19-101" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(`Mean Log-OR`, `Posterior SD`, `Median OR`), decimals = 4) |&gt;</span></span>
+<span id="cb19-102"><a href="#cb19-102" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = `R-hat`, decimals = 4) |&gt;</span></span>
+<span id="cb19-103"><a href="#cb19-103" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
+<span id="cb19-104"><a href="#cb19-104" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Live brms + CmdStan HMC Diagnostics (Replicate 7: 20% Minority, -1.0x Harm)",</span></span>
+<span id="cb19-105"><a href="#cb19-105" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "4 chains x 1,000 post-warmup draws; zero divergences and R-hat = 1.000 confirm clean NUTS geometry"</span></span>
+<span id="cb19-106"><a href="#cb19-106" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb19-107"><a href="#cb19-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-108"><a href="#cb19-108" aria-hidden="true" tabindex="-1"></a><span class="in"># Posterior predictive check across all 7 OSFD bands by treatment arm</span></span>
+<span id="cb19-109"><a href="#cb19-109" aria-hidden="true" tabindex="-1"></a><span class="in">pp_check(brms_template, type = "bars_grouped", group = "arm", ndraws = 100) +</span></span>
+<span id="cb19-110"><a href="#cb19-110" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(breaks = 1:7, labels = config$band_labels) +</span></span>
+<span id="cb19-111"><a href="#cb19-111" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb19-112"><a href="#cb19-112" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Posterior Predictive Check (brms): Observed vs. Replicated 7-Band OSFD Counts",</span></span>
+<span id="cb19-113"><a href="#cb19-113" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "arm = 0 (Usual Care) vs. arm = 1 (Active Intervention); dark bars = observed data, points/intervals = 100 posterior predictive draws",</span></span>
+<span id="cb19-114"><a href="#cb19-114" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "28-Day OSFD Band",</span></span>
+<span id="cb19-115"><a href="#cb19-115" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Patient Count"</span></span>
+<span id="cb19-116"><a href="#cb19-116" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb19-117"><a href="#cb19-117" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther() +</span></span>
+<span id="cb19-118"><a href="#cb19-118" aria-hidden="true" tabindex="-1"></a><span class="in">  theme(axis.text.x = element_text(angle = 25, hjust = 1))</span></span>
+<span id="cb19-119"><a href="#cb19-119" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb19-120"><a href="#cb19-120" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-121"><a href="#cb19-121" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.3 Four full `brms` HMC posterior case studies across regimes</span></span>
+<span id="cb19-122"><a href="#cb19-122" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-123"><a href="#cb19-123" aria-hidden="true" tabindex="-1"></a>Using <span class="in">`update(brms_template, newdata = ..., recompile = FALSE)`</span> lets us refit genuine 4-chain Stan HMC/NUTS posteriors. Below we fit four realised trials (all from replicate 7) spanning weak to overwhelming minority harm, visualizing the exact HMC posterior densities via <span class="in">`ggdist::stat_halfeye()`</span> and comparing them directly against the centered-arm Laplace approximation.</span>
+<span id="cb19-124"><a href="#cb19-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-125"><a href="#cb19-125" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-b-posteriors, fig.width=10.0, fig.height=5.0}</span></span>
+<span id="cb19-126"><a href="#cb19-126" aria-hidden="true" tabindex="-1"></a><span class="in">anchor_specs &lt;- tibble(</span></span>
+<span id="cb19-127"><a href="#cb19-127" aria-hidden="true" tabindex="-1"></a><span class="in">  label = factor(c(</span></span>
+<span id="cb19-128"><a href="#cb19-128" aria-hidden="true" tabindex="-1"></a><span class="in">    "5% minority, -2x harm\n(Strong positive pooled signal)",</span></span>
+<span id="cb19-129"><a href="#cb19-129" aria-hidden="true" tabindex="-1"></a><span class="in">    "20% minority, -1x harm\n(Diluted positive signal)",</span></span>
+<span id="cb19-130"><a href="#cb19-130" aria-hidden="true" tabindex="-1"></a><span class="in">    "35% minority, -2x harm\n(Near zero-projection contour)",</span></span>
+<span id="cb19-131"><a href="#cb19-131" aria-hidden="true" tabindex="-1"></a><span class="in">    "49% minority, -2x harm\n(Minority harm dominates)"</span></span>
+<span id="cb19-132"><a href="#cb19-132" aria-hidden="true" tabindex="-1"></a><span class="in">  ), levels = c(</span></span>
+<span id="cb19-133"><a href="#cb19-133" aria-hidden="true" tabindex="-1"></a><span class="in">    "5% minority, -2x harm\n(Strong positive pooled signal)",</span></span>
+<span id="cb19-134"><a href="#cb19-134" aria-hidden="true" tabindex="-1"></a><span class="in">    "20% minority, -1x harm\n(Diluted positive signal)",</span></span>
+<span id="cb19-135"><a href="#cb19-135" aria-hidden="true" tabindex="-1"></a><span class="in">    "35% minority, -2x harm\n(Near zero-projection contour)",</span></span>
+<span id="cb19-136"><a href="#cb19-136" aria-hidden="true" tabindex="-1"></a><span class="in">    "49% minority, -2x harm\n(Minority harm dominates)"</span></span>
+<span id="cb19-137"><a href="#cb19-137" aria-hidden="true" tabindex="-1"></a><span class="in">  )),</span></span>
+<span id="cb19-138"><a href="#cb19-138" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min     = c(0.05, 0.20, 0.35, 0.49),</span></span>
+<span id="cb19-139"><a href="#cb19-139" aria-hidden="true" tabindex="-1"></a><span class="in">  harm_mult = c(2.0,  1.0,  2.0,  2.0)</span></span>
+<span id="cb19-140"><a href="#cb19-140" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb19-141"><a href="#cb19-141" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-142"><a href="#cb19-142" aria-hidden="true" tabindex="-1"></a><span class="in">anchor_fits &lt;- pmap(anchor_specs, function(label, p_min, harm_mult) {</span></span>
+<span id="cb19-143"><a href="#cb19-143" aria-hidden="true" tabindex="-1"></a><span class="in">  row &lt;- freq_results$trials |&gt; filter(p_min == !!p_min, harm_mult == !!harm_mult, rep == 7L)</span></span>
+<span id="cb19-144"><a href="#cb19-144" aria-hidden="true" tabindex="-1"></a><span class="in">  n0  &lt;- as.numeric(row[1, paste0("n0_", 1:7)])</span></span>
+<span id="cb19-145"><a href="#cb19-145" aria-hidden="true" tabindex="-1"></a><span class="in">  n1  &lt;- as.numeric(row[1, paste0("n1_", 1:7)])</span></span>
+<span id="cb19-146"><a href="#cb19-146" aria-hidden="true" tabindex="-1"></a><span class="in">  df  &lt;- counts_to_trial_df(n0, n1, config$band_labels)</span></span>
+<span id="cb19-147"><a href="#cb19-147" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-148"><a href="#cb19-148" aria-hidden="true" tabindex="-1"></a><span class="in">  hmc &lt;- fit_brms_po(</span></span>
+<span id="cb19-149"><a href="#cb19-149" aria-hidden="true" tabindex="-1"></a><span class="in">    df, template_fit = brms_template,</span></span>
+<span id="cb19-150"><a href="#cb19-150" aria-hidden="true" tabindex="-1"></a><span class="in">    prior_sd_beta = config$prior_sd_beta, prior_sd_tau = config$prior_sd_tau,</span></span>
+<span id="cb19-151"><a href="#cb19-151" aria-hidden="true" tabindex="-1"></a><span class="in">    futility_or = config$early_fut_or,</span></span>
+<span id="cb19-152"><a href="#cb19-152" aria-hidden="true" tabindex="-1"></a><span class="in">    chains = 4L, iter = 2000L, warmup = 1000L, seed = 3000L + round(100 * p_min)</span></span>
+<span id="cb19-153"><a href="#cb19-153" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb19-154"><a href="#cb19-154" aria-hidden="true" tabindex="-1"></a><span class="in">  lap &lt;- ordinal_fit_cpp(n0, n1, config$prior_sd_beta, config$prior_sd_tau)</span></span>
+<span id="cb19-155"><a href="#cb19-155" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-156"><a href="#cb19-156" aria-hidden="true" tabindex="-1"></a><span class="in">  list(</span></span>
+<span id="cb19-157"><a href="#cb19-157" aria-hidden="true" tabindex="-1"></a><span class="in">    draws = tibble(label = label, or_draw = exp(hmc$draws_beta)),</span></span>
+<span id="cb19-158"><a href="#cb19-158" aria-hidden="true" tabindex="-1"></a><span class="in">    meta  = hmc$summary |&gt;</span></span>
+<span id="cb19-159"><a href="#cb19-159" aria-hidden="true" tabindex="-1"></a><span class="in">      mutate(</span></span>
+<span id="cb19-160"><a href="#cb19-160" aria-hidden="true" tabindex="-1"></a><span class="in">        label = label,</span></span>
+<span id="cb19-161"><a href="#cb19-161" aria-hidden="true" tabindex="-1"></a><span class="in">        lap_prob_gt_1 = pnorm(lap$beta / lap$se),</span></span>
+<span id="cb19-162"><a href="#cb19-162" aria-hidden="true" tabindex="-1"></a><span class="in">        lap_median_or = exp(lap$beta),</span></span>
+<span id="cb19-163"><a href="#cb19-163" aria-hidden="true" tabindex="-1"></a><span class="in">        abs_diff_prob = abs(prob_gt_1 - lap_prob_gt_1)</span></span>
+<span id="cb19-164"><a href="#cb19-164" aria-hidden="true" tabindex="-1"></a><span class="in">      )</span></span>
+<span id="cb19-165"><a href="#cb19-165" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb19-166"><a href="#cb19-166" aria-hidden="true" tabindex="-1"></a><span class="in">})</span></span>
+<span id="cb19-167"><a href="#cb19-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-168"><a href="#cb19-168" aria-hidden="true" tabindex="-1"></a><span class="in">anchor_draws &lt;- map_dfr(anchor_fits, "draws")</span></span>
+<span id="cb19-169"><a href="#cb19-169" aria-hidden="true" tabindex="-1"></a><span class="in">anchor_meta  &lt;- map_dfr(anchor_fits, "meta") |&gt;</span></span>
+<span id="cb19-170"><a href="#cb19-170" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(txt = sprintf("HMC P(OR&gt;1) = %s\n(Laplace = %s)",</span></span>
+<span id="cb19-171"><a href="#cb19-171" aria-hidden="true" tabindex="-1"></a><span class="in">                       percent(prob_gt_1, accuracy = 0.1),</span></span>
+<span id="cb19-172"><a href="#cb19-172" aria-hidden="true" tabindex="-1"></a><span class="in">                       percent(lap_prob_gt_1, accuracy = 0.1)))</span></span>
+<span id="cb19-173"><a href="#cb19-173" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-174"><a href="#cb19-174" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(anchor_draws, aes(x = or_draw, y = fct_rev(label), fill = after_stat(x &gt; 1))) +</span></span>
+<span id="cb19-175"><a href="#cb19-175" aria-hidden="true" tabindex="-1"></a><span class="in">  stat_halfeye(.width = c(0.50, 0.95), slab_alpha = 0.78, point_interval = median_qi) +</span></span>
+<span id="cb19-176"><a href="#cb19-176" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_vline(xintercept = 1.0, linetype = "dashed", color = "#0f172a", linewidth = 0.8) +</span></span>
+<span id="cb19-177"><a href="#cb19-177" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_text(data = anchor_meta, aes(x = 1.84, y = fct_rev(label), label = txt),</span></span>
+<span id="cb19-178"><a href="#cb19-178" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, fontface = "bold", size = 3.0, hjust = 1, color = "#1e293b") +</span></span>
+<span id="cb19-179"><a href="#cb19-179" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_manual(</span></span>
+<span id="cb19-180"><a href="#cb19-180" aria-hidden="true" tabindex="-1"></a><span class="in">    values = c("FALSE" = "#ef4444", "TRUE" = "#16a34a"),</span></span>
+<span id="cb19-181"><a href="#cb19-181" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = c("OR &lt;= 1 (Harm)", "OR &gt; 1 (Benefit)"),</span></span>
+<span id="cb19-182"><a href="#cb19-182" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "Posterior Mass (brms HMC)"</span></span>
+<span id="cb19-183"><a href="#cb19-183" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb19-184"><a href="#cb19-184" aria-hidden="true" tabindex="-1"></a><span class="in">  coord_cartesian(xlim = c(0.58, 1.88)) +</span></span>
+<span id="cb19-185"><a href="#cb19-185" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb19-186"><a href="#cb19-186" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Live brms + CmdStan HMC Posteriors of the All-Comer Odds Ratio (Replicate 7, N = 1,040)",</span></span>
+<span id="cb19-187"><a href="#cb19-187" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Half-eye slabs with 50% (thick) and 95% (thin) credible intervals; Laplace matches HMC tails to within ~0.002",</span></span>
+<span id="cb19-188"><a href="#cb19-188" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "All-Comer Proportional Odds Ratio (OR &gt; 1 = Composite Benefit)",</span></span>
+<span id="cb19-189"><a href="#cb19-189" aria-hidden="true" tabindex="-1"></a><span class="in">    y = NULL</span></span>
+<span id="cb19-190"><a href="#cb19-190" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb19-191"><a href="#cb19-191" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
+<span id="cb19-192"><a href="#cb19-192" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb19-193"><a href="#cb19-193" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-194"><a href="#cb19-194" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.4 Running the 99,000-trial Bayesian fixed-sample sweep</span></span>
+<span id="cb19-195"><a href="#cb19-195" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-196"><a href="#cb19-196" aria-hidden="true" tabindex="-1"></a>Running 4-chain Stan HMC across 99,000 trials would require \~20+ hours, whereas our checked C++ Newton-Laplace solver (<span class="in">`R/ordinal.cpp`</span>) targets the exact same centered-arm posterior in \~2 seconds across all 99,000 trials. Below we run the full sweep and immediately validate it directly against live <span class="in">`brms`</span> HMC/NUTS on the actual borderline trials closest to every decision threshold.</span>
+<span id="cb19-197"><a href="#cb19-197" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-198"><a href="#cb19-198" aria-hidden="true" tabindex="-1"></a><span class="in">```{r run-design-b}</span></span>
+<span id="cb19-199"><a href="#cb19-199" aria-hidden="true" tabindex="-1"></a><span class="in">t0 &lt;- proc.time()</span></span>
+<span id="cb19-200"><a href="#cb19-200" aria-hidden="true" tabindex="-1"></a><span class="in">n_workers &lt;- min(6L, max(1L, parallel::detectCores() - 1L))</span></span>
+<span id="cb19-201"><a href="#cb19-201" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-202"><a href="#cb19-202" aria-hidden="true" tabindex="-1"></a><span class="in">bf_list &lt;- parallel::mclapply(</span></span>
+<span id="cb19-203"><a href="#cb19-203" aria-hidden="true" tabindex="-1"></a><span class="in">  seq_len(nrow(scenario_grid)),</span></span>
+<span id="cb19-204"><a href="#cb19-204" aria-hidden="true" tabindex="-1"></a><span class="in">  function(i) {</span></span>
+<span id="cb19-205"><a href="#cb19-205" aria-hidden="true" tabindex="-1"></a><span class="in">    sc &lt;- scenario_grid[i, ]</span></span>
+<span id="cb19-206"><a href="#cb19-206" aria-hidden="true" tabindex="-1"></a><span class="in">    simulate_scenario_paths(</span></span>
+<span id="cb19-207"><a href="#cb19-207" aria-hidden="true" tabindex="-1"></a><span class="in">      crn_pool, config,</span></span>
+<span id="cb19-208"><a href="#cb19-208" aria-hidden="true" tabindex="-1"></a><span class="in">      p_min = sc$p_min, harm_mult = sc$harm_mult,</span></span>
+<span id="cb19-209"><a href="#cb19-209" aria-hidden="true" tabindex="-1"></a><span class="in">      adaptive = FALSE, bayesian = TRUE</span></span>
+<span id="cb19-210"><a href="#cb19-210" aria-hidden="true" tabindex="-1"></a><span class="in">    ) |&gt;</span></span>
+<span id="cb19-211"><a href="#cb19-211" aria-hidden="true" tabindex="-1"></a><span class="in">      mutate(scenario_id = sc$scenario_id, p_min = sc$p_min, harm_mult = sc$harm_mult, .before = 1)</span></span>
+<span id="cb19-212"><a href="#cb19-212" aria-hidden="true" tabindex="-1"></a><span class="in">  },</span></span>
+<span id="cb19-213"><a href="#cb19-213" aria-hidden="true" tabindex="-1"></a><span class="in">  mc.cores = n_workers,</span></span>
+<span id="cb19-214"><a href="#cb19-214" aria-hidden="true" tabindex="-1"></a><span class="in">  mc.set.seed = FALSE</span></span>
+<span id="cb19-215"><a href="#cb19-215" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb19-216"><a href="#cb19-216" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(!any(vapply(bf_list, inherits, logical(1), "try-error")))</span></span>
+<span id="cb19-217"><a href="#cb19-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-218"><a href="#cb19-218" aria-hidden="true" tabindex="-1"></a><span class="in">thr &lt;- config$bayes_final_thr</span></span>
+<span id="cb19-219"><a href="#cb19-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-220"><a href="#cb19-220" aria-hidden="true" tabindex="-1"></a><span class="in">bayes_fixed_trials &lt;- bind_rows(bf_list) |&gt;</span></span>
+<span id="cb19-221"><a href="#cb19-221" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(</span></span>
+<span id="cb19-222"><a href="#cb19-222" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_grid |&gt; select(scenario_id, beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),</span></span>
+<span id="cb19-223"><a href="#cb19-223" aria-hidden="true" tabindex="-1"></a><span class="in">    by = "scenario_id"</span></span>
+<span id="cb19-224"><a href="#cb19-224" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb19-225"><a href="#cb19-225" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
+<span id="cb19-226"><a href="#cb19-226" aria-hidden="true" tabindex="-1"></a><span class="in">    or_map          = exp(beta),</span></span>
+<span id="cb19-227"><a href="#cb19-227" aria-hidden="true" tabindex="-1"></a><span class="in">    cert_strength   = pmax(prob_gt_1, prob_lt_1),</span></span>
+<span id="cb19-228"><a href="#cb19-228" aria-hidden="true" tabindex="-1"></a><span class="in">    covers_proj     = abs(beta - beta_all_proj) &lt;= qnorm(0.975) * se,</span></span>
+<span id="cb19-229"><a href="#cb19-229" aria-hidden="true" tabindex="-1"></a><span class="in">    decision        = case_when(</span></span>
+<span id="cb19-230"><a href="#cb19-230" aria-hidden="true" tabindex="-1"></a><span class="in">      prob_gt_1 &gt; thr ~ "Positive",</span></span>
+<span id="cb19-231"><a href="#cb19-231" aria-hidden="true" tabindex="-1"></a><span class="in">      prob_lt_1 &gt; thr ~ "Negative",</span></span>
+<span id="cb19-232"><a href="#cb19-232" aria-hidden="true" tabindex="-1"></a><span class="in">      TRUE            ~ "Indeterminate"</span></span>
+<span id="cb19-233"><a href="#cb19-233" aria-hidden="true" tabindex="-1"></a><span class="in">    ),</span></span>
+<span id="cb19-234"><a href="#cb19-234" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_when_harmed = as.integer(decision == "Positive" &amp; harm_mult &gt; 0)</span></span>
+<span id="cb19-235"><a href="#cb19-235" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb19-236"><a href="#cb19-236" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-237"><a href="#cb19-237" aria-hidden="true" tabindex="-1"></a><span class="in"># Verify exact cohort alignment with Design (a)</span></span>
+<span id="cb19-238"><a href="#cb19-238" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(</span></span>
+<span id="cb19-239"><a href="#cb19-239" aria-hidden="true" tabindex="-1"></a><span class="in">  nrow(bayes_fixed_trials) == nrow(freq_results$trials),</span></span>
+<span id="cb19-240"><a href="#cb19-240" aria-hidden="true" tabindex="-1"></a><span class="in">  identical(bayes_fixed_trials$n_min_trt, freq_results$trials$n_min_trt),</span></span>
+<span id="cb19-241"><a href="#cb19-241" aria-hidden="true" tabindex="-1"></a><span class="in">  all(bayes_fixed_trials$max_score &lt; 1e-6),</span></span>
+<span id="cb19-242"><a href="#cb19-242" aria-hidden="true" tabindex="-1"></a><span class="in">  all(bayes_fixed_trials$se &gt; 0)</span></span>
+<span id="cb19-243"><a href="#cb19-243" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb19-244"><a href="#cb19-244" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-245"><a href="#cb19-245" aria-hidden="true" tabindex="-1"></a><span class="in">elapsed_b &lt;- (proc.time() - t0)[["elapsed"]]</span></span>
+<span id="cb19-246"><a href="#cb19-246" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
+<span id="cb19-247"><a href="#cb19-247" aria-hidden="true" tabindex="-1"></a><span class="in">  "Design (b) completed %s Bayesian fixed-sample trials in %.1f sec (max |score| = %.2e).\n",</span></span>
+<span id="cb19-248"><a href="#cb19-248" aria-hidden="true" tabindex="-1"></a><span class="in">  comma(nrow(bayes_fixed_trials)), elapsed_b, max(bayes_fixed_trials$max_score)</span></span>
+<span id="cb19-249"><a href="#cb19-249" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
+<span id="cb19-250"><a href="#cb19-250" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-251"><a href="#cb19-251" aria-hidden="true" tabindex="-1"></a><span class="in">bayes_fixed_summary &lt;- bayes_fixed_trials |&gt;</span></span>
+<span id="cb19-252"><a href="#cb19-252" aria-hidden="true" tabindex="-1"></a><span class="in">  group_by(scenario_id, p_min, harm_mult) |&gt;</span></span>
+<span id="cb19-253"><a href="#cb19-253" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(</span></span>
+<span id="cb19-254"><a href="#cb19-254" aria-hidden="true" tabindex="-1"></a><span class="in">    design               = "b) Bayesian Fixed",</span></span>
+<span id="cb19-255"><a href="#cb19-255" aria-hidden="true" tabindex="-1"></a><span class="in">    n_reps               = n(),</span></span>
+<span id="cb19-256"><a href="#cb19-256" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_count            = sum(decision == "Positive"),</span></span>
+<span id="cb19-257"><a href="#cb19-257" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_positive        = mean(decision == "Positive"),</span></span>
+<span id="cb19-258"><a href="#cb19-258" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_indeterminate   = mean(decision == "Indeterminate"),</span></span>
+<span id="cb19-259"><a href="#cb19-259" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_negative        = mean(decision == "Negative"),</span></span>
+<span id="cb19-260"><a href="#cb19-260" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_pos_when_harmed = mean(pos_when_harmed),</span></span>
+<span id="cb19-261"><a href="#cb19-261" aria-hidden="true" tabindex="-1"></a><span class="in">    positive_mcse        = sqrt(prob_positive * (1 - prob_positive) / n()),</span></span>
+<span id="cb19-262"><a href="#cb19-262" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_mean_or         = exp(mean(beta)),</span></span>
+<span id="cb19-263"><a href="#cb19-263" aria-hidden="true" tabindex="-1"></a><span class="in">    bias_log_or          = mean(beta - beta_all_proj),</span></span>
+<span id="cb19-264"><a href="#cb19-264" aria-hidden="true" tabindex="-1"></a><span class="in">    coverage_95          = mean(covers_proj),</span></span>
+<span id="cb19-265"><a href="#cb19-265" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_prob_gt_1       = mean(prob_gt_1),</span></span>
+<span id="cb19-266"><a href="#cb19-266" aria-hidden="true" tabindex="-1"></a><span class="in">    median_prob_gt_1     = median(prob_gt_1),</span></span>
+<span id="cb19-267"><a href="#cb19-267" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_cert_strength   = mean(cert_strength),</span></span>
+<span id="cb19-268"><a href="#cb19-268" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_n_enrolled      = mean(n_enrolled),</span></span>
+<span id="cb19-269"><a href="#cb19-269" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_n_min_trt       = mean(n_min_trt),</span></span>
+<span id="cb19-270"><a href="#cb19-270" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_min_trt_share   = mean(min_trt_share, na.rm = TRUE),</span></span>
+<span id="cb19-271"><a href="#cb19-271" aria-hidden="true" tabindex="-1"></a><span class="in">    max_score            = max(max_score),</span></span>
+<span id="cb19-272"><a href="#cb19-272" aria-hidden="true" tabindex="-1"></a><span class="in">    .groups = "drop"</span></span>
+<span id="cb19-273"><a href="#cb19-273" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb19-274"><a href="#cb19-274" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
+<span id="cb19-275"><a href="#cb19-275" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_ci_lo = ifelse(pos_count == 0, 0, qbeta(0.025, pos_count, n_reps - pos_count + 1)),</span></span>
+<span id="cb19-276"><a href="#cb19-276" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_ci_hi = ifelse(pos_count == n_reps, 1, qbeta(0.975, pos_count + 1, n_reps - pos_count))</span></span>
+<span id="cb19-277"><a href="#cb19-277" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb19-278"><a href="#cb19-278" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(</span></span>
+<span id="cb19-279"><a href="#cb19-279" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_grid |&gt; select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax,</span></span>
+<span id="cb19-280"><a href="#cb19-280" aria-hidden="true" tabindex="-1"></a><span class="in">                            beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),</span></span>
+<span id="cb19-281"><a href="#cb19-281" aria-hidden="true" tabindex="-1"></a><span class="in">    by = "scenario_id"</span></span>
+<span id="cb19-282"><a href="#cb19-282" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb19-283"><a href="#cb19-283" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
+<span id="cb19-284"><a href="#cb19-284" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_excess_deaths_per_1k_min = prob_pos_when_harmed * delta_mort_min * 1000,</span></span>
+<span id="cb19-285"><a href="#cb19-285" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_excess_deaths_per_1k_all = p_min * exp_excess_deaths_per_1k_min,</span></span>
+<span id="cb19-286"><a href="#cb19-286" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_net_deaths_per_1k_all    = prob_positive * delta_mort_all * 1000,</span></span>
+<span id="cb19-287"><a href="#cb19-287" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_in_trial_excess_deaths   = mean_n_min_trt * delta_mort_min</span></span>
+<span id="cb19-288"><a href="#cb19-288" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb19-289"><a href="#cb19-289" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb19-290"><a href="#cb19-290" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-291"><a href="#cb19-291" aria-hidden="true" tabindex="-1"></a><span class="fu">### Boundary-targeted validation against live `brms` HMC/NUTS</span></span>
+<span id="cb19-292"><a href="#cb19-292" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-293"><a href="#cb19-293" aria-hidden="true" tabindex="-1"></a>Average agreement across easy scenarios does not prove accuracy near decision thresholds! Below, we deliberately pick the 5 fixed-sample trials closest to each critical posterior boundary (<span class="in">`0.025`</span>, <span class="in">`0.975`</span>, <span class="in">`0.99`</span>, <span class="in">`0.01`</span> on <span class="in">`P(OR &gt; 1)`</span>, plus <span class="in">`0.05`</span> on <span class="in">`P(OR &gt; 1.20)`</span>), refit each one with real <span class="in">`brms`</span> + <span class="in">`CmdStan`</span> HMC (4 chains $\times$ 4,000 post-warmup draws = 16,000 draws), and report exact tail discrepancies, MCMC diagnostics, and whether Laplace and HMC land on the same side of the threshold.</span>
+<span id="cb19-294"><a href="#cb19-294" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-295"><a href="#cb19-295" aria-hidden="true" tabindex="-1"></a><span class="in">```{r validate-brms-boundaries}</span></span>
+<span id="cb19-296"><a href="#cb19-296" aria-hidden="true" tabindex="-1"></a><span class="in">boundary_specs &lt;- tibble(</span></span>
+<span id="cb19-297"><a href="#cb19-297" aria-hidden="true" tabindex="-1"></a><span class="in">  target_label = c("Final Harm (0.025)", "Final Benefit (0.975)", "Interim Harm (0.010)",</span></span>
+<span id="cb19-298"><a href="#cb19-298" aria-hidden="true" tabindex="-1"></a><span class="in">                   "Interim Benefit (0.990)", "Futility P(OR&gt;1.20) (0.050)"),</span></span>
+<span id="cb19-299"><a href="#cb19-299" aria-hidden="true" tabindex="-1"></a><span class="in">  tail_col     = c("prob_gt_1", "prob_gt_1", "prob_gt_1", "prob_gt_1", "prob_gt_fut"),</span></span>
+<span id="cb19-300"><a href="#cb19-300" aria-hidden="true" tabindex="-1"></a><span class="in">  boundary     = c(0.025, 0.975, 0.010, 0.990, 0.050)</span></span>
+<span id="cb19-301"><a href="#cb19-301" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb19-302"><a href="#cb19-302" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-303"><a href="#cb19-303" aria-hidden="true" tabindex="-1"></a><span class="in">brms_boundary_val &lt;- pmap_dfr(boundary_specs, function(target_label, tail_col, boundary) {</span></span>
+<span id="cb19-304"><a href="#cb19-304" aria-hidden="true" tabindex="-1"></a><span class="in">  idx &lt;- which.min(abs(bayes_fixed_trials[[tail_col]] - boundary))</span></span>
+<span id="cb19-305"><a href="#cb19-305" aria-hidden="true" tabindex="-1"></a><span class="in">  row &lt;- bayes_fixed_trials[idx, ]</span></span>
+<span id="cb19-306"><a href="#cb19-306" aria-hidden="true" tabindex="-1"></a><span class="in">  n0  &lt;- as.numeric(row[1, paste0("n0_", 1:7)])</span></span>
+<span id="cb19-307"><a href="#cb19-307" aria-hidden="true" tabindex="-1"></a><span class="in">  n1  &lt;- as.numeric(row[1, paste0("n1_", 1:7)])</span></span>
+<span id="cb19-308"><a href="#cb19-308" aria-hidden="true" tabindex="-1"></a><span class="in">  df  &lt;- counts_to_trial_df(n0, n1, config$band_labels)</span></span>
+<span id="cb19-309"><a href="#cb19-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-310"><a href="#cb19-310" aria-hidden="true" tabindex="-1"></a><span class="in">  hmc &lt;- fit_brms_po(</span></span>
+<span id="cb19-311"><a href="#cb19-311" aria-hidden="true" tabindex="-1"></a><span class="in">    df, template_fit = brms_template,</span></span>
+<span id="cb19-312"><a href="#cb19-312" aria-hidden="true" tabindex="-1"></a><span class="in">    prior_sd_beta = config$prior_sd_beta, prior_sd_tau = config$prior_sd_tau,</span></span>
+<span id="cb19-313"><a href="#cb19-313" aria-hidden="true" tabindex="-1"></a><span class="in">    futility_or = config$early_fut_or,</span></span>
+<span id="cb19-314"><a href="#cb19-314" aria-hidden="true" tabindex="-1"></a><span class="in">    chains = 4L, iter = 5000L, warmup = 1000L, seed = 4000L + idx %% 1000L</span></span>
+<span id="cb19-315"><a href="#cb19-315" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb19-316"><a href="#cb19-316" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-317"><a href="#cb19-317" aria-hidden="true" tabindex="-1"></a><span class="in">  lap_tail &lt;- row[[tail_col]]</span></span>
+<span id="cb19-318"><a href="#cb19-318" aria-hidden="true" tabindex="-1"></a><span class="in">  hmc_tail &lt;- if (tail_col == "prob_gt_1") hmc$summary$prob_gt_1 else hmc$summary$prob_gt_fut</span></span>
+<span id="cb19-319"><a href="#cb19-319" aria-hidden="true" tabindex="-1"></a><span class="in">  hmc_mcse &lt;- sqrt(hmc_tail * (1 - hmc_tail) / hmc$summary$ess_bulk)</span></span>
+<span id="cb19-320"><a href="#cb19-320" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-321"><a href="#cb19-321" aria-hidden="true" tabindex="-1"></a><span class="in">  tibble(</span></span>
+<span id="cb19-322"><a href="#cb19-322" aria-hidden="true" tabindex="-1"></a><span class="in">    Boundary       = target_label,</span></span>
+<span id="cb19-323"><a href="#cb19-323" aria-hidden="true" tabindex="-1"></a><span class="in">    Threshold      = boundary,</span></span>
+<span id="cb19-324"><a href="#cb19-324" aria-hidden="true" tabindex="-1"></a><span class="in">    `Laplace Tail` = lap_tail,</span></span>
+<span id="cb19-325"><a href="#cb19-325" aria-hidden="true" tabindex="-1"></a><span class="in">    `brms HMC Tail` = hmc_tail,</span></span>
+<span id="cb19-326"><a href="#cb19-326" aria-hidden="true" tabindex="-1"></a><span class="in">    `|Diff|`       = abs(lap_tail - hmc_tail),</span></span>
+<span id="cb19-327"><a href="#cb19-327" aria-hidden="true" tabindex="-1"></a><span class="in">    `HMC MCSE`     = hmc_mcse,</span></span>
+<span id="cb19-328"><a href="#cb19-328" aria-hidden="true" tabindex="-1"></a><span class="in">    `R-hat`        = hmc$summary$rhat,</span></span>
+<span id="cb19-329"><a href="#cb19-329" aria-hidden="true" tabindex="-1"></a><span class="in">    `Bulk ESS`     = round(hmc$summary$ess_bulk),</span></span>
+<span id="cb19-330"><a href="#cb19-330" aria-hidden="true" tabindex="-1"></a><span class="in">    `Same Side`    = (lap_tail &gt; boundary) == (hmc_tail &gt; boundary)</span></span>
+<span id="cb19-331"><a href="#cb19-331" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb19-332"><a href="#cb19-332" aria-hidden="true" tabindex="-1"></a><span class="in">})</span></span>
+<span id="cb19-333"><a href="#cb19-333" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-334"><a href="#cb19-334" aria-hidden="true" tabindex="-1"></a><span class="in">brms_boundary_val |&gt;</span></span>
+<span id="cb19-335"><a href="#cb19-335" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
+<span id="cb19-336"><a href="#cb19-336" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(Threshold, `Laplace Tail`, `brms HMC Tail`, `|Diff|`, `HMC MCSE`, `R-hat`), decimals = 4) |&gt;</span></span>
+<span id="cb19-337"><a href="#cb19-337" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
+<span id="cb19-338"><a href="#cb19-338" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Boundary-Targeted Validation: Fast Centered-Arm Laplace vs. Live brms HMC (16,000 Draws)",</span></span>
+<span id="cb19-339"><a href="#cb19-339" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = sprintf("Worst-case absolute tail discrepancy right at decision boundaries: %.4f (all R-hat &lt;= %.4f)",</span></span>
+<span id="cb19-340"><a href="#cb19-340" aria-hidden="true" tabindex="-1"></a><span class="in">                       max(brms_boundary_val$`|Diff|`), max(brms_boundary_val$`R-hat`))</span></span>
+<span id="cb19-341"><a href="#cb19-341" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb19-342"><a href="#cb19-342" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb19-343"><a href="#cb19-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-344"><a href="#cb19-344" aria-hidden="true" tabindex="-1"></a>Across all five adversarial boundary trials, the maximum absolute discrepancy between our C++ centered-arm Laplace tail and 16,000-draw <span class="in">`brms`</span> HMC/NUTS is **`r sprintf("%.4f", max(brms_boundary_val[["|Diff|"]]))`** (on the order of MCMC Monte Carlo noise). Empirical 95% credible interval coverage of the balanced population projection across the 99 grid cells is **`r percent(median(bayes_fixed_summary$coverage_95), accuracy = 0.1)`** (range **`r percent(min(bayes_fixed_summary$coverage_95), accuracy = 0.1)`–`r percent(max(bayes_fixed_summary$coverage_95), accuracy = 0.1)`**).</span>
+<span id="cb19-345"><a href="#cb19-345" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-346"><a href="#cb19-346" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.5 Visualising design (b): Outcomes, posterior strength, and paired shift vs frequentist</span></span>
+<span id="cb19-347"><a href="#cb19-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-348"><a href="#cb19-348" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-b-outcomes, fig.width=10.5, fig.height=4.8}</span></span>
+<span id="cb19-349"><a href="#cb19-349" aria-hidden="true" tabindex="-1"></a><span class="in">bf_long &lt;- bayes_fixed_summary |&gt;</span></span>
+<span id="cb19-350"><a href="#cb19-350" aria-hidden="true" tabindex="-1"></a><span class="in">  select(p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,</span></span>
+<span id="cb19-351"><a href="#cb19-351" aria-hidden="true" tabindex="-1"></a><span class="in">         Positive = prob_positive, Indeterminate = prob_indeterminate, Negative = prob_negative) |&gt;</span></span>
+<span id="cb19-352"><a href="#cb19-352" aria-hidden="true" tabindex="-1"></a><span class="in">  pivot_longer(cols = c(Positive, Indeterminate, Negative), names_to = "outcome", values_to = "prob") |&gt;</span></span>
+<span id="cb19-353"><a href="#cb19-353" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(outcome = factor(outcome, levels = c("Positive", "Indeterminate", "Negative")))</span></span>
+<span id="cb19-354"><a href="#cb19-354" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-355"><a href="#cb19-355" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(bf_long) +</span></span>
+<span id="cb19-356"><a href="#cb19-356" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob),</span></span>
+<span id="cb19-357"><a href="#cb19-357" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
+<span id="cb19-358"><a href="#cb19-358" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
+<span id="cb19-359"><a href="#cb19-359" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
+<span id="cb19-360"><a href="#cb19-360" aria-hidden="true" tabindex="-1"></a><span class="in">  facet_wrap(~ outcome) +</span></span>
+<span id="cb19-361"><a href="#cb19-361" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_viridis_c(</span></span>
+<span id="cb19-362"><a href="#cb19-362" aria-hidden="true" tabindex="-1"></a><span class="in">    option = "mako", direction = -1, limits = c(0, 1),</span></span>
+<span id="cb19-363"><a href="#cb19-363" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = percent_format(accuracy = 1), name = "Decision Frequency (R = 1,000)"</span></span>
+<span id="cb19-364"><a href="#cb19-364" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb19-365"><a href="#cb19-365" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +</span></span>
+<span id="cb19-366"><a href="#cb19-366" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
+<span id="cb19-367"><a href="#cb19-367" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb19-368"><a href="#cb19-368" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Design (b) Bayesian Fixed Trial: All-Comer Decision Frequencies",</span></span>
+<span id="cb19-369"><a href="#cb19-369" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "N = 1,040 (1:1 allocation), centered-arm prior beta ~ N(0, 0.75^2), P(OR &gt; 1) &gt; 97.5%",</span></span>
+<span id="cb19-370"><a href="#cb19-370" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
+<span id="cb19-371"><a href="#cb19-371" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
+<span id="cb19-372"><a href="#cb19-372" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb19-373"><a href="#cb19-373" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
+<span id="cb19-374"><a href="#cb19-374" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb19-375"><a href="#cb19-375" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-376"><a href="#cb19-376" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-b-strength-diff, fig.width=10.5, fig.height=5.2}</span></span>
+<span id="cb19-377"><a href="#cb19-377" aria-hidden="true" tabindex="-1"></a><span class="in">p_b_str &lt;- ggplot(bayes_fixed_summary) +</span></span>
+<span id="cb19-378"><a href="#cb19-378" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = mean_prob_gt_1),</span></span>
+<span id="cb19-379"><a href="#cb19-379" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
+<span id="cb19-380"><a href="#cb19-380" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
+<span id="cb19-381"><a href="#cb19-381" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
+<span id="cb19-382"><a href="#cb19-382" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_gradient2(</span></span>
+<span id="cb19-383"><a href="#cb19-383" aria-hidden="true" tabindex="-1"></a><span class="in">    low = "#b2182b", mid = "#f8fafc", high = "#1b7837",</span></span>
+<span id="cb19-384"><a href="#cb19-384" aria-hidden="true" tabindex="-1"></a><span class="in">    midpoint = 0.50, limits = c(0, 1),</span></span>
+<span id="cb19-385"><a href="#cb19-385" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = percent_format(accuracy = 1),</span></span>
+<span id="cb19-386"><a href="#cb19-386" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "Mean P(OR &gt; 1 | y)"</span></span>
+<span id="cb19-387"><a href="#cb19-387" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb19-388"><a href="#cb19-388" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +</span></span>
+<span id="cb19-389"><a href="#cb19-389" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
+<span id="cb19-390"><a href="#cb19-390" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb19-391"><a href="#cb19-391" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "A. Posterior Strength: Mean P(OR &gt; 1 | y)",</span></span>
+<span id="cb19-392"><a href="#cb19-392" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Average repeated-trial posterior probability of\npooled benefit (distinct from threshold crossing)",</span></span>
+<span id="cb19-393"><a href="#cb19-393" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
+<span id="cb19-394"><a href="#cb19-394" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
+<span id="cb19-395"><a href="#cb19-395" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb19-396"><a href="#cb19-396" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
+<span id="cb19-397"><a href="#cb19-397" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-398"><a href="#cb19-398" aria-hidden="true" tabindex="-1"></a><span class="in"># Matched within-replicate paired contrast: Design (b) minus Design (a)</span></span>
+<span id="cb19-399"><a href="#cb19-399" aria-hidden="true" tabindex="-1"></a><span class="in">paired_ba &lt;- tibble(</span></span>
+<span id="cb19-400"><a href="#cb19-400" aria-hidden="true" tabindex="-1"></a><span class="in">  scenario_id = bayes_fixed_trials$scenario_id,</span></span>
+<span id="cb19-401"><a href="#cb19-401" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min       = bayes_fixed_trials$p_min,</span></span>
+<span id="cb19-402"><a href="#cb19-402" aria-hidden="true" tabindex="-1"></a><span class="in">  harm_mult   = bayes_fixed_trials$harm_mult,</span></span>
+<span id="cb19-403"><a href="#cb19-403" aria-hidden="true" tabindex="-1"></a><span class="in">  diff_pos    = as.integer(bayes_fixed_trials$decision == "Positive") -</span></span>
+<span id="cb19-404"><a href="#cb19-404" aria-hidden="true" tabindex="-1"></a><span class="in">                as.integer(freq_results$trials$decision == "Positive")</span></span>
+<span id="cb19-405"><a href="#cb19-405" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
+<span id="cb19-406"><a href="#cb19-406" aria-hidden="true" tabindex="-1"></a><span class="in">  group_by(scenario_id, p_min, harm_mult) |&gt;</span></span>
+<span id="cb19-407"><a href="#cb19-407" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(</span></span>
+<span id="cb19-408"><a href="#cb19-408" aria-hidden="true" tabindex="-1"></a><span class="in">    diff_pp       = 100 * mean(diff_pos),</span></span>
+<span id="cb19-409"><a href="#cb19-409" aria-hidden="true" tabindex="-1"></a><span class="in">    paired_mcse   = 100 * sd(diff_pos) / sqrt(n()),</span></span>
+<span id="cb19-410"><a href="#cb19-410" aria-hidden="true" tabindex="-1"></a><span class="in">    gained        = sum(diff_pos == 1),</span></span>
+<span id="cb19-411"><a href="#cb19-411" aria-hidden="true" tabindex="-1"></a><span class="in">    lost          = sum(diff_pos == -1),</span></span>
+<span id="cb19-412"><a href="#cb19-412" aria-hidden="true" tabindex="-1"></a><span class="in">    .groups = "drop"</span></span>
+<span id="cb19-413"><a href="#cb19-413" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb19-414"><a href="#cb19-414" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(scenario_grid |&gt; select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax), by = "scenario_id")</span></span>
+<span id="cb19-415"><a href="#cb19-415" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-416"><a href="#cb19-416" aria-hidden="true" tabindex="-1"></a><span class="in">p_b_diff &lt;- ggplot(paired_ba) +</span></span>
+<span id="cb19-417"><a href="#cb19-417" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = diff_pp / 100),</span></span>
+<span id="cb19-418"><a href="#cb19-418" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
+<span id="cb19-419"><a href="#cb19-419" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
+<span id="cb19-420"><a href="#cb19-420" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
+<span id="cb19-421"><a href="#cb19-421" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_gradient2(</span></span>
+<span id="cb19-422"><a href="#cb19-422" aria-hidden="true" tabindex="-1"></a><span class="in">    low = "#1d4ed8", mid = "#f8fafc", high = "#dc2626",</span></span>
+<span id="cb19-423"><a href="#cb19-423" aria-hidden="true" tabindex="-1"></a><span class="in">    midpoint = 0, limits = c(-0.06, 0.06), oob = squish,</span></span>
+<span id="cb19-424"><a href="#cb19-424" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = function(x) paste0(ifelse(x &gt; 0, "+", ""), percent(x, accuracy = 1)),</span></span>
+<span id="cb19-425"><a href="#cb19-425" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "Diff: (b) - (a)"</span></span>
+<span id="cb19-426"><a href="#cb19-426" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb19-427"><a href="#cb19-427" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +</span></span>
+<span id="cb19-428"><a href="#cb19-428" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
+<span id="cb19-429"><a href="#cb19-429" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb19-430"><a href="#cb19-430" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "B. Matched Shift in Positive Rate: (b) - (a)",</span></span>
+<span id="cb19-431"><a href="#cb19-431" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Weak N(0, 0.75^2) prior shrinks only borderline\npositive calls (0 to -1.5 pp across 1,000 reps)",</span></span>
+<span id="cb19-432"><a href="#cb19-432" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
+<span id="cb19-433"><a href="#cb19-433" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
+<span id="cb19-434"><a href="#cb19-434" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb19-435"><a href="#cb19-435" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
+<span id="cb19-436"><a href="#cb19-436" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-437"><a href="#cb19-437" aria-hidden="true" tabindex="-1"></a><span class="in">p_b_str + p_b_diff</span></span>
+<span id="cb19-438"><a href="#cb19-438" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb19-439"><a href="#cb19-439" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-440"><a href="#cb19-440" aria-hidden="true" tabindex="-1"></a>Across all 99 scenarios, switching solely from frequentist MLE to weakly informative Bayesian inference shifts the Positive decision frequency by **`r sprintf("%.2f", min(paired_ba$diff_pp))` to `r sprintf("%+.2f", max(paired_ba$diff_pp))`** percentage points (mean <span class="in">`r sprintf("%.2f", mean(paired_ba$diff_pp))`</span> pp), and leaves in-trial minority exposure strictly unchanged. Bayesian inference yields richer posterior probability statements, but provides virtually zero structural protection against unstratified minority harm.</span>
+<span id="cb19-441"><a href="#cb19-441" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-442"><a href="#cb19-442" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3.6 Saving outputs for downstream chapters</span></span>
+<span id="cb19-443"><a href="#cb19-443" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-444"><a href="#cb19-444" aria-hidden="true" tabindex="-1"></a><span class="in">```{r save-b}</span></span>
+<span id="cb19-445"><a href="#cb19-445" aria-hidden="true" tabindex="-1"></a><span class="in">saveRDS(</span></span>
+<span id="cb19-446"><a href="#cb19-446" aria-hidden="true" tabindex="-1"></a><span class="in">  list(</span></span>
+<span id="cb19-447"><a href="#cb19-447" aria-hidden="true" tabindex="-1"></a><span class="in">    design     = "b) Bayesian Fixed",</span></span>
+<span id="cb19-448"><a href="#cb19-448" aria-hidden="true" tabindex="-1"></a><span class="in">    summary    = bayes_fixed_summary,</span></span>
+<span id="cb19-449"><a href="#cb19-449" aria-hidden="true" tabindex="-1"></a><span class="in">    trials     = bayes_fixed_trials,</span></span>
+<span id="cb19-450"><a href="#cb19-450" aria-hidden="true" tabindex="-1"></a><span class="in">    paired_ba  = paired_ba,</span></span>
+<span id="cb19-451"><a href="#cb19-451" aria-hidden="true" tabindex="-1"></a><span class="in">    validation = brms_boundary_val</span></span>
+<span id="cb19-452"><a href="#cb19-452" aria-hidden="true" tabindex="-1"></a><span class="in">  ),</span></span>
+<span id="cb19-453"><a href="#cb19-453" aria-hidden="true" tabindex="-1"></a><span class="in">  "data/03_bayesian_fixed_results.rds"</span></span>
+<span id="cb19-454"><a href="#cb19-454" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb19-455"><a href="#cb19-455" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf("Saved data/03_bayesian_fixed_results.rds (%.2f MB) and data/03_brms_template.rds\n",</span></span>
+<span id="cb19-456"><a href="#cb19-456" aria-hidden="true" tabindex="-1"></a><span class="in">            file.size("data/03_bayesian_fixed_results.rds") / (1024^2)))</span></span>
+<span id="cb19-457"><a href="#cb19-457" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb19-458"><a href="#cb19-458" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb19-459"><a href="#cb19-459" aria-hidden="true" tabindex="-1"></a>Next, <span class="co">[</span><span class="ot">**Chapter 4**</span><span class="co">](04-design-c-bayesian-adaptive.qmd)</span> adds Response-Adaptive Randomization (RAR) across 4 sequential enrollment blocks without early stopping, archives all 396,000 interim looks, validates imbalanced adaptive posteriors with live <span class="in">`brms`</span> HMC, and quantifies the RAR exposure paradox.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

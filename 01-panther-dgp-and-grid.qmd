@@ -1,39 +1,38 @@
 ---
-title: "1. PANTHER Study Anchoring, Data-Generating Process & Scenario Grid"
-subtitle: "Translating the PANTHER ARDS Platform Trial into a Controlled 99-Scenario Simulation Experiment"
+title: "1. PANTHER study anchoring, data-generating process, and scenario grid"
+subtitle: "Translating the PANTHER ARDS platform trial into a controlled 99-scenario simulation experiment"
 ---
 
-::: {.pipeline-box}
-**Pipeline Role:** *Entry point (Chapter 1 of 6)*  
-**Inputs:** Published PANTHER protocol and design materials (ISRCTN81435672 / NCT06384742; NIHR design report; August 2025 SIV slides)  
-**Outputs:**  
-- `data/01_config.rds` — Master study parameters, 7-band & 30-level baseline OSFDs, 99-cell $(p_{\text{min}}, m)$ population truths, exact numerical cancellation contour, and random seeds  
+::: pipeline-box
+**Inputs:** Published PANTHER protocol and design materials (ISRCTN81435672 / NCT06384742; NIHR design report; August 2025 SIV slides)\
+**Outputs:**\
+- `data/01_config.rds` — Master study parameters, 7-band & 30-level baseline OSFDs, 99-cell $(p_{\text{min}}, m)$ population truths, exact numerical cancellation contour, and random seeds\
 - `data/01_crn_pool.rds` — Common Random Number (CRN) patient cohort pool ($R = 1{,}000$ replicates $\times N = 1{,}040$ patients) shared identically across Designs (a)–(d)
 :::
 
-## 1.1 Clinical Motivation: Separating PANTHER Protocol Facts from Modeling Choices
+## 1.1 Clinical motivation: Separating PANTHER protocol facts from modeling choices
 
-The **PANTHER** trial (*Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe*; **ISRCTN81435672** / **NCT06384742**) is an international Phase 2 Bayesian adaptive platform randomized clinical trial evaluating pharmacological therapies (initially simvastatin and baricitinib vs. usual care) in adults with Acute Respiratory Distress Syndrome (ARDS).
+The [PANTHER](https://panthertrial.org.uk/) trial (*Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe*; ISRCTN81435672 / NCT06384742) is an international Phase 2 Bayesian adaptive platform randomized clinical trial evaluating pharmacological therapies (initially simvastatin and baricitinib vs. usual care) in adults with Acute Respiratory Distress Syndrome (ARDS).
 
-PANTHER was built specifically to address **heterogeneity of treatment effect (HTE)**: retrospective analyses of landmark ARDS trials showed that biologically distinct *hyperinflammatory* and *hypoinflammatory* subphenotypes can respond in opposite directions to the same drug. PANTHER addresses this prospectively by stratifying patients at enrollment via point-of-care biomarker testing and running separate Bayesian analyses within each phenotype.
+PANTHER was built specifically to address heterogeneity of treatment effect (HTE). Retrospective analyses of landmark ARDS trials showed that biologically distinct *hyperinflammatory* and *hypoinflammatory* subphenotypes can respond in opposite directions to the same drug. PANTHER addresses this prospectively by stratifying patients at enrollment via point-of-care biomarker testing and running separate Bayesian analyses within each phenotype.
 
 Here we run the converse stress test:
 
-> **What happens if a single-intervention trial with PANTHER's ordinal endpoint and recruitment scale is run on an *all-comer* population (ignoring an unmeasured minority subpopulation) when the majority benefits as expected, while the minority experiences anywhere from zero effect to twice the expected effect in the *harmful* direction?**
+> What happens if a single-intervention trial with PANTHER's ordinal endpoint and recruitment scale is run on an *all-comer* population (ignoring an unmeasured minority subpopulation) when the majority benefits as expected, while the minority experiences anywhere from zero effect to twice the expected effect in the *harmful* direction?
 
-To maintain scientific precision, we explicitly distinguish **published PANTHER protocol elements** from **our simplified modeling choices**:
+To maintain scientific precision, we explicitly distinguish published PANTHER protocol elements from our simplified modeling choices:
 
 | Feature | Published PANTHER Trial (ISRCTN81435672 / Aug 2025 SIV / NIHR) | Simplified Model in This Series | Why We Made This Modeling Choice |
-|---|---|---|---|
-| **Primary endpoint** | 28-day Organ Support-Free Days (OSFDs); **in-hospital** death = `-1`, survivors `0`–`28` | 7-band ordinal 28-day OSFD scale where lowest band = 28-day death (`-1`) | Preserves composite mortality + recovery structure while ensuring well-populated categories at interim looks |
+|------------------|------------------|------------------|------------------|
+| **Primary endpoint** | 28-day Organ Support-Free Days (OSFDs); in-hospital death = `-1`, survivors `0`–`28` | 7-band ordinal 28-day OSFD scale where lowest band = 28-day death (`-1`) | Preserves composite mortality + recovery structure while ensuring well-populated categories at interim looks |
 | **Statistical model** | Bayesian cumulative logistic (proportional odds) model | Proportional odds model (`MASS::polr`, `brms::cumulative("logit")`, checked C++ Newton solver) | Exact same model family ($\text{OR} > 1$ = better outcomes) |
-| **Population & arms** | Multi-arm (simvastatin, baricitinib vs. usual care), **prospectively stratified** into hyper-/hypoinflammatory phenotypes with 1:1:1 randomization *within* each phenotype | **One active intervention vs. usual care**, **pooled all-comers** (subgroup hidden from Designs a–d) | Simplifies to one intervention as requested and isolates the unstratified all-comer failure mode |
-| **Recruitment scale** | 1,563 registered across 3 arms ($\approx 521$/arm); per-intervention caps of 504 (hypo) and 529 (hyper) | **$N_{\max} = 1{,}040$** (expected 520/arm under 1:1 allocation; 4 equal blocks of 260) | Matches PANTHER's per-arm scale (~520/arm) and aligns cleanly with 4 sequential interim reviews |
-| **Randomization** | Fixed randomization within phenotypes (no RAR) | Fixed 1:1 in Designs (a)–(b); **Response-Adaptive Randomization (RAR)** in Designs (c)–(d) | Explicitly compares fixed vs. adaptive allocation as requested (not claiming PANTHER uses RAR) |
-| **Interim looks & triggers** | First look at 240/phenotype, then 3- or 6-monthly; illustrative Phase 2 triggers $\Pr(\text{OR}>1.1)\ge 0.84$ (efficacy), $\Pr(\text{OR}<1.075)\ge 0.78$ (futility) | 4 complete blocks of 260 (no 28-day accrual lag); directional efficacy/harm rules + futility $\Pr(\text{OR} > 1.20) < 0.05$, evaluated both **uncalibrated** and **calibrated to 2.5% one-sided null error** | Enables apples-to-apples frequentist vs. Bayesian comparison at matched 2.5% one-sided error while also analyzing uncalibrated Bayesian monitoring |
-| **Majority effect & baseline** | Illustrative critical care platform OR targets (~1.35–1.50); phenotype-specific baseline severity | **$\text{OR}_{\text{maj}} = 1.40$** ($\beta_{\text{maj}} = \ln 1.40 \approx +0.3365$); shared 28.0% control mortality | Yields ~85% two-sided $\alpha = 0.05$ power at $N = 1{,}040$ in a homogeneous majority cohort |
+| **Population & arms** | Multi-arm (simvastatin, baricitinib vs. usual care), prospectively stratified into hyper-/hypoinflammatory phenotypes with 1:1:1 randomization *within* each phenotype | One active intervention vs. usual care, pooled all-comers (subgroup hidden from Designs a–d) | Simplifies to one intervention as requested and isolates the unstratified all-comer failure mode |
+| **Recruitment scale** | 1,563 registered across 3 arms ($\approx 521$/arm); per-intervention caps of 504 (hypo) and 529 (hyper) | $N_{\max} = 1{,}040$ (expected 520/arm under 1:1 allocation; 4 equal blocks of 260) | Matches PANTHER's per-arm scale (\~520/arm) and aligns cleanly with 4 sequential interim reviews |
+| **Randomization** | Fixed randomization within phenotypes (no RAR) | Fixed 1:1 in Designs (a)–(b); Response-Adaptive Randomization (RAR) in Designs (c)–(d) | Explicitly compares fixed vs. adaptive allocation as requested (not claiming PANTHER uses RAR) |
+| **Interim looks & triggers** | First look at 240/phenotype, then 3- or 6-monthly; illustrative Phase 2 triggers $\Pr(\text{OR}>1.1)\ge 0.84$ (efficacy), $\Pr(\text{OR}<1.075)\ge 0.78$ (futility) | 4 complete blocks of 260 (no 28-day accrual lag); directional efficacy/harm rules + futility $\Pr(\text{OR} > 1.20) < 0.05$, evaluated both uncalibrated and calibrated to 2.5% one-sided null error | Enables apples-to-apples frequentist vs. Bayesian comparison at matched 2.5% one-sided error while also analyzing uncalibrated Bayesian monitoring |
+| **Majority effect & baseline** | Illustrative critical care platform OR targets (\~1.35–1.50); phenotype-specific baseline severity | $\text{OR}_{\text{maj}} = 1.40$ ($\beta_{\text{maj}} = \ln 1.40 \approx +0.3365$); shared 28.0% control mortality | Yields \~85% two-sided $\alpha = 0.05$ power at $N = 1{,}040$ in a homogeneous majority cohort |
 
-## 1.2 Setup & Calibrating the 28-Day OSFD Control Distribution
+## 1.2 Setup and calibrating the 28-day OSFD control distribution
 
 ```{r setup}
 source("R/panther_helpers.R")
@@ -42,11 +41,11 @@ library(gt)
 dir.create("data", showWarnings = FALSE, recursive = TRUE)
 ```
 
-In ARDS usual-care cohorts (such as HARP-2 and REMAP-CAP), 28-day Organ Support-Free Days follow a characteristic **bimodal ordinal distribution**: a large point mass at death (`-1`, specified here as 28.0%), a secondary spike at `0 days` (9.0%) among survivors still requiring organ support at day 28, and a broad recovery distribution spanning 1–28 days. These baseline probabilities are **modeling specifications chosen for this simulation** rather than direct estimates from PANTHER patient records.
+In ARDS usual-care cohorts (such as [HARP-2](https://www.nejm.org/doi/full/10.1056/NEJMoa1403285) and [REMAP-CAP](https://www.remapcap.org)), 28-day Organ Support-Free Days (OSFD) follow a characteristic bimodal ordinal distribution: a large point mass at death (`-1`, specified here as 28.0%), a secondary spike at `0 days` (9.0%) among survivors still requiring organ support at day 28, and a broad recovery distribution spanning 1–28 days. These baseline probabilities are modeling specifications chosen for this simulation rather than direct estimates from PANTHER patient records.
 
-### Verifying Whitehead's Local Efficiency: 30 Levels vs. 7 Clinical Bands
+### Verifying Whitehead's local efficiency: 30 levels vs 7 clinical bands
 
-Fitting a proportional odds model to all 30 individual days (`-1, 0, 1, ..., 28`) requires estimating 29 threshold intercepts, many of which are sparse at early interim looks ($n = 260$). By Whitehead's (1993) local proportional odds efficiency calculation, Fisher information for a common odds shift scales with $1 - \sum_{k=1}^{K} p_k^3$. Below, we construct a 30-level reference distribution by distributing each band's mass uniformly across its constituent days and compute the exact local information retained by our 7 clinical bands.
+Fitting a proportional odds model to all 30 individual days (`-1, 0, 1, ..., 28`) requires estimating 29 threshold intercepts, many of which are sparse at early interim looks ($n = 260$). By [Whitehead's (1993) local proportional odds efficiency calculation](https://onlinelibrary.wiley.com/doi/10.1002/sim.4780122404), Fisher information for a common odds shift scales with $1 - \sum_{k=1}^{K} p_k^3$. Below, we construct a 30-level reference distribution by distributing each band's mass uniformly across its constituent days and compute the exact local information retained by our 7 clinical bands.
 
 ```{r calibrate-osfd}
 band_labels <- c(
@@ -95,20 +94,20 @@ tibble(
 
 Collapsing from 30 constructed levels to 7 clinical bands retains **`r percent(rel_eff, accuracy = 0.01)`** (nearly 99%) of the local Fisher information under a common proportional-odds shift. Note that this is a *local* asymptotic check; finite-sample operating characteristics and interval coverage under heterogeneous mixtures are explicitly verified in Chapters 2–6.
 
-### Proportional Odds Sign Convention & Baseline Mortality Sensitivity
+### Proportional odds sign convention and baseline mortality sensitivity
 
 Under the cumulative logistic parameterization shared identically by `MASS::polr()`, `brms::cumulative("logit")`, and our compiled C++ solver `R/ordinal.cpp`:
 
 $$\text{logit}\, P(Y \le k \mid \text{arm} = x) = \tau_k - \beta x, \qquad k \in \{1, \dots, 6\}$$
 
-- **$\beta > 0$ ($\text{OR} = e^\beta > 1$)** lowers $P(Y \le k)$ at every threshold $k$, shifting patients rightward toward survival and more organ support-free days (**benefit**).
-- **$\beta < 0$ ($\text{OR} = e^\beta < 1$)** raises $P(Y \le k)$, shifting patients leftward toward organ support and death (**active harm**).
+- $\beta > 0$ ($\text{OR} = e^\beta > 1$) lowers $P(Y \le k)$ at every threshold $k$, shifting patients rightward toward survival and more organ support-free days (benefit).
+- $\beta < 0$ ($\text{OR} = e^\beta < 1$) raises $P(Y \le k)$, shifting patients leftward toward organ support and death (active harm).
 
 Because proportional odds shifts are additive and symmetric on the log-odds scale, the majority and minority effects are parameterized cleanly as:
 
 $$\beta_{\text{maj}} = +\ln(1.40) \approx +0.3365, \qquad \beta_{\text{min}}(m) = -m \cdot \beta_{\text{maj}}, \quad m \in [0, 2]$$
 
-Before plotting the shift, notice an important sensitivity: because the proportional odds shift acts multiplicatively on the odds of death, the **absolute mortality increase** caused by a $-2\times$ shift ($\text{OR}_{\text{min}} = 1.40^{-2} = 0.5102$) depends on baseline mortality:
+Before plotting the shift, notice an important sensitivity: because the proportional odds shift acts multiplicatively on the odds of death, the absolute mortality increase caused by a $-2\times$ shift ($\text{OR}_{\text{min}} = 1.40^{-2} = 0.5102$) depends on baseline mortality:
 
 ```{r mortality-sensitivity}
 tau_ctrl <- qlogis(cumsum(p_ctrl_7)[-length(p_ctrl_7)])
@@ -141,7 +140,7 @@ sens_mort |>
   )
 ```
 
-Now let's visualize the 7-band OSFD shift as a **Grotta bar chart** (the standard critical-care ordinal outcome chart). Notice we pass `position = position_stack(reverse = TRUE)` so that `Death (-1)` anchors on the **left** edge (0% upward) and the text label sits strictly inside the dark-red death bar, computed directly from the same probabilities plotted in the bars.
+Now let's visualize the 7-band OSFD shift as a Grotta bar chart (stacked proportional bar charts, the standard ordinal outcome chart in stroke and critical care research). Notice we pass `position = position_stack(reverse = TRUE)` so that `Death (-1)` anchors on the left edge (0% upward) and the text label sits strictly inside the dark-red death bar, computed directly from the same probabilities plotted in the bars.
 
 ```{r plot-osfd-shift, fig.width=10.2, fig.height=5.0}
 shift_df <- tibble(
@@ -204,18 +203,18 @@ ggplot(shift_df, aes(x = prob, y = fct_rev(group), fill = band)) +
   guides(fill = guide_legend(nrow = 1))
 ```
 
-## 1.3 The 99-Scenario Grid, Exact Cancellation Contour & Mortality Sign Reversal
+## 1.3 The 99-scenario grid, exact cancellation contour, and mortality sign reversal
 
 We evaluate the full requested 2D domain across 99 scenarios:
 
-- **Minority prevalence ($p_{\text{min}}$):** 11 values from **1% to 49%** (`0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49`).
-- **Minority negative effect multiplier ($m$):** 9 values from **0 to 2.0** in steps of 0.25 (`0.00, 0.25, ..., 2.00`).
+- **Minority prevalence (**$p_{\text{min}}$): 11 values from 1% to 49% (`0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49`).
+- **Minority negative effect multiplier (**$m$): 9 values from 0 to 2.0 in steps of 0.25 (`0.00, 0.25, ..., 2.00`).
 
-### Why a Mixture Breaks Proportional Odds—and Can Reverse Mortality vs. OSFD Sign!
+### Why a mixture breaks proportional odds (and can reverse mortality vs OSFD sign)
 
-Subgroup-specific proportional odds hold by construction, but **mixing two opposing proportional odds shifts violates marginal proportional odds**: the pooled odds ratio varies across cutpoints!
+Subgroup-specific proportional odds hold by construction, but mixing two opposing proportional odds shifts violates marginal proportional odds: the pooled odds ratio varies across cutpoints!
 
-For every $(p_{\text{min}}, m)$ cell, `compute_population_truth()` computes the **balanced population proportional-odds projection** (`beta_all_proj`, `or_all_proj`)—the single log-OR minimizing KL divergence against the exact population mixture probabilities with equal arm weights (½ control, ½ treated). Rather than relying on the linear log-OR approximation $p_{\text{min}} = 1 / (1 + m)$, we solve **numerically via `uniroot()`** for the exact curve where `beta_all_proj == 0`.
+For every $(p_{\text{min}}, m)$ cell, `compute_population_truth()` computes the balanced population proportional-odds projection (`beta_all_proj`, `or_all_proj`), i.e. the single log-OR minimizing KL divergence against the exact population mixture probabilities with equal arm weights (½ control, ½ treated). Rather than relying on the linear log-OR approximation $p_{\text{min}} = 1 / (1 + m)$, we solve numerically via **`uniroot()`** for the exact curve where `beta_all_proj == 0`.
 
 ```{r build-grid}
 p_min_grid     <- c(0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49)
@@ -272,9 +271,10 @@ cat(sprintf(
 ))
 ```
 
-::: {.callout-important}
+::: callout-important
 ### Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher All-Comer Mortality!
-Inspect the exact cutpoint-specific pooled odds ratios at **$p_{\text{min}} = 30\%$ and $m = 2.0$** (`or_all_proj = ` `r sprintf("%.4f", filter(scenario_grid, p_min == 0.30, harm_mult == 2.0)$or_all_proj)`):
+
+Inspect the exact cutpoint-specific pooled odds ratios at $p_{\text{min}} = 30\%$ and $m = 2.0$ (`or_all_proj =` `r sprintf("%.4f", filter(scenario_grid, p_min == 0.30, harm_mult == 2.0)$or_all_proj)`):
 :::
 
 ```{r mixture-sign-reversal}
@@ -300,7 +300,7 @@ tibble(
   )
 ```
 
-Look closely at that table: at **30% minority and $-2\times$ harm**, the pooled proportional-odds projection is **`r sprintf("%.4f", ex_rev$or_all_proj)`** (technically favorable on the composite OSFD scale because survivor recovery improves at upper cutpoints), **even though overall 28-day mortality across the entire trial population actually worsens from `r percent(ex_rev$mort_ctrl, accuracy = 0.01)` to `r percent(ex_rev$mort_mix, accuracy = 0.01)`**! Equating a green "OR > 1" region with improved population survival would therefore be clinically misleading.
+Look closely at that table: at 30% minority and $-2\times$ harm, the pooled proportional-odds projection is `r sprintf("%.4f", ex_rev$or_all_proj)` (technically favorable on the composite OSFD scale because survivor recovery improves at upper cutpoints), even though overall 28-day mortality across the entire trial population actually worsens from `r percent(ex_rev$mort_ctrl, accuracy = 0.01)` to `r percent(ex_rev$mort_mix, accuracy = 0.01)`! Equating a green "OR \> 1" region with improved population survival would therefore be clinically misleading.
 
 ```{r plot-theoretical-surface, fig.width=10.5, fig.height=5.2}
 p_or <- ggplot(scenario_grid) +
@@ -352,38 +352,38 @@ p_or + p_mort + plot_layout(widths = c(1.3, 1))
 
 Across **`r n_cells_gt_1` of our `r nrow(scenario_grid)` sampled grid cells**, the balanced pooled ordinal OR remains strictly above `1.00`, even when treated minority patients face up to **`r sprintf("+%.1f", 1000 * max(scenario_grid$delta_mort_min))` excess deaths per 1,000** (`r sprintf("+%.1f pp", 100 * max(scenario_grid$delta_mort_min))`).
 
-## 1.4 Decision Taxonomy, Harm Metrics & Explicit Denominators
+## 1.4 Decision taxonomy, harm metrics, and explicit denominators
 
 To avoid conflating statistical estimation with clinical policy, we standardize all terminology and denominators across Chapters 2–6:
 
-1. **Three-Way All-Comer Trial Decisions:**
-   - **Positive:** Trial crosses its superiority threshold ($\text{OR} > 1$).
-   - **Negative:** Trial crosses its harm threshold ($\text{OR} < 1$).
-   - **Indeterminate:** Neither directional boundary is crossed. Importantly, `"Indeterminate"` is **not** equivalence—in Design (d) we explicitly separate *Early Futility* stops ($\Pr(\text{OR} > 1.20) < 0.05$) from *Inconclusive Final* analyses.
-2. **Probability of a Positive Pooled Decision When the Minority Is Harmed (Decision Frequency):**
-   - For cells with $m > 0$, this equals $P(\text{Trial declares Positive})$. When $m = 0$ (neutral in the minority), a positive decision causes zero excess minority harm by construction. Note that a positive pooled decision can be *statistically accurate* for the pooled estimand (`or_all_proj > 1`) while being *clinically unsafe* as an undifferentiated treatment policy for the minority!
-3. **Policy-Conditional Post-Trial Mortality Projections (Three Distinct Denominators):**  
-   Assuming an illustrative universal-adoption policy (all eligible patients receive the drug if the trial declares Positive; usual care otherwise; future risks match the trial):
-   - **Per 1,000 future minority candidates** (unconditional over trial realizations): $1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)$.
-   - **Per 1,000 treated minority patients** (conditional on adoption): $1{,}000 \times \Delta\text{Mort}_{\text{min}}(m)$ (e.g., `+152.5` at $-2\times$ harm).
-   - **Per 1,000 future all-comers (minority contribution):** $1{,}000 \times p_{\text{min}} \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)$.
-   - **Net all-comer deaths per 1,000 future patients** (combining majority survival benefit and minority harm): $1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{all}}(p_{\text{min}}, m)$ (negative = net lives saved overall, which can still coexist with substantial preventable minority deaths!).
-4. **In-Trial Minority Exposure:**  
-   Mean number of enrolled minority trial participants assigned to the active arm (`mean_n_min_trt`), and expected in-trial excess minority deaths relative to usual care (`mean_n_min_trt * delta_mort_min`). Note that shorter trials (early stopping) mechanically enroll fewer participants; comparing total lives saved across designs would additionally require a common calendar horizon and post-stop treatment policy.
+1.  **Three-way all-comer trial decisions:**
+    - **Positive:** Trial crosses its superiority threshold ($\text{OR} > 1$).
+    - **Negative:** Trial crosses its harm threshold ($\text{OR} < 1$).
+    - **Indeterminate:** Neither directional boundary is crossed. Importantly, `"Indeterminate"` is not equivalence - in Design (d) we explicitly separate *Early Futility* stops ($\Pr(\text{OR} > 1.20) < 0.05$) from *Inconclusive Final* analyses.
+2.  **Probability of a positive pooled decision when the minority is harmed:**
+    - For cells with $m > 0$, this equals $P(\text{Trial declares Positive})$. When $m = 0$ (neutral in the minority), a positive decision causes zero excess minority harm by construction. Note that a positive pooled decision can be *statistically accurate* for the pooled estimand (`or_all_proj > 1`) while being *clinically unsafe* as an undifferentiated treatment policy for the minority!
+3.  **Policy-conditional post-trial mortality projections (i.e. three different denominators):**\
+    Assuming an illustrative universal-adoption policy (all eligible patients receive the drug if the trial declares Positive; usual care otherwise; future risks match the trial):
+    - **Per 1,000 future minority candidates** (unconditional over trial realizations): $1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)$.
+    - **Per 1,000 treated minority patients** (conditional on adoption): $1{,}000 \times \Delta\text{Mort}_{\text{min}}(m)$ (e.g., `+152.5` at $-2\times$ harm).
+    - **Per 1,000 future all-comers (minority contribution):** $1{,}000 \times p_{\text{min}} \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)$.
+    - **Net all-comer deaths per 1,000 future patients** (combining majority survival benefit and minority harm): $1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{all}}(p_{\text{min}}, m)$ (negative = net lives saved overall, which can still coexist with substantial preventable minority deaths!).
+4.  **In-trial minority exposure:**\
+    Mean number of enrolled minority trial participants assigned to the active arm (`mean_n_min_trt`), and expected in-trial excess minority deaths relative to usual care (`mean_n_min_trt * delta_mort_min`). Note that shorter trials (early stopping) mechanically enroll fewer participants; comparing total lives saved across designs would additionally require a common calendar horizon and post-stop treatment policy.
 
-## 1.5 Generating the 1,000-Replicate Common Random Number (CRN) Pool
+## 1.5 Generating the 1,000-replicate Common Random Number (CRN) pool
 
-We generate **$R = 1{,}000$ independent trial replicates** of size $N_{\max} = 1{,}040$ (4× larger than v1, cutting single-cell Monte Carlo SE in half to at most $\pm 1.58$ percentage points at $p = 0.50$). Each patient $(i, r)$ receives three independent $\text{Uniform}(0, 1)$ latent variates:
+We generate $R = 1{,}000$ independent trial replicates of size $N_{\max} = 1{,}040$ (keeping single-cell Monte Carlo SE to at most $\pm 1.58$ percentage points at $p = 0.50$). Each patient $(i, r)$ receives three independent $\text{Uniform}(0, 1)$ latent variates:
 
 - `u_sub`: subgroup membership (`u_sub < p_min`), providing monotone coupling across prevalences.
 - `u_out`: rank-coupled potential outcomes via inverse-CDF mapping (`Y(0)` and `Y(1)`).
 - `u_arm`: treatment assignment (`u_arm < pi_k`), identical across fixed designs (a)–(b) ($\pi = 0.50$) and smoothly coupled under RAR in designs (c)–(d).
 
-Because all 99 scenarios reuse the same 1,000 patient-sequence matrices, **within-scenario contrasts across Designs (a)–(d) enjoy dramatic variance reduction**, while adjacent cells in the heatmap are positively correlated (which we note whenever summarizing across cells).
+Because all 99 scenarios reuse the same 1,000 patient-sequence matrices, within-scenario contrasts across Designs (a)–(d) enjoy dramatic variance reduction, while adjacent cells in the heatmap are positively correlated (which we note whenever summarizing across cells).
 
 ```{r generate-crn-pool}
 config <- list(
-  study_name          = "PANTHER-Anchored Simplified Single-Intervention Trial (v2)",
+  study_name          = "PANTHER-Anchored Simplified Single-Intervention Trial",
   n_total             = 1040L,
   block_sizes         = c(260L, 260L, 260L, 260L),
   interim_n           = c(260L, 520L, 780L, 1040L),
@@ -441,4 +441,4 @@ cat(sprintf(
 ))
 ```
 
-Next, **[Chapter 2](02-design-a-frequentist.qmd)** loads `data/01_config.rds` and `data/01_crn_pool.rds` to simulate **Design (a): the standard fixed-sample frequentist proportional odds trial**.
+Next, [**Chapter 2**](02-design-a-frequentist.qmd) loads `data/01_config.rds` and `data/01_crn_pool.rds` to simulate Design (a): the standard fixed-sample frequentist proportional odds trial.

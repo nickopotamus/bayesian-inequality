@@ -1,33 +1,31 @@
 ---
-title: "4. Design (c): Adaptive Bayesian Trial (Response-Adaptive Randomization)"
-subtitle: "4-Block Thompson Allocation Without Early Stopping, Full Look Archive & Live `brms` Verification"
+title: "4. Design (c): Adaptive Bayesian trial with Response-Adaptive Randomization (RAR)"
+subtitle: "4-block Thompson allocation without early stopping, full look archive, and live `brms` verification"
 ---
 
-::: {.pipeline-box}
-**Pipeline Role:** *Chapter 4 of 6 — Design (c)*  
-**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`, `data/03_bayesian_fixed_results.rds`, `data/03_brms_template.rds`  
+::: pipeline-box
+**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`, `data/03_bayesian_fixed_results.rds`, `data/03_brms_template.rds`\
 **Outputs:** `data/04_bayesian_adaptive_results.rds` — Complete 396,000-row interim look archive (`looks`), 99,000 final trial records, 99 scenario summaries, paired contrasts vs. Design (b), and imbalanced-look `brms` HMC validation (fed into Chapters 5 and 6)
 :::
 
-## 4.1 Statistical Design: Isolating Response-Adaptive Randomization (RAR)
+## 4.1 Statistical design: Isolating RAR
 
-To separate the two major mechanisms of adaptive Bayesian trials—**adaptive allocation** versus **early stopping**—Design (c) implements **Bayesian Response-Adaptive Randomization (RAR)** while recruiting to the full $N = 1{,}040$ target. *(Note: the real PANTHER platform uses fixed allocation within prospectively separated inflammatory phenotypes rather than unstratified all-comer RAR; evaluating RAR here tests how adaptive allocation behaves when a subgroup is hidden.)*
+To separate the two major mechanisms of adaptive Bayesian trials (adaptive allocation versus early stopping) Design (c) implements Bayesian Response-Adaptive Randomization (RAR) while recruiting to the full $N = 1{,}040$ target. *(Note: the real PANTHER platform uses fixed allocation within prospectively separated inflammatory phenotypes rather than unstratified all-comer RAR; evaluating RAR here tests how adaptive allocation behaves when a subgroup is hidden.)*
 
-### Sequential 4-Block Updating Rule
+### Sequential 4-block updating rule
 
 Enrollment proceeds in **4 equal blocks of 260 patients** ($n = 260, 520, 780, 1{,}040$), assuming outcomes from each completed block are available before randomizing the next block (omitting 28-day follow-up lag):
 
-1. **Burn-in Block 1 ($n = 1\dots 260$):** Fixed 1:1 allocation ($\pi_1 = 0.50$).
-2. **Interim Updates ($k = 1, 2, 3$ at $n = 260, 520, 780$):** Fit the centered-arm Bayesian cumulative logit model ($\beta \sim \mathcal{N}(0, 0.75^2)$) to all cumulative data $1:(260k)$ to compute $q_k = \Pr(\text{OR} > 1 \mid y_{1:k})$.
-3. **Power-Transformed Thompson Sampling:** Assign incoming patients in block $k + 1$ to active treatment with probability:
-   $$\pi_{k+1} = \text{clip}\!\left(\frac{q_k^{0.5}}{q_k^{0.5} + (1 - q_k)^{0.5}},\; 0.20,\; 0.80\right)$$
-   - The $[0.20, 0.80]$ bounds apply to **future blocks individually**. Because Block 1 is fixed at 50%, even pinning Blocks 2–4 at 80% yields a theoretical whole-trial average allocation ceiling of $0.25 \times 0.50 + 0.75 \times 0.80 = \mathbf{72.5\%}$ (individual realized minority shares can slightly exceed this by binomial sampling chance).
-   - Note that clipping prevents severe variance blow-up, though clipping alone does *not* protect against temporal outcome drift (no time trend is simulated here).
-4. **Final Decision ($N = 1{,}040$):** Identical Bayesian threshold as Design (b) ($\Pr(\text{OR} > 1) > 0.975$ Positive; $\Pr(\text{OR} < 1) > 0.975$ Negative; else Indeterminate).
+1.  **Burn-in block 1 (**$n = 1\dots 260$): Fixed 1:1 allocation ($\pi_1 = 0.50$).
+2.  **Interim updates (**$k = 1, 2, 3$ at $n = 260, 520, 780$): Fit the centered-arm Bayesian cumulative logit model ($\beta \sim \mathcal{N}(0, 0.75^2)$) to all cumulative data $1:(260k)$ to compute $q_k = \Pr(\text{OR} > 1 \mid y_{1:k})$.
+3.  **Power-transformed Thompson sampling:** Assign incoming patients in block $k + 1$ to active treatment with probability: $$\pi_{k+1} = \text{clip}\!\left(\frac{q_k^{0.5}}{q_k^{0.5} + (1 - q_k)^{0.5}},\; 0.20,\; 0.80\right)$$
+    - The $[0.20, 0.80]$ bounds apply to future blocks individually. Because Block 1 is fixed at 50%, even pinning Blocks 2–4 at 80% yields a theoretical whole-trial average allocation ceiling of $0.25 \times 0.50 + 0.75 \times 0.80 = \mathbf{72.5\%}$ (individual realized minority shares can slightly exceed this by binomial sampling chance).
+    - Note that clipping prevents severe variance blow-up, though clipping alone does *not* protect against temporal outcome drift (no time trend is simulated here).
+4.  **Final decision (**$N = 1{,}040$): Identical Bayesian threshold as Design (b) ($\Pr(\text{OR} > 1) > 0.975$ Positive; $\Pr(\text{OR} < 1) > 0.975$ Negative; else Indeterminate).
 
-## 4.2 Running the 396,000-Look Sequential RAR Sweep First
+## 4.2 Running the 396,000-look sequential RAR sweep first
 
-To guarantee that our single-trial case study and Chapter 5 early stopping replay the **exact** archived adaptive trajectories (with zero divergence between case study and sweep), we first execute and archive all 99 scenarios $\times$ 1,000 replicates $\times$ 4 looks = **396,000 interim look records**.
+To guarantee that our single-trial case study and Chapter 5 early stopping replay the exact archived adaptive trajectories (with zero divergence between case study and sweep), we first execute and archive all 99 scenarios $\times$ 1,000 replicates $\times$ 4 looks = 396,000 interim look records.
 
 ```{r setup}
 source("R/panther_helpers.R")
@@ -143,9 +141,9 @@ rar_summary <- rar_trials |>
   )
 ```
 
-## 4.3 Live `brms` HMC Replay of One Adaptive Trial & Imbalanced-Look Validation
+## 4.3 Live `brms` HMC replay of one adaptive trial and imbalanced-look validation
 
-Below we replay the **exact archived trajectory** of replicate 7 at `p_min = 15%, harm_mult = 2.0`, fitting **live 4-chain `brms` HMC/NUTS** to the exact cumulative counts at Looks 1–4 so we can see how the Stan posterior evolves as RAR shifts enrollment onto the active drug!
+Below we replay the exact archived trajectory of replicate 7 at `p_min = 15%, harm_mult = 2.0`, fitting live 4-chain `brms` HMC/NUTS to the exact cumulative counts at Looks 1–4 so we can see how the Stan posterior evolves as RAR shifts enrollment onto the active intervention:
 
 ```{r case-study-rar-brms, fig.width=10.5, fig.height=5.0}
 cs_rows <- rar_looks |>
@@ -214,9 +212,9 @@ p_cs_alloc <- ggplot(cs_meta, aes(x = look, y = pi_used)) +
 p_cs_post + p_cs_alloc + plot_layout(widths = c(1.2, 1))
 ```
 
-### Boundary Validation of Imbalanced Adaptive Looks Against Live `brms` HMC
+### Boundary validation of imbalanced adaptive looks against live `brms` HMC
 
-Under RAR, treatment allocation becomes heavily skewed (up to ~70–75% active) and Look 1 has only $n = 260$ patients. We deliberately select the borderline look closest to each stopping/decision threshold across Looks 1–4 and verify Laplace against 16,000-draw `brms` HMC/NUTS:
+Under RAR, treatment allocation becomes heavily skewed (up to \~70–75% active) and Look 1 has only $n = 260$ patients. We deliberately select the borderline look closest to each stopping/decision threshold across Looks 1–4 and verify Laplace against 16,000-draw `brms` HMC/NUTS:
 
 ```{r validate-c-brms}
 rar_val_specs <- tibble(
@@ -266,7 +264,7 @@ rar_brms_val |>
   )
 ```
 
-## 4.4 Visualizing Design (c): Outcomes, Decision Strength & The RAR Exposure Paradox
+## 4.4 Visualizing design (c): Outcomes, decision strength, and the RAR "exposure paradox"
 
 ```{r plot-c-outcomes, fig.width=10.5, fig.height=4.8}
 rar_long <- rar_summary |>
@@ -384,11 +382,11 @@ p_c_harm + p_c_alloc
 
 Notice the exact, data-computed RAR trade-off:
 
-- **In-trial minority exposure spans `r percent(min_share_lo, accuracy = 0.1)` to `r percent(min_share_hi, accuracy = 0.1)` across harmful cells**: whenever the majority pulls the pooled posterior above 50%, RAR assigns up to **~`r percent(min_share_hi, accuracy = 0.1)`** of enrolled minority participants to the harmful drug (increasing exposure by up to **`r sprintf("+%.1f", max(paired_cb$exp_diff))`** minority patients per trial over fixed 1:1), while only dropping below 50% in the upper-right region where the pooled signal turns negative!
+- **In-trial minority exposure spans `r percent(min_share_lo, accuracy = 0.1)` to `r percent(min_share_hi, accuracy = 0.1)` across harmful cells**: whenever the majority pulls the pooled posterior above 50%, RAR assigns up to **\~`r percent(min_share_hi, accuracy = 0.1)`** of enrolled minority participants to the harmful drug (increasing exposure by up to **`r sprintf("+%.1f", max(paired_cb$exp_diff))`** minority patients per trial over fixed 1:1), while only dropping below 50% in the upper-right region where the pooled signal turns negative!
 - **Variance penalty lowers positive declarations slightly:** Skewed allocation increases estimation variance, reducing positive decisions by **`r sprintf("%.1f", min(paired_cb$diff_pp))` pp** at peak (e.g., at 15% minority and $-2\times$ harm: **`r sprintf("%+.1f pp", filter(paired_cb, p_min == 0.15, harm_mult == 2.0)$diff_pp)`**, paired MCSE **`r sprintf("%.2f pp", filter(paired_cb, p_min == 0.15, harm_mult == 2.0)$paired_mcse)`**).
 - **Empirical 95% coverage under adaptive imbalance:** Across the 99 grid cells, nominal 95% credible interval coverage of the balanced population projection ranges from **`r percent(min(rar_summary$coverage_95), accuracy = 0.1)` to `r percent(max(rar_summary$coverage_95), accuracy = 0.1)`** (median **`r percent(median(rar_summary$coverage_95), accuracy = 0.1)`**).
 
-## 4.5 Saving Outputs for Chapters 5 & 6
+## 4.5 Saving outputs for chapters 5 & 6
 
 ```{r save-c}
 saveRDS(
@@ -406,4 +404,4 @@ cat(sprintf("Saved data/04_bayesian_adaptive_results.rds (%.2f MB, includes all 
             file.size("data/04_bayesian_adaptive_results.rds") / (1024^2), comma(nrow(rar_looks))))
 ```
 
-Next, **[Chapter 5](05-design-d-bayesian-early-stopping.qmd)** applies sequential early stopping rules directly to these exact archived `rar_looks` paths, calibrates Type I error cleanly on 20,000 independent null cohorts, and compares **both** calibrated and uncalibrated Bayesian stopping!
+Next, [**Chapter 5**](05-design-d-bayesian-early-stopping.qmd) applies sequential early stopping rules directly to these exact archived `rar_looks` paths, calibrates Type I error cleanly on 20,000 independent null cohorts, and compares both calibrated and uncalibrated Bayesian stopping!

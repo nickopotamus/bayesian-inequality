@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>When All-Comer Clinical Trials Harm a Minority Subpopulation – Minority Harm in Clinical Trials (v2)</title>
+<title>Do all-comer clinical trials harm a minority subpopulation? – Minority Harm in Clinical Trials</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -145,7 +145,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Minority Harm in Clinical Trials (v2)</span>
+    <span class="navbar-title">Minority Harm in Clinical Trials</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -157,6 +157,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link active" href="./index.html" aria-current="page"> 
 <span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./00-proseva-binary-primer.html"> 
+<span class="menu-text">0. PROSEVA Primer</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./01-panther-dgp-and-grid.html"> 
@@ -198,9 +202,11 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#research-question" id="toc-research-question" class="nav-link active" data-scroll-target="#research-question">Research Question</a></li>
-  <li><a href="#what-changed-in-v2" id="toc-what-changed-in-v2" class="nav-link" data-scroll-target="#what-changed-in-v2">What Changed in v2</a></li>
-  <li><a href="#series-structure-forward-data-pipeline" id="toc-series-structure-forward-data-pipeline" class="nav-link" data-scroll-target="#series-structure-forward-data-pipeline">Series Structure &amp; Forward Data Pipeline</a></li>
+  <li><a href="#the-core-question" id="toc-the-core-question" class="nav-link active" data-scroll-target="#the-core-question">The Core Question</a></li>
+  <li><a href="#how-the-study-is-structured" id="toc-how-the-study-is-structured" class="nav-link" data-scroll-target="#how-the-study-is-structured">How the study is structured</a></li>
+  <li><a href="#the-four-trial-designs-compared" id="toc-the-four-trial-designs-compared" class="nav-link" data-scroll-target="#the-four-trial-designs-compared">The four trial designs compared</a></li>
+  <li><a href="#key-methodological-safeguards" id="toc-key-methodological-safeguards" class="nav-link" data-scroll-target="#key-methodological-safeguards">Key methodological safeguards</a></li>
+  <li><a href="#series-structure-and-forward-data-pipeline" id="toc-series-structure-and-forward-data-pipeline" class="nav-link" data-scroll-target="#series-structure-and-forward-data-pipeline">Series structure and forward data pipeline</a></li>
   </ul>
 </nav>
     </div>
@@ -209,8 +215,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">When All-Comer Clinical Trials Harm a Minority Subpopulation</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
-<p class="subtitle lead">Comparing Frequentist, Bayesian (brms/Stan), Response-Adaptive, and Early-Stopping Designs Anchored to PANTHER (v2)</p>
+<div class="quarto-title-block"><div><h1 class="title">Do all-comer clinical trials harm a minority subpopulation?</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
+<p class="subtitle lead">Comparing Frequentist, Bayesian, Response-Adaptive, and Early-Stopping trial designs</p>
 </div>
 
 
@@ -227,29 +233,54 @@ window.Quarto = {
 </header>
 
 
-<section id="research-question" class="level2">
-<h2 class="anchored" data-anchor-id="research-question">Research Question</h2>
-<p>What happens in an all-comer randomized clinical trial when an intervention <strong>benefits the majority</strong> of enrolled patients as expected, yet is <strong>neutral or actively harmful</strong> to an unstratified <strong>minority subpopulation</strong>?</p>
-<p>Anchored to the methodology of the international <strong>PANTHER</strong> trial (<em>Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe</em>; ISRCTN81435672 / NCT06384742), we model a simplified single-intervention trial and sweep across:</p>
-<ul>
-<li><strong>Minority population prevalence (<span class="math inline">\(p_{\text{min}}\)</span>):</strong> <span class="math inline">\(1\%\)</span> to <span class="math inline">\(49\%\)</span> of total enrollment (11 grid values).</li>
-<li><strong>Minority treatment effect (<span class="math inline">\(m\)</span>):</strong> from <strong>0</strong> (neutral, <span class="math inline">\(\text{OR}_{\text{min}} = 1.00\)</span>) to <strong>twice the expected treatment effect in the negative direction</strong> (<span class="math inline">\(\beta_{\text{min}} = -2\beta_{\text{maj}}\)</span>, <span class="math inline">\(\text{OR}_{\text{min}} \approx 0.51\)</span>, increasing 28-day mortality by <span class="math inline">\(+15.3\)</span> percentage points).</li>
-</ul>
-<p>Across this <span class="math inline">\(11 \times 9 = 99\)</span>-scenario surface, we run <strong><span class="math inline">\(R = 1{,}000\)</span> matched Common-Random-Number (CRN) replicates per scenario</strong> (<strong>99,000 simulated trials per design; 396,000 trials total</strong>) across four trial architectures, paired with live <strong><code>brms</code> + Stan (<code>cmdstanr</code>)</strong> HMC/NUTS case studies, boundary validation, and subgroup-interaction modeling.</p>
+<section id="the-core-question" class="level2">
+<h2 class="anchored" data-anchor-id="the-core-question">The Core Question</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+New to clinical trial statistics? Start with the simple binary example!
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Read <a href="./00-proseva-binary-primer.html"><strong>0. PROSEVA Primer (Simple Binary 28-Day Mortality)</strong></a> first for a self-contained, plain-English walkthrough of all four trial designs using simple alive-or-dead at 28 days percentages anchored to the landmark <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa1214103">PROSEVA trial</a> (<span class="math inline">\(N = 464\)</span>, 33% usual-care mortality vs.&nbsp;18% majority mortality) in pure R, <code>tidyverse</code>, and <code>brms</code>.</p>
+</div>
+</div>
+<p>What happens in an “all-comer” randomised clinical trial when a treatment benefits the majority of enrolled patients as expected, yet is neutral or actively harmful to an unmeasured minority subpopulation?</p>
+<p>Because conventional trials average outcomes across everyone enrolled, a strong benefit in the majority can mask serious harm in a smaller group. This series tests whether modern statistical and adaptive trial designs protect that minority—or whether the choice of design changes <em>who</em> gets hurt and <em>when</em>.</p>
 </section>
-<section id="what-changed-in-v2" class="level2">
-<h2 class="anchored" data-anchor-id="what-changed-in-v2">What Changed in v2</h2>
-<p>Building on an independent statistical and code audit of v1 (<code>notes/review-v1</code>), this v2 edition integrates:</p>
+<section id="how-the-study-is-structured" class="level2">
+<h2 class="anchored" data-anchor-id="how-the-study-is-structured">How the study is structured</h2>
+<p>We model a simplified single-intervention trial anchored to the international <a href="https://panthertrial.org">PANTHER trial</a> (<em>Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe</em>; ISRCTN81435672 / NCT06384742), where patients with acute respiratory distress syndrome (ARDS) are evaluated on 28-day Organ Support-Free Days (combining survival and time free of intensive-care organ support).</p>
+<p>Across every trial design, we systematically vary two unknowns:</p>
 <ul>
-<li><strong>Higher precision &amp; audited numerics:</strong> <span class="math inline">\(R = 1{,}000\)</span> matched CRN replicates per scenario powered by a checked analytic Newton-Raphson C++ solver (<a href="R/ordinal.cpp">R/ordinal.cpp</a>) using <code>brms</code>-matched centered-arm cutpoint priors, strict convergence/curvature checks, and configurable futility thresholds.</li>
-<li><strong>Native <code>brms</code> + CmdStan 2.40.0 execution:</strong> Live HMC/NUTS <code>brms::brm(..., family = cumulative("logit"), backend = "cmdstanr")</code> models in Chapters 3, 4, 5, and 6—including direct boundary-targeted validation of the fast Laplace sweep engine against real Stan MCMC across fixed and imbalanced adaptive looks.</li>
-<li><strong>Calibrated vs.&nbsp;uncalibrated early stopping decomposition:</strong> Design (d) is evaluated on 20,000 independent homogeneous-null and 10,000 pooled-cancellation cohorts, explicitly separating the effect of <strong>adding sequential stopping</strong> from <strong>recalibrating benefit boundaries to 2.5% one-sided Type I error</strong>.</li>
-<li><strong>Sharper clinical &amp; policy framing:</strong> Distinguishes <code>"Indeterminate"</code> from <code>"Positive"</code>/<code>"Negative"</code>, separates decision frequencies from policy-conditional mortality across three explicit denominators (per 1,000 minority candidates, treated minority, and all-comers + net mortality), demonstrates mixture non-proportional-odds sign reversal, and evaluates <strong>two measured-subgroup comparators</strong> (a mortality safety veto <em>and</em> a live <code>brms</code> subgroup-interaction proportional odds model) in Chapter 6.</li>
+<li><strong>Minority population share (</strong><span class="math inline">\(p_{\text{min}}\)</span>): from 1% to 49% of enrolled patients (11 values).</li>
+<li><strong>Minority response to the drug (</strong><span class="math inline">\(m\)</span>): from no effect (<span class="math inline">\(0\times\)</span>) to twice the expected treatment effect in the harmful direction (<span class="math inline">\(-2\times\)</span>)—where 28-day mortality in the minority rises by +15.3 percentage points (from 28.0% to 43.3%), even as mortality in the majority falls from 28.0% to 21.7%.</li>
+</ul>
+<p>Across all <span class="math inline">\(11 \times 9 = 99\)</span> scenarios, we simulate <span class="math inline">\(1{,}000\)</span> matched trials per scenario (99,000 trials per design; 396,000 trials in total) so all four designs face the exact same underlying patient populations.</p>
+</section>
+<section id="the-four-trial-designs-compared" class="level2">
+<h2 class="anchored" data-anchor-id="the-four-trial-designs-compared">The four trial designs compared</h2>
+<ol type="1">
+<li><strong>Design (a) — Standard Frequentist Trial:</strong> Enrols a fixed 1,040 patients at 50:50 randomisation and tests for an overall effect once at the end (<span class="math inline">\(p &lt; 0.05\)</span>).</li>
+<li><strong>Design (b) — Fixed Bayesian Trial:</strong> Runs the exact same 50:50 trial, but analyses the data with a Bayesian model (<code>brms</code> / Stan) to calculate the direct probability that the drug helps or harms patients.</li>
+<li><strong>Design (c) — Adaptive Bayesian Trial (Response-Adaptive Randomisation):</strong> Checks accumulating results after every 260 patients and shifts randomisation odds (between 20% and 80%) toward whichever arm looks better, continuing to 1,040 patients.</li>
+<li><strong>Design (d) — Adaptive Bayesian Trial with Early Stopping:</strong> Adds interim stopping rules at 260, 520, and 780 patients to halt the trial early for strong benefit, harm, or futility (calibrated to match the 2.5% one-sided false-positive rate of the fixed designs, and contrasted against uncalibrated monitoring).</li>
+</ol>
+</section>
+<section id="key-methodological-safeguards" class="level2">
+<h2 class="anchored" data-anchor-id="key-methodological-safeguards">Key methodological safeguards</h2>
+<ul>
+<li><strong>Transparent, verifiable computation:</strong> Fast compiled C++ fitting (<a href="R/ordinal.cpp">R/ordinal.cpp</a>) powers the 396,000-trial sweeps and is validated directly against <code>MASS::polr</code> (frequentist) and live <strong><code>brms</code> +</strong> Stan HMC/NUTS models right at every decision boundary.</li>
+<li><strong>Clear separation of verdicts and clinical impact:</strong> We label inconclusive results <code>"Indeterminate"</code> rather than <code>"No Effect"</code>, separate the chance of a positive all-comer verdict from policy-based mortality projections (reporting per 1,000 minority candidates, per 1,000 treated minority patients, and net all-comer deaths), and distinguish post-trial adoption harm from in-trial exposure.</li>
+<li><strong>Testing what works when subgroups <em>are</em> measured:</strong> Chapter 6 moves beyond all-comer pooling to test two concrete subgroup-aware comparators (an exploratory mortality safety veto and a live <code>brms</code> subgroup-interaction model) showing both how much minority harm they prevent and where very small subgroups remain hard to detect.</li>
 </ul>
 </section>
-<section id="series-structure-forward-data-pipeline" class="level2">
-<h2 class="anchored" data-anchor-id="series-structure-forward-data-pipeline">Series Structure &amp; Forward Data Pipeline</h2>
-<p>Every chapter executes its own code inline, explains all statistical, coding, and visualization decisions transparently, reads only upstream <code>.rds</code> outputs from <code>data/</code>, and writes structured <code>.rds</code> outputs for downstream chapters (<code>freeze: false</code> ensures zero stale caches):</p>
+<section id="series-structure-and-forward-data-pipeline" class="level2">
+<h2 class="anchored" data-anchor-id="series-structure-and-forward-data-pipeline">Series structure and forward data pipeline</h2>
+<p>Every chapter executes its own code inline, explains all statistical, coding, and visualisation choices transparently, reads only upstream <code>.rds</code> outputs from <code>data/</code>, and writes structured <code>.rds</code> outputs for downstream chapters:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -262,45 +293,52 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong><a href="./01-panther-dgp-and-grid.html">1. PANTHER &amp; DGP</a></strong></td>
-<td>Anchoring, 7-band OSFDs &amp; CRN cohort pool</td>
-<td>Defines 4 sequential blocks (<span class="math inline">\(n = 260, 520, 780, 1{,}040\)</span>)</td>
-<td>Population KL-projection, exact zero contour &amp; mortality reversal</td>
+<td><a href="./00-proseva-binary-primer.html"><strong>0. PROSEVA Primer</strong></a></td>
+<td>Simple binary mortality walkthrough</td>
+<td>All 4 designs (<span class="math inline">\(N_{\max} = 464\)</span>, 4 blocks of 116)</td>
+<td>Exact Beta-Binomial &amp; live <code>brms</code> Bernoulli HMC</td>
+<td><code>data/00_proseva_results.rds</code></td>
+</tr>
+<tr class="even">
+<td><a href="./01-panther-dgp-and-grid.html"><strong>1. PANTHER &amp; DGP</strong></a></td>
+<td>Study anchoring, 7-band OSFDs &amp; patient pool</td>
+<td>4 sequential blocks (<span class="math inline">\(n = 260, 520, 780, 1{,}040\)</span>)</td>
+<td>Population mixture truth, zero contour &amp; mortality reversal</td>
 <td><code>data/01_config.rds</code>, <code>data/01_crn_pool.rds</code></td>
 </tr>
-<tr class="even">
-<td><strong><a href="./02-design-a-frequentist.html">2. Design (a): Frequentist</a></strong></td>
-<td>Fixed-sample frequentist RCT</td>
-<td>Fixed 1:1 (<span class="math inline">\(N = 1{,}040\)</span>)</td>
-<td>Checked C++ cumulative logit MLE (verified vs.&nbsp;21 <code>MASS::polr</code> fits)</td>
+<tr class="odd">
+<td><a href="./02-design-a-frequentist.html"><strong>2. Design (a): Frequentist</strong></a></td>
+<td>Standard fixed-sample RCT</td>
+<td>Fixed 50:50 (<span class="math inline">\(N = 1{,}040\)</span>)</td>
+<td>Cumulative logit MLE (verified against <code>MASS::polr</code>)</td>
 <td><code>data/02_frequentist_results.rds</code></td>
 </tr>
-<tr class="odd">
-<td><strong><a href="./03-design-b-bayesian-fixed.html">3. Design (b): Bayesian Fixed</a></strong></td>
+<tr class="even">
+<td><a href="./03-design-b-bayesian-fixed.html"><strong>3. Design (b): Bayesian Fixed</strong></a></td>
 <td>Fixed-sample Bayesian RCT</td>
-<td>Fixed 1:1 (<span class="math inline">\(N = 1{,}040\)</span>)</td>
-<td>Live <code>brms</code>/<code>cmdstanr</code> HMC + boundary-validated centered-arm Laplace</td>
+<td>Fixed 50:50 (<span class="math inline">\(N = 1{,}040\)</span>)</td>
+<td>Live <code>brms</code>/Stan HMC &amp; boundary-validated Laplace</td>
 <td><code>data/03_bayesian_fixed_results.rds</code>, <code>data/03_brms_template.rds</code></td>
 </tr>
-<tr class="even">
-<td><strong><a href="./04-design-c-bayesian-adaptive.html">4. Design (c): Bayesian RAR</a></strong></td>
-<td>Adaptive Bayesian (No early stopping)</td>
-<td>4-block Thompson RAR (<span class="math inline">\(\pi \in [0.20, 0.80]\)</span>)</td>
-<td>Sequential Bayesian PO + full 396k look archive &amp; <code>brms</code> validation</td>
+<tr class="odd">
+<td><a href="./04-design-c-bayesian-adaptive.html"><strong>4. Design (c): Bayesian RAR</strong></a></td>
+<td>Adaptive Bayesian (no early stopping)</td>
+<td>4-block Thompson RAR (20%–80% bounds)</td>
+<td>Sequential Bayesian model &amp; full 396k interim archive</td>
 <td><code>data/04_bayesian_adaptive_results.rds</code></td>
 </tr>
-<tr class="odd">
-<td><strong><a href="./05-design-d-bayesian-early-stopping.html">5. Design (d): Early Stopping</a></strong></td>
-<td>Adaptive Bayesian + Early Stopping</td>
-<td>RAR + Efficacy, Harm &amp; Futility triggers</td>
-<td>Calibrated (2.5% null) vs.&nbsp;uncalibrated D + matched continuation bias</td>
+<tr class="even">
+<td><a href="./05-design-d-bayesian-early-stopping.html"><strong>5. Design (d): Early Stopping</strong></a></td>
+<td>Adaptive Bayesian + early stopping</td>
+<td>RAR + efficacy, harm &amp; futility triggers</td>
+<td>Calibrated vs.&nbsp;uncalibrated rules &amp; matched early-stop bias</td>
 <td><code>data/05_bayesian_early_stop_results.rds</code></td>
 </tr>
-<tr class="even">
-<td><strong><a href="./06-synthesis-and-comparison.html">6. Synthesis</a></strong></td>
-<td>Head-to-head comparison &amp; subgroup comparators</td>
-<td>All 4 pooled designs + mortality veto + <code>brms</code> interaction model</td>
-<td>Paired contrasts, MCSEs, coverage, denominators &amp; MD5 provenance</td>
+<tr class="odd">
+<td><a href="./06-synthesis-and-comparison.html"><strong>6. Synthesis</strong></a></td>
+<td>Head-to-head comparison &amp; subgroup rules</td>
+<td>All 4 pooled designs + mortality veto + interaction model</td>
+<td>Paired contrasts, coverage, mortality denominators &amp; provenance</td>
 <td><code>data/06_comparison_summary.rds</code></td>
 </tr>
 </tbody>
@@ -311,7 +349,8 @@ window.Quarto = {
 <p></p><figure class="figure"><p></p>
 <div>
 <pre class="mermaid mermaid-js">flowchart LR
-  C1["01: PANTHER DGP &amp; 1,000-Rep CRN Pool"] --&gt;|"01_config + 01_crn_pool"| C2["02: Design (a) Frequentist"]
+  C0["00: PROSEVA Binary Primer (Standalone)"]
+  C1["01: PANTHER DGP &amp; 1,000-Rep Cohort Pool"] --&gt;|"01_config + 01_crn_pool"| C2["02: Design (a) Frequentist"]
   C1 --&gt;|"01_config + 01_crn_pool"| C3["03: Design (b) Bayesian Fixed (brms)"]
   C2 --&gt;|"02_frequentist_results"| C3
   C1 --&gt;|"01_config + 01_crn_pool"| C4["04: Design (c) Bayesian RAR"]
@@ -805,58 +844,76 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "When All-Comer Clinical Trials Harm a Minority Subpopulation"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Comparing Frequentist, Bayesian (brms/Stan), Response-Adaptive, and Early-Stopping Designs Anchored to PANTHER (v2)"</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Do all-comer clinical trials harm a minority subpopulation?"</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Comparing Frequentist, Bayesian, Response-Adaptive, and Early-Stopping trial designs"</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## Research Question</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">## The Core Question</span></span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>What happens in an all-comer randomized clinical trial when an intervention **benefits the majority** of enrolled patients as expected, yet is **neutral or actively harmful** to an unstratified **minority subpopulation**?</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>Anchored to the methodology of the international **PANTHER** trial (*Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe*; ISRCTN81435672 / NCT06384742), we model a simplified single-intervention trial and sweep across:</span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minority population prevalence ($p_{\text{min}}$):** $1\%$ to $49\%$ of total enrollment (11 grid values).</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minority treatment effect ($m$):** from **0** (neutral, $\text{OR}_{\text{min}} = 1.00$) to **twice the expected treatment effect in the negative direction** ($\beta_{\text{min}} = -2\beta_{\text{maj}}$, $\text{OR}_{\text{min}} \approx 0.51$, increasing 28-day mortality by $+15.3$ percentage points).</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>Across this $11 \times 9 = 99$-scenario surface, we run **$R = 1{,}000$ matched Common-Random-Number (CRN) replicates per scenario** (**99,000 simulated trials per design; 396,000 trials total**) across four trial architectures, paired with live **`brms` + Stan (`cmdstanr`)** HMC/NUTS case studies, boundary validation, and subgroup-interaction modeling.</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">## What Changed in v2</span></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>Building on an independent statistical and code audit of v1 (<span class="in">`notes/review-v1`</span>), this v2 edition integrates:</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Higher precision &amp; audited numerics:** $R = 1{,}000$ matched CRN replicates per scenario powered by a checked analytic Newton-Raphson C++ solver (<span class="co">[</span><span class="ot">R/ordinal.cpp</span><span class="co">](R/ordinal.cpp)</span>) using <span class="in">`brms`</span>-matched centered-arm cutpoint priors, strict convergence/curvature checks, and configurable futility thresholds.</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Native `brms` + CmdStan 2.40.0 execution:** Live HMC/NUTS <span class="in">`brms::brm(..., family = cumulative("logit"), backend = "cmdstanr")`</span> models in Chapters 3, 4, 5, and 6—including direct boundary-targeted validation of the fast Laplace sweep engine against real Stan MCMC across fixed and imbalanced adaptive looks.</span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Calibrated vs. uncalibrated early stopping decomposition:** Design (d) is evaluated on 20,000 independent homogeneous-null and 10,000 pooled-cancellation cohorts, explicitly separating the effect of **adding sequential stopping** from **recalibrating benefit boundaries to 2.5% one-sided Type I error**.</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Sharper clinical &amp; policy framing:** Distinguishes `"Indeterminate"` from `"Positive"`/`"Negative"`, separates decision frequencies from policy-conditional mortality across three explicit denominators (per 1,000 minority candidates, treated minority, and all-comers + net mortality), demonstrates mixture non-proportional-odds sign reversal, and evaluates **two measured-subgroup comparators** (a mortality safety veto *and* a live <span class="in">`brms`</span> subgroup-interaction proportional odds model) in Chapter 6.</span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="fu">## Series Structure &amp; Forward Data Pipeline</span></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>Every chapter executes its own code inline, explains all statistical, coding, and visualization decisions transparently, reads only upstream <span class="in">`.rds`</span> outputs from <span class="in">`data/`</span>, and writes structured <span class="in">`.rds`</span> outputs for downstream chapters (<span class="in">`freeze: false`</span> ensures zero stale caches):</span>
-<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>| Chapter | Trial Design | Allocation &amp; Interim Rules | Analysis Engine | Output Artifact(s) |</span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>|---|---|---|---|---|</span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>| **[1. PANTHER &amp; DGP](01-panther-dgp-and-grid.qmd)** | Anchoring, 7-band OSFDs &amp; CRN cohort pool | Defines 4 sequential blocks ($n = 260, 520, 780, 1{,}040$) | Population KL-projection, exact zero contour &amp; mortality reversal | <span class="in">`data/01_config.rds`</span>, <span class="in">`data/01_crn_pool.rds`</span> |</span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>| **[2. Design (a): Frequentist](02-design-a-frequentist.qmd)** | Fixed-sample frequentist RCT | Fixed 1:1 ($N = 1{,}040$) | Checked C++ cumulative logit MLE (verified vs. 21 <span class="in">`MASS::polr`</span> fits) | <span class="in">`data/02_frequentist_results.rds`</span> |</span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>| **[3. Design (b): Bayesian Fixed](03-design-b-bayesian-fixed.qmd)** | Fixed-sample Bayesian RCT | Fixed 1:1 ($N = 1{,}040$) | Live <span class="in">`brms`</span>/<span class="in">`cmdstanr`</span> HMC + boundary-validated centered-arm Laplace | <span class="in">`data/03_bayesian_fixed_results.rds`</span>, <span class="in">`data/03_brms_template.rds`</span> |</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>| **[4. Design (c): Bayesian RAR](04-design-c-bayesian-adaptive.qmd)** | Adaptive Bayesian (No early stopping) | 4-block Thompson RAR ($\pi \in <span class="co">[</span><span class="ot">0.20, 0.80</span><span class="co">]</span>$) | Sequential Bayesian PO + full 396k look archive &amp; <span class="in">`brms`</span> validation | <span class="in">`data/04_bayesian_adaptive_results.rds`</span> |</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>| **[5. Design (d): Early Stopping](05-design-d-bayesian-early-stopping.qmd)** | Adaptive Bayesian + Early Stopping | RAR + Efficacy, Harm &amp; Futility triggers | Calibrated (2.5% null) vs. uncalibrated D + matched continuation bias | <span class="in">`data/05_bayesian_early_stop_results.rds`</span> |</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>| **[6. Synthesis](06-synthesis-and-comparison.qmd)** | Head-to-head comparison &amp; subgroup comparators | All 4 pooled designs + mortality veto + <span class="in">`brms`</span> interaction model | Paired contrasts, MCSEs, coverage, denominators &amp; MD5 provenance | <span class="in">`data/06_comparison_summary.rds`</span> |</span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="in">flowchart LR</span></span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a><span class="in">  C1["01: PANTHER DGP &amp; 1,000-Rep CRN Pool"] --&gt;|"01_config + 01_crn_pool"| C2["02: Design (a) Frequentist"]</span></span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a><span class="in">  C1 --&gt;|"01_config + 01_crn_pool"| C3["03: Design (b) Bayesian Fixed (brms)"]</span></span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a><span class="in">  C2 --&gt;|"02_frequentist_results"| C3</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a><span class="in">  C1 --&gt;|"01_config + 01_crn_pool"| C4["04: Design (c) Bayesian RAR"]</span></span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a><span class="in">  C3 --&gt;|"03_bayesian_fixed + brms_template"| C4</span></span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="in">  C1 --&gt;|"01_config + 01_crn_pool"| C5["05: Design (d) Early Stopping"]</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="in">  C4 --&gt;|"04_bayesian_adaptive (all looks)"| C5</span></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a><span class="in">  C3 --&gt;|"03_brms_template"| C5</span></span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a><span class="in">  C2 --&gt; C6["06: Synthesis &amp; Subgroup Comparators"]</span></span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a><span class="in">  C3 --&gt; C6</span></span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a><span class="in">  C4 --&gt; C6</span></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="in">  C5 --&gt; C6</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>::: callout-tip</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">### New to clinical trial statistics? Start with the simple binary example!</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>Read <span class="co">[</span><span class="ot">**0. PROSEVA Primer (Simple Binary 28-Day Mortality)**</span><span class="co">](00-proseva-binary-primer.qmd)</span> first for a self-contained, plain-English walkthrough of all four trial designs using simple alive-or-dead at 28 days percentages anchored to the landmark <span class="co">[</span><span class="ot">PROSEVA trial</span><span class="co">](https://www.nejm.org/doi/full/10.1056/NEJMoa1214103)</span> ($N = 464$, 33% usual-care mortality vs. 18% majority mortality) in pure R, <span class="in">`tidyverse`</span>, and <span class="in">`brms`</span>.</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>What happens in an "all-comer" randomised clinical trial when a treatment benefits the majority of enrolled patients as expected, yet is neutral or actively harmful to an unmeasured minority subpopulation?</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>Because conventional trials average outcomes across everyone enrolled, a strong benefit in the majority can mask serious harm in a smaller group. This series tests whether modern statistical and adaptive trial designs protect that minority—or whether the choice of design changes *who* gets hurt and *when*.</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## How the study is structured</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>We model a simplified single-intervention trial anchored to the international <span class="co">[</span><span class="ot">PANTHER trial</span><span class="co">](https://panthertrial.org)</span> (*Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe*; ISRCTN81435672 / NCT06384742), where patients with acute respiratory distress syndrome (ARDS) are evaluated on 28-day Organ Support-Free Days (combining survival and time free of intensive-care organ support).</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>Across every trial design, we systematically vary two unknowns:</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minority population share (**$p_{\text{min}}$): from 1% to 49% of enrolled patients (11 values).</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minority response to the drug (**$m$): from no effect ($0\times$) to twice the expected treatment effect in the harmful direction ($-2\times$)—where 28-day mortality in the minority rises by +15.3 percentage points (from 28.0% to 43.3%), even as mortality in the majority falls from 28.0% to 21.7%.</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>Across all $11 \times 9 = 99$ scenarios, we simulate $1{,}000$ matched trials per scenario (99,000 trials per design; 396,000 trials in total) so all four designs face the exact same underlying patient populations.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="fu">## The four trial designs compared</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Design (a) — Standard Frequentist Trial:** Enrols a fixed 1,040 patients at 50:50 randomisation and tests for an overall effect once at the end ($p &lt; 0.05$).</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Design (b) — Fixed Bayesian Trial:** Runs the exact same 50:50 trial, but analyses the data with a Bayesian model (<span class="in">`brms`</span> / Stan) to calculate the direct probability that the drug helps or harms patients.</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Design (c) — Adaptive Bayesian Trial (Response-Adaptive Randomisation):** Checks accumulating results after every 260 patients and shifts randomisation odds (between 20% and 80%) toward whichever arm looks better, continuing to 1,040 patients.</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**Design (d) — Adaptive Bayesian Trial with Early Stopping:** Adds interim stopping rules at 260, 520, and 780 patients to halt the trial early for strong benefit, harm, or futility (calibrated to match the 2.5% one-sided false-positive rate of the fixed designs, and contrasted against uncalibrated monitoring).</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## Key methodological safeguards</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Transparent, verifiable computation:** Fast compiled C++ fitting ([R/ordinal.cpp](R/ordinal.cpp)) powers the 396,000-trial sweeps and is validated directly against `MASS::polr` (frequentist) and live **`brms` +** Stan HMC/NUTS models right at every decision boundary.</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Clear separation of verdicts and clinical impact:** We label inconclusive results <span class="in">`"Indeterminate"`</span> rather than <span class="in">`"No Effect"`</span>, separate the chance of a positive all-comer verdict from policy-based mortality projections (reporting per 1,000 minority candidates, per 1,000 treated minority patients, and net all-comer deaths), and distinguish post-trial adoption harm from in-trial exposure.</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Testing what works when subgroups *are* measured:** Chapter 6 moves beyond all-comer pooling to test two concrete subgroup-aware comparators (an exploratory mortality safety veto and a live <span class="in">`brms`</span> subgroup-interaction model) showing both how much minority harm they prevent and where very small subgroups remain hard to detect.</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a><span class="fu">## Series structure and forward data pipeline</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>Every chapter executes its own code inline, explains all statistical, coding, and visualisation choices transparently, reads only upstream <span class="in">`.rds`</span> outputs from <span class="in">`data/`</span>, and writes structured <span class="in">`.rds`</span> outputs for downstream chapters:</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>| Chapter | Trial Design | Allocation &amp; Interim Rules | Analysis Engine | Output Artifact(s) |</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>|---------------|---------------|---------------|---------------|---------------|</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">**0. PROSEVA Primer**</span><span class="co">](00-proseva-binary-primer.qmd)</span> | Simple binary mortality walkthrough | All 4 designs ($N_{\max} = 464$, 4 blocks of 116) | Exact Beta-Binomial &amp; live <span class="in">`brms`</span> Bernoulli HMC | <span class="in">`data/00_proseva_results.rds`</span> |</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">**1. PANTHER &amp; DGP**</span><span class="co">](01-panther-dgp-and-grid.qmd)</span> | Study anchoring, 7-band OSFDs &amp; patient pool | 4 sequential blocks ($n = 260, 520, 780, 1{,}040$) | Population mixture truth, zero contour &amp; mortality reversal | <span class="in">`data/01_config.rds`</span>, <span class="in">`data/01_crn_pool.rds`</span> |</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">**2. Design (a): Frequentist**</span><span class="co">](02-design-a-frequentist.qmd)</span> | Standard fixed-sample RCT | Fixed 50:50 ($N = 1{,}040$) | Cumulative logit MLE (verified against <span class="in">`MASS::polr`</span>) | <span class="in">`data/02_frequentist_results.rds`</span> |</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">**3. Design (b): Bayesian Fixed**</span><span class="co">](03-design-b-bayesian-fixed.qmd)</span> | Fixed-sample Bayesian RCT | Fixed 50:50 ($N = 1{,}040$) | Live <span class="in">`brms`</span>/Stan HMC &amp; boundary-validated Laplace | <span class="in">`data/03_bayesian_fixed_results.rds`</span>, <span class="in">`data/03_brms_template.rds`</span> |</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">**4. Design (c): Bayesian RAR**</span><span class="co">](04-design-c-bayesian-adaptive.qmd)</span> | Adaptive Bayesian (no early stopping) | 4-block Thompson RAR (20%–80% bounds) | Sequential Bayesian model &amp; full 396k interim archive | <span class="in">`data/04_bayesian_adaptive_results.rds`</span> |</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">**5. Design (d): Early Stopping**</span><span class="co">](05-design-d-bayesian-early-stopping.qmd)</span> | Adaptive Bayesian + early stopping | RAR + efficacy, harm &amp; futility triggers | Calibrated vs. uncalibrated rules &amp; matched early-stop bias | <span class="in">`data/05_bayesian_early_stop_results.rds`</span> |</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>| <span class="co">[</span><span class="ot">**6. Synthesis**</span><span class="co">](06-synthesis-and-comparison.qmd)</span> | Head-to-head comparison &amp; subgroup rules | All 4 pooled designs + mortality veto + interaction model | Paired contrasts, coverage, mortality denominators &amp; provenance | <span class="in">`data/06_comparison_summary.rds`</span> |</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="in">```{mermaid}</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a><span class="in">flowchart LR</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a><span class="in">  C0["00: PROSEVA Binary Primer (Standalone)"]</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="in">  C1["01: PANTHER DGP &amp; 1,000-Rep Cohort Pool"] --&gt;|"01_config + 01_crn_pool"| C2["02: Design (a) Frequentist"]</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="in">  C1 --&gt;|"01_config + 01_crn_pool"| C3["03: Design (b) Bayesian Fixed (brms)"]</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="in">  C2 --&gt;|"02_frequentist_results"| C3</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a><span class="in">  C1 --&gt;|"01_config + 01_crn_pool"| C4["04: Design (c) Bayesian RAR"]</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="in">  C3 --&gt;|"03_bayesian_fixed + brms_template"| C4</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a><span class="in">  C1 --&gt;|"01_config + 01_crn_pool"| C5["05: Design (d) Early Stopping"]</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a><span class="in">  C4 --&gt;|"04_bayesian_adaptive (all looks)"| C5</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a><span class="in">  C3 --&gt;|"03_brms_template"| C5</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a><span class="in">  C2 --&gt; C6["06: Synthesis &amp; Subgroup Comparators"]</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a><span class="in">  C3 --&gt; C6</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a><span class="in">  C4 --&gt; C6</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a><span class="in">  C5 --&gt; C6</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 </code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->

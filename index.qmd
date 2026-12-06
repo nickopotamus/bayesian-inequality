@@ -1,44 +1,62 @@
 ---
-title: "When All-Comer Clinical Trials Harm a Minority Subpopulation"
-subtitle: "Comparing Frequentist, Bayesian (brms/Stan), Response-Adaptive, and Early-Stopping Designs Anchored to PANTHER (v2)"
+title: "Do all-comer clinical trials harm a minority subpopulation?"
+subtitle: "Comparing Frequentist, Bayesian, Response-Adaptive, and Early-Stopping trial designs"
 ---
 
-## Research Question
+## The Core Question
 
-What happens in an all-comer randomized clinical trial when an intervention **benefits the majority** of enrolled patients as expected, yet is **neutral or actively harmful** to an unstratified **minority subpopulation**?
+::: callout-tip
+### New to clinical trial statistics? Start with the simple binary example!
 
-Anchored to the methodology of the international **PANTHER** trial (*Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe*; ISRCTN81435672 / NCT06384742), we model a simplified single-intervention trial and sweep across:
+Read [**0. PROSEVA Primer (Simple Binary 28-Day Mortality)**](00-proseva-binary-primer.qmd) first for a self-contained, plain-English walkthrough of all four trial designs using simple alive-or-dead at 28 days percentages anchored to the landmark [PROSEVA trial](https://www.nejm.org/doi/full/10.1056/NEJMoa1214103) ($N = 464$, 33% usual-care mortality vs. 18% majority mortality) in pure R, `tidyverse`, and `brms`.
+:::
 
-- **Minority population prevalence ($p_{\text{min}}$):** $1\%$ to $49\%$ of total enrollment (11 grid values).
-- **Minority treatment effect ($m$):** from **0** (neutral, $\text{OR}_{\text{min}} = 1.00$) to **twice the expected treatment effect in the negative direction** ($\beta_{\text{min}} = -2\beta_{\text{maj}}$, $\text{OR}_{\text{min}} \approx 0.51$, increasing 28-day mortality by $+15.3$ percentage points).
+What happens in an "all-comer" randomised clinical trial when a treatment benefits the majority of enrolled patients as expected, yet is neutral or actively harmful to an unmeasured minority subpopulation?
 
-Across this $11 \times 9 = 99$-scenario surface, we run **$R = 1{,}000$ matched Common-Random-Number (CRN) replicates per scenario** (**99,000 simulated trials per design; 396,000 trials total**) across four trial architectures, paired with live **`brms` + Stan (`cmdstanr`)** HMC/NUTS case studies, boundary validation, and subgroup-interaction modeling.
+Because conventional trials average outcomes across everyone enrolled, a strong benefit in the majority can mask serious harm in a smaller group. This series tests whether modern statistical and adaptive trial designs protect that minority—or whether the choice of design changes *who* gets hurt and *when*.
 
-## What Changed in v2
+## How the study is structured
 
-Building on an independent statistical and code audit of v1 (`notes/review-v1`), this v2 edition integrates:
+We model a simplified single-intervention trial anchored to the international [PANTHER trial](https://panthertrial.org) (*Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe*; ISRCTN81435672 / NCT06384742), where patients with acute respiratory distress syndrome (ARDS) are evaluated on 28-day Organ Support-Free Days (combining survival and time free of intensive-care organ support).
 
-- **Higher precision & audited numerics:** $R = 1{,}000$ matched CRN replicates per scenario powered by a checked analytic Newton-Raphson C++ solver ([R/ordinal.cpp](R/ordinal.cpp)) using `brms`-matched centered-arm cutpoint priors, strict convergence/curvature checks, and configurable futility thresholds.
-- **Native `brms` + CmdStan 2.40.0 execution:** Live HMC/NUTS `brms::brm(..., family = cumulative("logit"), backend = "cmdstanr")` models in Chapters 3, 4, 5, and 6—including direct boundary-targeted validation of the fast Laplace sweep engine against real Stan MCMC across fixed and imbalanced adaptive looks.
-- **Calibrated vs. uncalibrated early stopping decomposition:** Design (d) is evaluated on 20,000 independent homogeneous-null and 10,000 pooled-cancellation cohorts, explicitly separating the effect of **adding sequential stopping** from **recalibrating benefit boundaries to 2.5% one-sided Type I error**.
-- **Sharper clinical & policy framing:** Distinguishes `"Indeterminate"` from `"Positive"`/`"Negative"`, separates decision frequencies from policy-conditional mortality across three explicit denominators (per 1,000 minority candidates, treated minority, and all-comers + net mortality), demonstrates mixture non-proportional-odds sign reversal, and evaluates **two measured-subgroup comparators** (a mortality safety veto *and* a live `brms` subgroup-interaction proportional odds model) in Chapter 6.
+Across every trial design, we systematically vary two unknowns:
 
-## Series Structure & Forward Data Pipeline
+- **Minority population share (**$p_{\text{min}}$): from 1% to 49% of enrolled patients (11 values).
+- **Minority response to the drug (**$m$): from no effect ($0\times$) to twice the expected treatment effect in the harmful direction ($-2\times$)—where 28-day mortality in the minority rises by +15.3 percentage points (from 28.0% to 43.3%), even as mortality in the majority falls from 28.0% to 21.7%.
 
-Every chapter executes its own code inline, explains all statistical, coding, and visualization decisions transparently, reads only upstream `.rds` outputs from `data/`, and writes structured `.rds` outputs for downstream chapters (`freeze: false` ensures zero stale caches):
+Across all $11 \times 9 = 99$ scenarios, we simulate $1{,}000$ matched trials per scenario (99,000 trials per design; 396,000 trials in total) so all four designs face the exact same underlying patient populations.
+
+## The four trial designs compared
+
+1.  **Design (a) — Standard Frequentist Trial:** Enrols a fixed 1,040 patients at 50:50 randomisation and tests for an overall effect once at the end ($p < 0.05$).
+2.  **Design (b) — Fixed Bayesian Trial:** Runs the exact same 50:50 trial, but analyses the data with a Bayesian model (`brms` / Stan) to calculate the direct probability that the drug helps or harms patients.
+3.  **Design (c) — Adaptive Bayesian Trial (Response-Adaptive Randomisation):** Checks accumulating results after every 260 patients and shifts randomisation odds (between 20% and 80%) toward whichever arm looks better, continuing to 1,040 patients.
+4.  **Design (d) — Adaptive Bayesian Trial with Early Stopping:** Adds interim stopping rules at 260, 520, and 780 patients to halt the trial early for strong benefit, harm, or futility (calibrated to match the 2.5% one-sided false-positive rate of the fixed designs, and contrasted against uncalibrated monitoring).
+
+## Key methodological safeguards
+
+- **Transparent, verifiable computation:** Fast compiled C++ fitting ([R/ordinal.cpp](R/ordinal.cpp)) powers the 396,000-trial sweeps and is validated directly against `MASS::polr` (frequentist) and live **`brms` +** Stan HMC/NUTS models right at every decision boundary.
+- **Clear separation of verdicts and clinical impact:** We label inconclusive results `"Indeterminate"` rather than `"No Effect"`, separate the chance of a positive all-comer verdict from policy-based mortality projections (reporting per 1,000 minority candidates, per 1,000 treated minority patients, and net all-comer deaths), and distinguish post-trial adoption harm from in-trial exposure.
+- **Testing what works when subgroups *are* measured:** Chapter 6 moves beyond all-comer pooling to test two concrete subgroup-aware comparators (an exploratory mortality safety veto and a live `brms` subgroup-interaction model) showing both how much minority harm they prevent and where very small subgroups remain hard to detect.
+
+## Series structure and forward data pipeline
+
+Every chapter executes its own code inline, explains all statistical, coding, and visualisation choices transparently, reads only upstream `.rds` outputs from `data/`, and writes structured `.rds` outputs for downstream chapters:
 
 | Chapter | Trial Design | Allocation & Interim Rules | Analysis Engine | Output Artifact(s) |
-|---|---|---|---|---|
-| **[1. PANTHER & DGP](01-panther-dgp-and-grid.qmd)** | Anchoring, 7-band OSFDs & CRN cohort pool | Defines 4 sequential blocks ($n = 260, 520, 780, 1{,}040$) | Population KL-projection, exact zero contour & mortality reversal | `data/01_config.rds`, `data/01_crn_pool.rds` |
-| **[2. Design (a): Frequentist](02-design-a-frequentist.qmd)** | Fixed-sample frequentist RCT | Fixed 1:1 ($N = 1{,}040$) | Checked C++ cumulative logit MLE (verified vs. 21 `MASS::polr` fits) | `data/02_frequentist_results.rds` |
-| **[3. Design (b): Bayesian Fixed](03-design-b-bayesian-fixed.qmd)** | Fixed-sample Bayesian RCT | Fixed 1:1 ($N = 1{,}040$) | Live `brms`/`cmdstanr` HMC + boundary-validated centered-arm Laplace | `data/03_bayesian_fixed_results.rds`, `data/03_brms_template.rds` |
-| **[4. Design (c): Bayesian RAR](04-design-c-bayesian-adaptive.qmd)** | Adaptive Bayesian (No early stopping) | 4-block Thompson RAR ($\pi \in [0.20, 0.80]$) | Sequential Bayesian PO + full 396k look archive & `brms` validation | `data/04_bayesian_adaptive_results.rds` |
-| **[5. Design (d): Early Stopping](05-design-d-bayesian-early-stopping.qmd)** | Adaptive Bayesian + Early Stopping | RAR + Efficacy, Harm & Futility triggers | Calibrated (2.5% null) vs. uncalibrated D + matched continuation bias | `data/05_bayesian_early_stop_results.rds` |
-| **[6. Synthesis](06-synthesis-and-comparison.qmd)** | Head-to-head comparison & subgroup comparators | All 4 pooled designs + mortality veto + `brms` interaction model | Paired contrasts, MCSEs, coverage, denominators & MD5 provenance | `data/06_comparison_summary.rds` |
+|---------------|---------------|---------------|---------------|---------------|
+| [**0. PROSEVA Primer**](00-proseva-binary-primer.qmd) | Simple binary mortality walkthrough | All 4 designs ($N_{\max} = 464$, 4 blocks of 116) | Exact Beta-Binomial & live `brms` Bernoulli HMC | `data/00_proseva_results.rds` |
+| [**1. PANTHER & DGP**](01-panther-dgp-and-grid.qmd) | Study anchoring, 7-band OSFDs & patient pool | 4 sequential blocks ($n = 260, 520, 780, 1{,}040$) | Population mixture truth, zero contour & mortality reversal | `data/01_config.rds`, `data/01_crn_pool.rds` |
+| [**2. Design (a): Frequentist**](02-design-a-frequentist.qmd) | Standard fixed-sample RCT | Fixed 50:50 ($N = 1{,}040$) | Cumulative logit MLE (verified against `MASS::polr`) | `data/02_frequentist_results.rds` |
+| [**3. Design (b): Bayesian Fixed**](03-design-b-bayesian-fixed.qmd) | Fixed-sample Bayesian RCT | Fixed 50:50 ($N = 1{,}040$) | Live `brms`/Stan HMC & boundary-validated Laplace | `data/03_bayesian_fixed_results.rds`, `data/03_brms_template.rds` |
+| [**4. Design (c): Bayesian RAR**](04-design-c-bayesian-adaptive.qmd) | Adaptive Bayesian (no early stopping) | 4-block Thompson RAR (20%–80% bounds) | Sequential Bayesian model & full 396k interim archive | `data/04_bayesian_adaptive_results.rds` |
+| [**5. Design (d): Early Stopping**](05-design-d-bayesian-early-stopping.qmd) | Adaptive Bayesian + early stopping | RAR + efficacy, harm & futility triggers | Calibrated vs. uncalibrated rules & matched early-stop bias | `data/05_bayesian_early_stop_results.rds` |
+| [**6. Synthesis**](06-synthesis-and-comparison.qmd) | Head-to-head comparison & subgroup rules | All 4 pooled designs + mortality veto + interaction model | Paired contrasts, coverage, mortality denominators & provenance | `data/06_comparison_summary.rds` |
 
 ```{mermaid}
 flowchart LR
-  C1["01: PANTHER DGP & 1,000-Rep CRN Pool"] -->|"01_config + 01_crn_pool"| C2["02: Design (a) Frequentist"]
+  C0["00: PROSEVA Binary Primer (Standalone)"]
+  C1["01: PANTHER DGP & 1,000-Rep Cohort Pool"] -->|"01_config + 01_crn_pool"| C2["02: Design (a) Frequentist"]
   C1 -->|"01_config + 01_crn_pool"| C3["03: Design (b) Bayesian Fixed (brms)"]
   C2 -->|"02_frequentist_results"| C3
   C1 -->|"01_config + 01_crn_pool"| C4["04: Design (c) Bayesian RAR"]

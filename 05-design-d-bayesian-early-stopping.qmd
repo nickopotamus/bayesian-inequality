@@ -1,34 +1,33 @@
 ---
-title: "5. Design (d): Adaptive Bayesian Trial with Early Stopping"
-subtitle: "Calibrating Type I Error, Separating Stopping from Boundary Tightening, and Matched Continuation Bias"
+title: "5. Design (d): Adaptive Bayesian trial with early stopping"
+subtitle: "Calibrating Type I error, separating stopping from boundary tightening, and matched continuation bias"
 ---
 
-::: {.pipeline-box}
-**Pipeline Role:** *Chapter 5 of 6 — Design (d)*  
-**Inputs:** `data/01_config.rds`, `data/04_bayesian_adaptive_results.rds`, `data/03_brms_template.rds`  
+::: pipeline-box
+**Inputs:** `data/01_config.rds`, `data/04_bayesian_adaptive_results.rds`, `data/03_brms_template.rds`\
 **Outputs:** `data/05_bayesian_early_stop_results.rds` — Calibrated & uncalibrated Design (d) trial records, truncated observed looks, independent 20,000-trial null & 10,000-trial cancellation calibrations, matched continuation bias analysis, and live `brms` HMC boundary validation (fed into Chapter 6)
 :::
 
-## 5.1 Statistical Design: Early Stopping Rules & Why Calibration Matters
+## 5.1 Statistical design: Early stopping rules, and why calibration matters
 
 Design (d) adds sequential early stopping triggers at interim looks $k \in \{1, 2, 3\}$ ($n = 260, 520, 780$) on top of Design (c)'s exact adaptive paths (`rar_looks`), checked in strict order:
 
-1. **Early Efficacy:** Stop and declare **Positive** if $\Pr(\text{OR} > 1 \mid y_{1:k}) > c_{\text{eff, int}}$.
-2. **Early Harm:** Stop and declare **Negative** if $\Pr(\text{OR} < 1 \mid y_{1:k}) > 0.99$.
-3. **Early Futility:** Stop and declare **Indeterminate (Early Futility)** if $\Pr(\text{OR} > \text{OR}_{\text{fut}} \mid y_{1:k}) < 0.05$, where $\text{OR}_{\text{fut}} = 1.20$ is read dynamically from `config$early_fut_or`.
-4. **Final Analysis ($N = 1{,}040$, if not stopped early):** Positive if $\Pr(\text{OR} > 1) > c_{\text{eff, final}}$; Negative if $\Pr(\text{OR} < 1) > 0.975$; else Indeterminate (Final).
+1.  **Early Efficacy:** Stop and declare Positive if $\Pr(\text{OR} > 1 \mid y_{1:k}) > c_{\text{eff, int}}$.
+2.  **Early Harm:** Stop and declare Negative if $\Pr(\text{OR} < 1 \mid y_{1:k}) > 0.99$.
+3.  **Early Futility:** Stop and declare Indeterminate (Early Futility) if $\Pr(\text{OR} > \text{OR}_{\text{fut}} \mid y_{1:k}) < 0.05$, where $\text{OR}_{\text{fut}} = 1.20$ is read dynamically from `config$early_fut_or`.
+4.  **Final Analysis (**$N = 1{,}040$, if not stopped early): Positive if $\Pr(\text{OR} > 1) > c_{\text{eff, final}}$; Negative if $\Pr(\text{OR} < 1) > 0.975$; else Indeterminate (Final).
 
-### Why We Evaluate *Both* Uncalibrated and 2.5%-Calibrated Boundaries
+### Why we evaluate *both* uncalibrated and 2.5%-calibrated boundaries
 
-A critical lesson from Bayesian adaptive trial design is **repeated-look alpha inflation**:
+A critical lesson from Bayesian adaptive trial design is [repeated-look alpha inflation](https://measuringu.com/understanding-alpha-inflation/):
 
-- Using uncalibrated thresholds ($c_{\text{eff, int}} = 0.99$, $c_{\text{eff, final}} = 0.975$) checks for benefit **four times** rather than once, pushing the one-sided benefit false-discovery rate under a truly inert drug ($\text{OR} = 1.00$) from `2.5%` up to **`~3.6%`**.
-- To make an apples-to-apples comparison with Designs (a) and (b)'s 2.5% one-sided benefit tail—while still showing what happens in an uncalibrated Phase 2 Bayesian platform—we:
-  1. **Tune** a common probit-scale offset $\delta \ge 0$ (`c_int = pnorm(qnorm(0.99) + delta)`, `c_final = pnorm(qnorm(0.975) + delta)`) on **12,000 independent homogeneous-null paths** to match the **2.5% benefit-tail target** (selecting the smallest $\delta$ whose tuning benefit rate $\le 2.50\%$).
-  2. **Validate** both the **Calibrated Design (d)** and the **Uncalibrated rule ($\delta = 0$)** on **20,000 fresh independent homogeneous-null cohorts** AND **10,000 fresh heterogeneous pooled-cancellation cohorts** ($p_{\text{min}}$ at the exact $m = 2$ zero contour!).
-  3. **Save both versions** on our 99,000-trial grid so Chapter 6 can decompose the C $\to$ D shift cleanly into *(i) adding sequential stopping alone* vs. *(ii) tightening boundaries for alpha control*!
+- Using uncalibrated thresholds ($c_{\text{eff, int}} = 0.99$, $c_{\text{eff, final}} = 0.975$) checks for benefit four times rather than once, pushing the one-sided benefit false-discovery rate under a truly inert drug ($\text{OR} = 1.00$) from `2.5%` up to **`~3.6%`**.
+- To make an apples-to-apples comparison with Designs (a) and (b)'s 2.5% one-sided benefit tail - while still showing what happens in an uncalibrated Phase 2 Bayesian platform - we:
+  1.  Tune a common probit-scale offset $\delta \ge 0$ (`c_int = pnorm(qnorm(0.99) + delta)`, `c_final = pnorm(qnorm(0.975) + delta)`) on 12,000 independent homogeneous-null paths to match the 2.5% benefit-tail target (selecting the smallest $\delta$ whose tuning benefit rate $\le 2.50\%$).
+  2.  Validate both the Calibrated Design (d) and the Uncalibrated rule ($\delta = 0$) on 20,000 fresh independent homogeneous-null cohorts AND 10,000 fresh heterogeneous pooled-cancellation cohorts ($p_{\text{min}}$ at the exact $m = 2$ zero contour!).
+  3.  Save both versions on our 99,000-trial grid so Chapter 6 can decompose the C $\to$ D shift cleanly into *(i) adding sequential stopping alone* vs. *(ii) tightening boundaries for alpha control*!
 
-## 5.2 Loading Upstream Artifacts & Independent Null / Cancellation Calibration
+## 5.2 Loading upstream artifacts and independent null/cancellation calibration
 
 ```{r setup}
 source("R/panther_helpers.R")
@@ -207,15 +206,15 @@ null_rates |>
   )
 ```
 
-Look how cleanly that resolves the calibration question:
+This cleanly resolves the calibration question:
 
-- Under the **uncalibrated** `0.99 / 0.975` rule (`d0`), 20,000 fresh homogeneous-null trials produce a **`r percent(filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Uncalibrated"))$Pos_Rate, accuracy = 0.01)`** benefit false-discovery rate—clearly above the 2.5% benchmark of Designs (a) and (b).
-- Applying a probit-scale offset of **`r sprintf("+%.3f", z_offset_sel)`** (raising the interim efficacy cutoff from `0.990` to **`r sprintf("%.4f", sel_cal$c_interim)`** and the final benefit cutoff from `0.975` to **`r sprintf("%.4f", sel_cal$c_final)`**) brings the independent holdout benefit false-discovery rate right on target at **`r percent(filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Calibrated"))$Pos_Rate, accuracy = 0.01)`** (and **`r percent(filter(null_rates, str_detect(Setting, "Cancellation"), str_detect(Design, "Calibrated"))$Pos_Rate, accuracy = 0.01)`** under heterogeneous pooled cancellation!), while terminating **`r percent(filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Calibrated"))$Futility_Rate, accuracy = 0.1)`** of inert trials early for futility!
+- Under the uncalibrated `0.99 / 0.975` rule (`d0`), 20,000 fresh homogeneous-null trials produce a **`r percent(filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Uncalibrated"))$Pos_Rate, accuracy = 0.01)`** benefit false-discovery rate—clearly above the 2.5% benchmark of Designs (a) and (b).
+- Applying a probit-scale offset of **`r sprintf("+%.3f", z_offset_sel)`** (raising the interim efficacy cutoff from `0.990` to **`r sprintf("%.4f", sel_cal$c_interim)`** and the final benefit cutoff from `0.975` to **`r sprintf("%.4f", sel_cal$c_final)`**) brings the independent holdout benefit false-discovery rate right on target at **`r percent(filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Calibrated"))$Pos_Rate, accuracy = 0.01)`** (and **`r percent(filter(null_rates, str_detect(Setting, "Cancellation"), str_detect(Design, "Calibrated"))$Pos_Rate, accuracy = 0.01)`** under heterogeneous pooled cancellation!), while terminating **`r percent(filter(null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Calibrated"))$Futility_Rate, accuracy = 0.1)`** of inert trials early for futility.
 - Notice also why the harm false-discovery rate under the null is much smaller (`~0.8%` vs. `~2.5%`): our futility rule ($\Pr(\text{OR} > 1.20) < 0.05$) stops unfavorable trajectories early for futility before they accumulate enough sample size to cross the `0.99` harm boundary!
 
-## 5.3 Applying Design (d) to the 99,000 Matched Adaptive Paths & `brms` Validation
+## 5.3 Applying design (d) to the 99,000 matched adaptive paths and `brms` validation
 
-Because Design (d) follows the **exact same continuation policy** as Design (c) until a stopping rule fires, applying `apply_early_stopping()` directly to `rar_res$looks` guarantees perfect sample-path coupling between (c) and (d). We compute **both** our primary calibrated Design (d) (`z_offset = z_offset_sel`) and the uncalibrated replay (`z_offset = 0`).
+Because Design (d) follows the exact same continuation policy as Design (c) until a stopping rule fires, applying `apply_early_stopping()` directly to `rar_res$looks` guarantees perfect sample-path coupling between (c) and (d). We compute both our primary calibrated Design (d) (`z_offset = z_offset_sel`) and the uncalibrated replay (`z_offset = 0`).
 
 ```{r run-design-d}
 summarize_d_trials <- function(trials_df, label_name) {
@@ -296,9 +295,9 @@ stopifnot(
 )
 ```
 
-### Validating Observed Design (d) Stopping Boundaries Against Live `brms` HMC
+### Validating observed design (d) stopping boundaries against live `brms` HMC
 
-We pick the observed Design (d) looks closest to the **calibrated** interim efficacy (`r sprintf("%.4f", sel_cal$c_interim)`), calibrated final benefit (`r sprintf("%.4f", sel_cal$c_final)`), interim harm (`0.010`), and futility (`0.050`) boundaries and refit each with 16,000-draw live `brms` + CmdStan HMC:
+We pick the observed Design (d) looks closest to the calibrated interim efficacy (`r sprintf("%.4f", sel_cal$c_interim)`), calibrated final benefit (`r sprintf("%.4f", sel_cal$c_final)`), interim harm (`0.010`), and futility (`0.050`) boundaries and refit each with 16,000-draw live `brms` + `CmdStan` HMC:
 
 ```{r validate-d-brms}
 d_val_specs <- tibble(
@@ -348,9 +347,9 @@ d_brms_val |>
   )
 ```
 
-## 5.4 Visualizing Design (d): Decisions, Sample Size Savings & Matched Continuation Bias
+## 5.4 Visualising design (d): Decisions, sample size savings, and matched continuation bias
 
-### 1. Three-Way All-Comer Outcomes & Safety-Recognition Cost
+### 1. Three-way all-comer outcomes and safety-recognition cost
 
 ```{r plot-d-outcomes, fig.width=10.5, fig.height=4.8}
 es_long <- es_summary |>
@@ -381,9 +380,9 @@ ggplot(es_long) +
   theme_panther()
 ```
 
-Notice a subtle **safety-recognition cost** hidden in the Negative panel: at **49% minority share and $-2\times$ harm**, Design (c) declares pooled harm (`Negative`) in **`r percent(filter(rar_res$summary, p_min == 0.49, harm_mult == 2.0)$prob_negative, accuracy = 0.1)`** of trials, whereas Design (d) declares `Negative` in only **`r percent(filter(es_summary, p_min == 0.49, harm_mult == 2.0)$prob_negative, accuracy = 0.1)`** of trials—because early futility stops adverse trials before negative evidence reaches 99% certainty! Stopping early for futility prevents continuation *without* formally documenting harm.
+Notice a subtle safety-recognition cost hidden in the Negative panel: at 49% minority share and $-2\times$ harm, Design (c) declares pooled harm (`Negative`) in **`r percent(filter(rar_res$summary, p_min == 0.49, harm_mult == 2.0)$prob_negative, accuracy = 0.1)`** of trials, whereas Design (d) declares `Negative` in only **`r percent(filter(es_summary, p_min == 0.49, harm_mult == 2.0)$prob_negative, accuracy = 0.1)`** of trials. This is because early futility stops adverse trials before negative evidence reaches 99% certainty. Stopping early for futility prevents continuation *without* formally documenting harm.
 
-### 2. Expected Sample Size & Positive-Decision Risk When Minority Is Harmed
+### 2. Expected sample size and positive-decision risk when minority is harmed
 
 ```{r plot-d-stopping-mechanics, fig.width=10.5, fig.height=5.2}
 lab_d_n <- es_summary |>
@@ -444,9 +443,9 @@ p_d_harm <- ggplot(es_summary) +
 p_d_n + p_d_harm
 ```
 
-### 3. In-Trial Exposure Reduction vs. Matched Continuation Exaggeration
+### 3. In-trial exposure reduction vs matched continuation exaggeration
 
-To properly measure how much **stopping early for efficacy exaggerates effect estimates**, we must **not** merely plot stopped positive trials in isolation (which double-conditions on significance). Instead, because Designs (c) and (d) share identical replicate IDs, we match each early-stopped positive trial in Design (d) against **its exact continuation counterfactual in Design (c) at $N = 1{,}040$**!
+To properly measure how much stopping early for efficacy exaggerates effect estimates, we must not merely plot stopped positive trials in isolation (which double-conditions on significance). Instead, because Designs (c) and (d) share identical replicate IDs, we match each early-stopped positive trial in Design (d) against its exact continuation counterfactual in Design (c) at$N = 1{,}040$!
 
 ```{r plot-d-matched-continuation, fig.width=10.2, fig.height=7.4}
 es_vs_rar <- es_summary |>
@@ -550,9 +549,9 @@ p_matched_bias <- paired_early_tbl |>
 p_saved / p_matched_bias + plot_layout(heights = c(1, 0.95))
 ```
 
-Look how crystal-clear Panel B is compared to an unadjusted boxplot: matching the **exact same replicates** shows directly how much the early-stopped OR drops when those trials continue to $N = 1{,}040$! At `15%` minority and `-1.5x` harm, Look-1 early efficacy stops ($n = 260$) report a geometric mean OR of **`r sprintf("%.2f", filter(paired_early_tbl, p_min == 0.15, harm_mult == 1.5, stop_look == 1)$geom_or_at_stop)`**, whereas those **exact same trials** regress down to **`r sprintf("%.2f", filter(paired_early_tbl, p_min == 0.15, harm_mult == 1.5, stop_look == 1)$geom_or_if_continued)`** if continued to $N = 1{,}040$!
+Panel B demonstrates that matching the exact same replicates shows directly how much the early-stopped OR drops when those trials continue to $N = 1{,}040$! At `15%` minority and `-1.5x` harm, Look-1 early efficacy stops ($n = 260$) report a geometric mean OR of **`r sprintf("%.2f", filter(paired_early_tbl, p_min == 0.15, harm_mult == 1.5, stop_look == 1)$geom_or_at_stop)`**, whereas those exact same trials regress down to `r sprintf("%.2f", filter(paired_early_tbl, p_min == 0.15, harm_mult == 1.5, stop_look == 1)$geom_or_if_continued)` if continued to $N = 1{,}040$!
 
-## 5.5 Saving Outputs for Chapter 6 Synthesis
+## 5.5 Saving outputs for chapter 6 synthesis
 
 ```{r save-d}
 saveRDS(
@@ -575,4 +574,4 @@ cat(sprintf("Saved data/05_bayesian_early_stop_results.rds (%.2f MB)\n",
             file.size("data/05_bayesian_early_stop_results.rds") / (1024^2)))
 ```
 
-Finally, **[Chapter 6](06-synthesis-and-comparison.qmd)** merges all four saved endpoints into our definitive head-to-head comparison and evaluates **two measured-subgroup comparators**: an exploratory mortality safety veto *and* a live `brms` subgroup-interaction proportional odds model.
+Finally, [**Chapter 6**](06-synthesis-and-comparison.qmd) merges all four saved endpoints into our definitive head-to-head comparison and evaluates two measured-subgroup comparators: an exploratory mortality safety veto *and* a live `brms` subgroup-interaction proportional odds model.

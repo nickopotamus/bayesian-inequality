@@ -5,6 +5,7 @@ project:
     - .nojekyll
   render:
     - index.qmd
+    - 00-proseva-binary-primer.qmd
     - 01-panther-dgp-and-grid.qmd
     - 02-design-a-frequentist.qmd
     - 03-design-b-bayesian-fixed.qmd
@@ -13,12 +14,14 @@ project:
     - 06-synthesis-and-comparison.qmd
 
 website:
-  title: "Minority Harm in Clinical Trials (v2)"
-  description: "Frequentist, Bayesian (brms/Stan), and Adaptive Designs Anchored to PANTHER"
+  title: "Minority Harm in Clinical Trials"
+  description: "Exploring the impact of Frequentist, Bayesian, and Adaptive trial designs on minority group outcomes"
   navbar:
     left:
       - href: index.qmd
         text: Overview
+      - href: 00-proseva-binary-primer.qmd
+        text: "0. PROSEVA Primer"
       - href: 01-panther-dgp-and-grid.qmd
         text: "1. PANTHER & DGP"
       - href: 02-design-a-frequentist.qmd

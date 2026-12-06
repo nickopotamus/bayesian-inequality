@@ -1,15 +1,14 @@
 ---
-title: "6. Synthesis, Head-to-Head Comparison & Measured-Subgroup Comparators"
-subtitle: "Comparing All Four All-Comer Designs—and Quantifying What Subgroup-Aware Modeling Actually Buys"
+title: "6. Synthesis, head-to-head comparisonm and measured-subgroup comparators"
+subtitle: "Comparing all four all-comer designs, and quantifying what subgroup-aware modeling actually gains us"
 ---
 
-::: {.pipeline-box}
-**Pipeline Role:** *Chapter 6 of 6 — Final Synthesis*  
-**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`, `data/02_frequentist_results.rds`, `data/03_bayesian_fixed_results.rds`, `data/04_bayesian_adaptive_results.rds`, `data/05_bayesian_early_stop_results.rds`  
+::: pipeline-box
+**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`, `data/02_frequentist_results.rds`, `data/03_bayesian_fixed_results.rds`, `data/04_bayesian_adaptive_results.rds`, `data/05_bayesian_early_stop_results.rds`\
 **Outputs:** `data/06_comparison_summary.rds` — Master 396-row summary, 297 paired contrasts with MCSEs, stopping-vs-calibration decomposition, empirical coverage audit, measured-subgroup comparator tables, and MD5 provenance hashes
 :::
 
-## 6.1 Merging & Auditing All Four Simulation Pipelines
+## 6.1 Merging all four simulation pipelines
 
 We load all four completed trial endpoints (396,000 matched clinical trials across 99 scenarios $\times$ 1,000 replicates) and run strict cross-design integrity assertions before synthesizing results.
 
@@ -57,7 +56,7 @@ all_summary <- bind_rows(
   mutate(design = factor(design, levels = design_levels))
 ```
 
-## 6.2 Master Comparison 1: All-Comer Trial Outcomes Across All Four Designs
+## 6.2 Comparison 1: All-comer trial outcomes
 
 ```{r plot-master-outcomes, fig.width=10.4, fig.height=9.8}
 outcomes_long <- all_summary |>
@@ -89,7 +88,7 @@ ggplot(outcomes_long) +
   theme_panther(base_size = 10.5)
 ```
 
-## 6.3 Master Comparison 2: Directional Strength of All-Comer Decision
+## 6.3 Comparison 2: Directional strength of all-comer decision
 
 Here we compare the average directional evidentiary score across repeated trials: $\Phi(z) = 1 - p_{\text{one-sided, benefit}}$ for Frequentist Design (a), and $\Pr(\text{OR} > 1 \mid y)$ for Bayesian Designs (b)–(d). Although these sit on the same $[0, 1]$ numerical scale, they carry distinct inferential meanings (frequentist tail score vs. Bayesian posterior probability) and summarize repeated-trial averages rather than individual patient response probabilities.
 
@@ -117,7 +116,7 @@ ggplot(all_summary) +
   theme_panther()
 ```
 
-## 6.4 Master Comparison 3: Positive-Decision Risk When Minority Is Harmed & Decomposed Contrasts
+## 6.4 Comparison 3: Positive-decision risk when minority is harmed
 
 ```{r plot-harm-grid, fig.width=10.2, fig.height=6.6}
 lab_all_harm <- all_summary |>
@@ -155,9 +154,9 @@ ggplot(all_summary) +
   theme_panther()
 ```
 
-### Decomposing Every Step: `(b)-(a)`, `(c)-(b)`, Adding Stopping Alone, and Recalibrating Boundaries
+### Decomposing every step: `(b)-(a)`, `(c)-(b)`, adding stopping alone, and recalibrating boundaries
 
-*Visualization choice:* Showing **four paired contrast panels** cleanly untangles a crucial nuance that single-step `D - C` contrasts hide: adding uncalibrated sequential stopping (`d0 - c`, Panel 3, pale red) slightly **increases** positive rates everywhere due to repeated interim looks, whereas tightening benefit boundaries for 2.5% null control (`d - d0`, Panel 4, blue) reduces positive rates back down!
+*Visualisation choice:* Showing four paired contrast panels cleanly untangles a crucial nuance that single-step `D - C` contrasts hide: adding uncalibrated sequential stopping (`d0 - c`, Panel 3, pale red) slightly increases positive rates everywhere due to repeated interim looks, whereas tightening benefit boundaries for 2.5% null control (`d - d0`, Panel 4, blue) reduces positive rates back down!
 
 ```{r plot-decomposed-contrasts, fig.width=10.6, fig.height=6.2}
 compute_paired <- function(before, after, label) {
@@ -241,7 +240,7 @@ paired_contrasts |>
   )
 ```
 
-## 6.5 The Two Faces of Minority Harm & Policy Denominators
+## 6.5 The two faces of minority harm and policy denominators
 
 ```{r plot-slices-two-faces, fig.width=10.5, fig.height=7.6}
 slice_df <- all_summary |>
@@ -282,7 +281,7 @@ p_intrial <- ggplot(slice_df |> filter(harm_mult > 0), aes(x = harm_mult, y = me
 (p_post / p_intrial) + plot_layout(guides = "collect") & theme(legend.position = "bottom")
 ```
 
-### Executive Benchmark Table (All Three Denominators + Net Population Deaths)
+### Executive benchmark table
 
 ```{r table-executive}
 exec_tbl <- all_summary |>
@@ -326,7 +325,7 @@ exec_tbl |>
   )
 ```
 
-### Empirical 95% Interval Coverage & Estimation Bias Audit Across All 99 Cells
+### Empirical 95% interval coverage and estimation bias
 
 ```{r table-coverage}
 coverage_tbl <- all_summary |>
@@ -349,13 +348,13 @@ coverage_tbl |>
   )
 ```
 
-## 6.6 What If Subgroup Membership *Can* Be Measured? Two Concrete Comparators
+## 6.6 What if subgroup membership *can* be measured? 
 
-Rather than merely asserting that subgroup-aware designs fix this problem, we quantitatively test **two distinct subgroup-aware strategies** when subgroup membership is measured at enrollment:
+Rather than merely asserting that subgroup-aware designs fix this problem, we quantitatively test two distinct subgroup-aware strategies when subgroup membership is measured at enrollment:
 
-### Comparator 1: Exploratory Beta-Binomial Subgroup Mortality Safety Veto (Full 99,000 Trials)
+### Comparator 1: Exploratory beta-binomial subgroup mortality safety veto
 
-Keep Design (b)'s exact fixed trial and pooled primary verdict—then, *after* a Positive pooled verdict, authorize the drug in each subgroup **unless** its own Beta(1, 1) posterior probability of increased mortality exceeds 80% (`prob_mortality_increase_exact() > 0.80`). Crucially, we evaluate **both** its protective benefit under severe harm ($m = 2$) **and** its **false-veto penalty** when the drug is neutral in the minority ($m = 0$)!
+Keep Design (b)'s exact fixed trial and pooled primary verdict, then, *after* a Positive pooled verdict, authorize the drug in each subgroup unless its own Beta(1, 1) posterior probability of increased mortality exceeds 80% (`prob_mortality_increase_exact() > 0.80`). Crucially, we evaluate both its protective benefit under severe harm ($m = 2$) and its false-veto penalty when the drug is neutral in the minority ($m = 0$)!
 
 ```{r comparator-safety-veto}
 safety_trials <- tb |>
@@ -411,12 +410,12 @@ safety_summary |>
 
 Look at both sides of that table:
 
-- At **10% minority & $-2\times$ harm**, the mortality veto slashes minority authorization from **`r percent(filter(safety_summary, p_min == 0.10, harm_mult == 2.0)$pooled_pos, accuracy = 0.1)`** down to **`r percent(filter(safety_summary, p_min == 0.10, harm_mult == 2.0)$auth_min, accuracy = 0.1)`**—with **zero loss** to majority authorization!
-- **Two real limits:** (1) At **1% minority share** ($n_{\text{min}} \approx 10$), there are too few deaths to trigger the veto reliably, leaving minority authorization at **`r percent(filter(safety_summary, p_min == 0.01, harm_mult == 2.0)$auth_min, accuracy = 0.1)`**; (2) under a **neutral minority effect ($m = 0$)**, small-sample mortality noise falsely vetoes the minority in **`r percent(filter(safety_summary, p_min == 0.10, harm_mult == 0.0)$veto_min_rate, accuracy = 0.1)`–`r percent(filter(safety_summary, p_min == 0.40, harm_mult == 0.0)$veto_min_rate, accuracy = 0.1)`** of trials!
+- At 10% minority and $-2\times$ harm, the mortality veto slashes minority authorization from `r percent(filter(safety_summary, p_min == 0.10, harm_mult == 2.0)$pooled_pos, accuracy = 0.1)` down to `r percent(filter(safety_summary, p_min == 0.10, harm_mult == 2.0)$auth_min, accuracy = 0.1)` with zero loss to majority authorisation!
+- **Two real limits:** (1) At 1% minority share ($n_{\text{min}} \approx 10$), there are too few deaths to trigger the veto reliably, leaving minority authorization at **`r percent(filter(safety_summary, p_min == 0.01, harm_mult == 2.0)$auth_min, accuracy = 0.1)`**; (2) under a neutral minority effect **(**$m = 0$), small-sample mortality noise falsely vetoes the minority in **`r percent(filter(safety_summary, p_min == 0.10, harm_mult == 0.0)$veto_min_rate, accuracy = 0.1)`–`r percent(filter(safety_summary, p_min == 0.40, harm_mult == 0.0)$veto_min_rate, accuracy = 0.1)`** of trials!
 
-### Comparator 2: Live `brms` Subgroup-Interaction Proportional Odds Model (Using All 7 OSFD Bands)
+### Comparator 2: Live `brms` subgroup-interaction proportional odds model
 
-A mortality-only veto discards 6 of the 7 ordinal OSFD bands! In contrast, the real **PANTHER** trial models the **full ordinal OSFD distribution separately (or interactively) by subgroup**. Below we fit a live **`brms` + CmdStan interaction model** (`osfd_band ~ arm * subgroup`, with weakly informative priors `normal(0, 0.75)` on treatment and interaction log-ORs) to replicate 7 across 5%, 15%, and 30% minority shares ($m = 2.0$), directly extracting posterior HMC distributions for both **Majority OR** (`exp(b_arm)`) and **Minority OR** (`exp(b_arm + b_arm:subgroupMinority)`).
+A mortality-only veto discards 6 of the 7 ordinal OSFD bands! In contrast, the real PANTHER trial models the full ordinal OSFD distribution separately (or interactively) by subgroup. Below we fit a live `brms` + `CmdStan` interaction model (`osfd_band ~ arm * subgroup`, with weakly informative priors `normal(0, 0.75)` on treatment and interaction log-ORs) to replicate 7 across 5%, 15%, and 30% minority shares ($m = 2.0$), directly extracting posterior HMC distributions for both Majority OR (`exp(b_arm)`) and Minority OR (`exp(b_arm + b_arm:subgroupMinority)`).
 
 ```{r comparator-brms-interaction, fig.width=10.2, fig.height=4.8}
 # Helper to reconstruct individual-level trial data WITH measured subgroup label from crn_pool
@@ -518,7 +517,7 @@ ggplot(int_draws, aes(x = or_draw, y = Subgroup, fill = Subgroup)) +
   theme_panther()
 ```
 
-## 6.7 Provenance Archive & Concluding Takeaways
+## 6.7 Concluding takeaways
 
 ```{r save-synthesis}
 source_files <- c(
@@ -558,8 +557,8 @@ cat(sprintf("Saved data/06_comparison_summary.rds (%.1f KB) with %d MD5 provenan
 
 ### Summary of Conclusions
 
-1. **All-comer pooling masks severe minority harm across all four designs:** For $\le 20\%$ minority share and $-2\times$ harm ($\text{OR}_{\text{min}} = 0.51$, +15.3 pp minority mortality), positive pooled verdicts occur in **`r percent(min(sub_le20_m2$prob_positive), accuracy = 0.1)`–`r percent(max(sub_le20_m2$prob_positive), accuracy = 0.1)`** of trials. Even at 30% minority share, the balanced pooled ordinal OR remains $> 1$ (`1.0415`) while whole-population mortality *increases* (`28.00%` $\to$ `28.19%`).
-2. **Bayesian inference alone (`b` vs. `a`) does not fix unstratified heterogeneity:** Switching to `brms` with a weakly informative $\mathcal{N}(0, 0.75^2)$ prior gives full posterior uncertainty and exact boundary-validated probabilities, while shifting positive verdicts by only ~0–1.5 pp.
-3. **Unstratified RAR (`c`) creates an exposure paradox:** RAR slightly reduces positive decisions via allocation-imbalance variance, yet funnels up to **`r percent(max(filter(res_c$summary, harm_mult > 0)$mean_min_trt_share), accuracy = 0.1)`** of enrolled minority participants into the harmful arm whenever the pooled signal is positive.
-4. **Early stopping (`d`) requires explicit Type I error calibration and cuts both ways:** Uncalibrated Bayesian monitoring (`0.99 / 0.975`) inflates null benefit declarations to **`r percent(filter(res_d$null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Uncalibrated"))$Pos_Rate, accuracy = 0.01)`** and slightly *increases* positive verdicts vs. Design (c). Calibrating benefit boundaries restores 2.5% null control and trims in-trial minority exposure by **~10%–36% vs. RAR** (dropping below 1:1 when futility fires), **but** early efficacy stops still exaggerate reported ORs relative to matched full-$N$ continuations, and early futility stops adverse trials before formal harm declarations occur.
-5. **Measured-subgroup modeling works—up to the limits of subgroup sample size:** Both an exploratory subgroup mortality veto and a full 7-band `brms` interaction model (`osfd_band ~ arm * subgroup`) reliably separate minority harm from majority benefit at 10%–30% minority prevalence—justifying why the real **PANTHER** platform invests in prospective biomarker phenotyping—while candidly illustrating that very small subgroups ($\le 1\%$–$5\%$) remain statistically underpowered without enrichment or external biological evidence.
+1.  **All-comer pooling masks severe minority harm across all four designs:** For $\le 20\%$ minority share and $-2\times$ harm ($\text{OR}_{\text{min}} = 0.51$, +15.3 pp minority mortality), positive pooled verdicts occur in `r percent(min(sub_le20_m2$prob_positive), accuracy = 0.1)`–`r percent(max(sub_le20_m2$prob_positive), accuracy = 0.1)` of trials. Even at 30% minority share, the balanced pooled ordinal OR remains $> 1$ (`1.0415`) while whole-population mortality *increases* (`28.00%` $\to$ `28.19%`).
+2.  **Bayesian inference alone (`b` vs. `a`) does not fix unstratified heterogeneity:** Switching to `brms` with a weakly informative $\mathcal{N}(0, 0.75^2)$ prior gives full posterior uncertainty and exact boundary-validated probabilities, while shifting positive verdicts by only \~0–1.5 pp.
+3.  **Unstratified RAR (`c`) creates an exposure paradox:** RAR slightly reduces positive decisions via allocation-imbalance variance, yet funnels up to `r percent(max(filter(res_c$summary, harm_mult > 0)$mean_min_trt_share), accuracy = 0.1)` of enrolled minority participants into the harmful arm whenever the pooled signal is positive.
+4.  **Early stopping (`d`) requires explicit Type I error calibration and cuts both ways:** Uncalibrated Bayesian monitoring (`0.99 / 0.975`) inflates null benefit declarations to `r percent(filter(res_d$null_rates, str_detect(Setting, "Homogeneous"), str_detect(Design, "Uncalibrated"))$Pos_Rate, accuracy = 0.01)` and slightly *increases* positive verdicts vs. Design (c). Calibrating benefit boundaries restores 2.5% null control and trims in-trial minority exposure by \~10%–36% vs. RAR (dropping below 1:1 when futility fires), but early efficacy stops still exaggerate reported ORs relative to matched full-$N$ continuations, and early futility stops adverse trials before formal harm declarations occur.
+5.  **Measured-subgroup modeling works—up to the limits of subgroup sample size:** Both an exploratory subgroup mortality veto and a full 7-band `brms` interaction model (`osfd_band ~ arm * subgroup`) reliably separate minority harm from majority benefit at 10%–30% minority prevalence—justifying why the real PANTHER platform invests in prospective biomarker phenotyping—while candidly illustrating that very small subgroups ($\le 1\%$–$5\%$) remain statistically underpowered without enrichment or external biological evidence.

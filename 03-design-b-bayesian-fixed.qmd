@@ -1,19 +1,18 @@
 ---
-title: "3. Design (b): Fixed-Sample Trial Analyzed with Bayesian Methodology (`brms`)"
-subtitle: "Live Stan/CmdStan Cumulative Logit Inference, Boundary Validation & 99,000-Trial Sweep"
+title: "3. Design (b): fixed-sample trial analysed with Bayesian methodology (`brms`)"
+subtitle: "Live Stan/CmdStan cumulative logit Inference, boundary validation, and 99,000-trial sweep"
 ---
 
-::: {.pipeline-box}
-**Pipeline Role:** *Chapter 3 of 6 — Design (b)*  
-**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`, `data/02_frequentist_results.rds`  
-**Outputs:**  
-- `data/03_bayesian_fixed_results.rds` — 99,000 Bayesian fixed-sample trials, 99 scenario summaries (with coverage and paired contrasts vs. Design a), and boundary-targeted `brms` HMC validation  
+::: pipeline-box
+**Inputs:** `data/01_config.rds`, `data/01_crn_pool.rds`, `data/02_frequentist_results.rds`\
+**Outputs:**\
+- `data/03_bayesian_fixed_results.rds` — 99,000 Bayesian fixed-sample trials, 99 scenario summaries (with coverage and paired contrasts vs. Design a), and boundary-targeted `brms` HMC validation\
 - `data/03_brms_template.rds` — Compiled `brms` + CmdStan cumulative logit template model reused with zero recompilation in Chapters 4 and 5
 :::
 
-## 3.1 Statistical Design: Switching Only the Inferential Framework
+## 3.1 Statistical design: Switching only the inferential framework
 
-In Design (b), trial conduct is **identical** to Design (a): the exact same $N = 1{,}040$ patients and 1:1 treatment assignments from `data/01_crn_pool.rds`. We switch only the analysis from frequentist MLE to a **Bayesian cumulative logistic (proportional odds) model**, matching PANTHER's core modeling structure and `brms`'s internal centered-predictor parameterization:
+In Design (b), trial conduct is identical to Design (a): the exact same $N = 1{,}040$ patients and 1:1 treatment assignments from `data/01_crn_pool.rds`. We switch only the analysis from frequentist MLE to a Bayesian cumulative logistic (proportional odds) model, matching PANTHER's core modeling structure and `brms`'s internal centered-predictor parameterization:
 
 $$\begin{aligned}
 Y_i &\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta_i = \beta\,(\text{arm}_i - \bar{x}) \\
@@ -23,14 +22,14 @@ Y_i &\sim \text{CumulativeLogit}(\boldsymbol{\tau}_c,\; \eta_i), \qquad \eta_i =
 
 ### Why These Exact Priors and Coordinates?
 
-- **Weakly informative skeptical log-OR prior $\beta \sim \mathcal{N}(0, 0.75^2)$:** Places 95% prior probability on $\text{OR} \in [0.23,\; 4.35]$ centered symmetrically at $\text{OR} = 1.00$. It gently regularizes implausible extreme effects in small interim cohorts while letting an $N = 1{,}040$ trial ($\text{SE} \approx 0.11$) dominate the posterior.
-- **Exact coordinate matching (`Xc = arm - mean(arm)`):** Inside `brms::cumulative("logit")`, Stan automatically centers population-level predictors before applying the `Intercept` prior to the ordered thresholds $\tau_{c,1:6}$. Our compiled C++ solver `R/ordinal.cpp` uses this **exact same centered-arm coordinate system** and keeps all 7 bands intact, eliminating the tiny prior mismatch that would otherwise arise under uncentered control-arm coordinates.
+- **Weakly informative skeptical log-OR prior** $\beta \sim \mathcal{N}(0, 0.75^2)$: Places 95% prior probability on $\text{OR} \in [0.23,\; 4.35]$ centered symmetrically at $\text{OR} = 1.00$. It gently regularizes implausible extreme effects in small interim cohorts while letting an $N = 1{,}040$ trial ($\text{SE} \approx 0.11$) dominate the posterior.
+- **Exact coordinate matching (`Xc = arm - mean(arm)`):** Inside `brms::cumulative("logit")`, Stan automatically centers population-level predictors before applying the `Intercept` prior to the ordered thresholds $\tau_{c,1:6}$. Our compiled C++ solver `R/ordinal.cpp` uses this exact same centered-arm coordinate system and keeps all 7 bands intact, eliminating the tiny prior mismatch that would otherwise arise under uncentered control-arm coordinates.
 - **Decision rule (matching Design a's 2.5% one-sided tails):**
   - **Positive:** $\Pr(\text{OR} > 1 \mid y) > 0.975$
   - **Negative:** $\Pr(\text{OR} < 1 \mid y) > 0.975$ (i.e., $\Pr(\text{OR} > 1 \mid y) < 0.025$)
   - **Indeterminate:** $0.025 \le \Pr(\text{OR} > 1 \mid y) \le 0.975$
 
-## 3.2 Fitting the Live `brms` + CmdStan Cumulative Logit Model
+## 3.2 Fitting the Live `brms` + `CmdStan` Cumulative Logit Model
 
 ```{r setup}
 source("R/panther_helpers.R")
@@ -119,9 +118,9 @@ pp_check(brms_template, type = "bars_grouped", group = "arm", ndraws = 100) +
   theme(axis.text.x = element_text(angle = 25, hjust = 1))
 ```
 
-## 3.3 Four Full `brms` HMC Posterior Case Studies Across Regimes
+## 3.3 Four full `brms` HMC posterior case studies across regimes
 
-Using `update(brms_template, newdata = ..., recompile = FALSE)` lets us refit genuine 4-chain Stan HMC/NUTS posteriors in under a second per trial! Below we fit **four realized trials** (all from replicate 7) spanning weak to overwhelming minority harm, visualizing the exact HMC posterior densities via `ggdist::stat_halfeye()` and comparing them directly against the centered-arm Laplace approximation.
+Using `update(brms_template, newdata = ..., recompile = FALSE)` lets us refit genuine 4-chain Stan HMC/NUTS posteriors. Below we fit four realised trials (all from replicate 7) spanning weak to overwhelming minority harm, visualizing the exact HMC posterior densities via `ggdist::stat_halfeye()` and comparing them directly against the centered-arm Laplace approximation.
 
 ```{r plot-b-posteriors, fig.width=10.0, fig.height=5.0}
 anchor_specs <- tibble(
@@ -192,9 +191,9 @@ ggplot(anchor_draws, aes(x = or_draw, y = fct_rev(label), fill = after_stat(x > 
   theme_panther()
 ```
 
-## 3.4 Running the 99,000-Trial Bayesian Fixed-Sample Sweep
+## 3.4 Running the 99,000-trial Bayesian fixed-sample sweep
 
-Running 4-chain Stan HMC across 99,000 trials would require ~20+ hours, whereas our checked C++ Newton-Laplace solver (`R/ordinal.cpp`) targets the **exact same centered-arm posterior** in ~2 seconds across all 99,000 trials. Below we run the full sweep and immediately validate it **directly against live `brms` HMC/NUTS on the actual borderline trials closest to every decision threshold**.
+Running 4-chain Stan HMC across 99,000 trials would require \~20+ hours, whereas our checked C++ Newton-Laplace solver (`R/ordinal.cpp`) targets the exact same centered-arm posterior in \~2 seconds across all 99,000 trials. Below we run the full sweep and immediately validate it directly against live `brms` HMC/NUTS on the actual borderline trials closest to every decision threshold.
 
 ```{r run-design-b}
 t0 <- proc.time()
@@ -289,9 +288,9 @@ bayes_fixed_summary <- bayes_fixed_trials |>
   )
 ```
 
-### Boundary-Targeted Validation Against Live `brms` HMC/NUTS
+### Boundary-targeted validation against live `brms` HMC/NUTS
 
-Average agreement across easy scenarios does not prove accuracy near decision thresholds! Below, we deliberately pick the **5 fixed-sample trials closest to each critical posterior boundary** (`0.025`, `0.975`, `0.99`, `0.01` on `P(OR > 1)`, plus `0.05` on `P(OR > 1.20)`), refit each one with **real `brms` + CmdStan HMC (4 chains $\times$ 4,000 post-warmup draws = 16,000 draws)**, and report exact tail discrepancies, MCMC diagnostics, and whether Laplace and HMC land on the same side of the threshold.
+Average agreement across easy scenarios does not prove accuracy near decision thresholds! Below, we deliberately pick the 5 fixed-sample trials closest to each critical posterior boundary (`0.025`, `0.975`, `0.99`, `0.01` on `P(OR > 1)`, plus `0.05` on `P(OR > 1.20)`), refit each one with real `brms` + `CmdStan` HMC (4 chains $\times$ 4,000 post-warmup draws = 16,000 draws), and report exact tail discrepancies, MCMC diagnostics, and whether Laplace and HMC land on the same side of the threshold.
 
 ```{r validate-brms-boundaries}
 boundary_specs <- tibble(
@@ -342,9 +341,9 @@ brms_boundary_val |>
   )
 ```
 
-Across all five adversarial boundary trials, the maximum absolute discrepancy between our C++ centered-arm Laplace tail and 16,000-draw `brms` HMC/NUTS is **`r sprintf("%.4f", max(brms_boundary_val[["|Diff|"]]))`** (on the order of MCMC Monte Carlo noise itself!). Empirical 95% credible interval coverage of the balanced population projection across the 99 grid cells is **`r percent(median(bayes_fixed_summary$coverage_95), accuracy = 0.1)`** (range **`r percent(min(bayes_fixed_summary$coverage_95), accuracy = 0.1)`–`r percent(max(bayes_fixed_summary$coverage_95), accuracy = 0.1)`**).
+Across all five adversarial boundary trials, the maximum absolute discrepancy between our C++ centered-arm Laplace tail and 16,000-draw `brms` HMC/NUTS is **`r sprintf("%.4f", max(brms_boundary_val[["|Diff|"]]))`** (on the order of MCMC Monte Carlo noise). Empirical 95% credible interval coverage of the balanced population projection across the 99 grid cells is **`r percent(median(bayes_fixed_summary$coverage_95), accuracy = 0.1)`** (range **`r percent(min(bayes_fixed_summary$coverage_95), accuracy = 0.1)`–`r percent(max(bayes_fixed_summary$coverage_95), accuracy = 0.1)`**).
 
-## 3.5 Visualizing Design (b): Outcomes, Posterior Strength & Paired Shift vs. Frequentist
+## 3.5 Visualising design (b): Outcomes, posterior strength, and paired shift vs frequentist
 
 ```{r plot-b-outcomes, fig.width=10.5, fig.height=4.8}
 bf_long <- bayes_fixed_summary |>
@@ -438,9 +437,9 @@ p_b_diff <- ggplot(paired_ba) +
 p_b_str + p_b_diff
 ```
 
-Across all 99 scenarios, switching solely from frequentist MLE to weakly informative Bayesian inference shifts the Positive decision frequency by **`r sprintf("%.2f", min(paired_ba$diff_pp))` to `r sprintf("%+.2f", max(paired_ba$diff_pp))` percentage points** (mean **`r sprintf("%.2f", mean(paired_ba$diff_pp))` pp**), and leaves in-trial minority exposure strictly unchanged. Bayesian inference yields richer posterior probability statements, **but provides virtually zero structural protection against unstratified minority harm**.
+Across all 99 scenarios, switching solely from frequentist MLE to weakly informative Bayesian inference shifts the Positive decision frequency by **`r sprintf("%.2f", min(paired_ba$diff_pp))` to `r sprintf("%+.2f", max(paired_ba$diff_pp))`** percentage points (mean `r sprintf("%.2f", mean(paired_ba$diff_pp))` pp), and leaves in-trial minority exposure strictly unchanged. Bayesian inference yields richer posterior probability statements, but provides virtually zero structural protection against unstratified minority harm.
 
-## 3.6 Saving Outputs for Downstream Chapters
+## 3.6 Saving outputs for downstream chapters
 
 ```{r save-b}
 saveRDS(
@@ -457,4 +456,4 @@ cat(sprintf("Saved data/03_bayesian_fixed_results.rds (%.2f MB) and data/03_brms
             file.size("data/03_bayesian_fixed_results.rds") / (1024^2)))
 ```
 
-Next, **[Chapter 4](04-design-c-bayesian-adaptive.qmd)** adds **Response-Adaptive Randomization (RAR)** across 4 sequential enrollment blocks without early stopping, archives all 396,000 interim looks, validates imbalanced adaptive posteriors with live `brms` HMC, and quantifies the **RAR exposure paradox**.
+Next, [**Chapter 4**](04-design-c-bayesian-adaptive.qmd) adds Response-Adaptive Randomization (RAR) across 4 sequential enrollment blocks without early stopping, archives all 396,000 interim looks, validates imbalanced adaptive posteriors with live `brms` HMC, and quantifies the RAR exposure paradox.

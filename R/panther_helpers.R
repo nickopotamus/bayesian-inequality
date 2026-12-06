@@ -1,5 +1,5 @@
 # =============================================================================
-# Shared Statistical, brms/Stan, Simulation, and Visualization Helpers (v2)
+# Shared Statistical, brms/Stan, Simulation, and Visualization Helpers
 # Project: Minority Harm in Clinical Trials (PANTHER-Anchored Quarto Series)
 # =============================================================================
 

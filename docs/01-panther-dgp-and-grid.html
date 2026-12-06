@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>1. PANTHER Study Anchoring, Data-Generating Process &amp; Scenario Grid – Minority Harm in Clinical Trials (v2)</title>
+<title>1. PANTHER study anchoring, data-generating process, and scenario grid – Minority Harm in Clinical Trials</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -144,7 +144,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Minority Harm in Clinical Trials (v2)</span>
+    <span class="navbar-title">Minority Harm in Clinical Trials</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -156,6 +156,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./00-proseva-binary-primer.html"> 
+<span class="menu-text">0. PROSEVA Primer</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link active" href="./01-panther-dgp-and-grid.html" aria-current="page"> 
@@ -197,18 +201,18 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#clinical-motivation-separating-panther-protocol-facts-from-modeling-choices" id="toc-clinical-motivation-separating-panther-protocol-facts-from-modeling-choices" class="nav-link active" data-scroll-target="#clinical-motivation-separating-panther-protocol-facts-from-modeling-choices">1.1 Clinical Motivation: Separating PANTHER Protocol Facts from Modeling Choices</a></li>
-  <li><a href="#setup-calibrating-the-28-day-osfd-control-distribution" id="toc-setup-calibrating-the-28-day-osfd-control-distribution" class="nav-link" data-scroll-target="#setup-calibrating-the-28-day-osfd-control-distribution">1.2 Setup &amp; Calibrating the 28-Day OSFD Control Distribution</a>
+  <li><a href="#clinical-motivation-separating-panther-protocol-facts-from-modeling-choices" id="toc-clinical-motivation-separating-panther-protocol-facts-from-modeling-choices" class="nav-link active" data-scroll-target="#clinical-motivation-separating-panther-protocol-facts-from-modeling-choices">1.1 Clinical motivation: Separating PANTHER protocol facts from modeling choices</a></li>
+  <li><a href="#setup-and-calibrating-the-28-day-osfd-control-distribution" id="toc-setup-and-calibrating-the-28-day-osfd-control-distribution" class="nav-link" data-scroll-target="#setup-and-calibrating-the-28-day-osfd-control-distribution">1.2 Setup and calibrating the 28-day OSFD control distribution</a>
   <ul class="collapse">
-  <li><a href="#verifying-whiteheads-local-efficiency-30-levels-vs.-7-clinical-bands" id="toc-verifying-whiteheads-local-efficiency-30-levels-vs.-7-clinical-bands" class="nav-link" data-scroll-target="#verifying-whiteheads-local-efficiency-30-levels-vs.-7-clinical-bands">Verifying Whitehead’s Local Efficiency: 30 Levels vs.&nbsp;7 Clinical Bands</a></li>
-  <li><a href="#proportional-odds-sign-convention-baseline-mortality-sensitivity" id="toc-proportional-odds-sign-convention-baseline-mortality-sensitivity" class="nav-link" data-scroll-target="#proportional-odds-sign-convention-baseline-mortality-sensitivity">Proportional Odds Sign Convention &amp; Baseline Mortality Sensitivity</a></li>
+  <li><a href="#verifying-whiteheads-local-efficiency-30-levels-vs-7-clinical-bands" id="toc-verifying-whiteheads-local-efficiency-30-levels-vs-7-clinical-bands" class="nav-link" data-scroll-target="#verifying-whiteheads-local-efficiency-30-levels-vs-7-clinical-bands">Verifying Whitehead’s local efficiency: 30 levels vs 7 clinical bands</a></li>
+  <li><a href="#proportional-odds-sign-convention-and-baseline-mortality-sensitivity" id="toc-proportional-odds-sign-convention-and-baseline-mortality-sensitivity" class="nav-link" data-scroll-target="#proportional-odds-sign-convention-and-baseline-mortality-sensitivity">Proportional odds sign convention and baseline mortality sensitivity</a></li>
   </ul></li>
-  <li><a href="#the-99-scenario-grid-exact-cancellation-contour-mortality-sign-reversal" id="toc-the-99-scenario-grid-exact-cancellation-contour-mortality-sign-reversal" class="nav-link" data-scroll-target="#the-99-scenario-grid-exact-cancellation-contour-mortality-sign-reversal">1.3 The 99-Scenario Grid, Exact Cancellation Contour &amp; Mortality Sign Reversal</a>
+  <li><a href="#the-99-scenario-grid-exact-cancellation-contour-and-mortality-sign-reversal" id="toc-the-99-scenario-grid-exact-cancellation-contour-and-mortality-sign-reversal" class="nav-link" data-scroll-target="#the-99-scenario-grid-exact-cancellation-contour-and-mortality-sign-reversal">1.3 The 99-scenario grid, exact cancellation contour, and mortality sign reversal</a>
   <ul class="collapse">
-  <li><a href="#why-a-mixture-breaks-proportional-oddsand-can-reverse-mortality-vs.-osfd-sign" id="toc-why-a-mixture-breaks-proportional-oddsand-can-reverse-mortality-vs.-osfd-sign" class="nav-link" data-scroll-target="#why-a-mixture-breaks-proportional-oddsand-can-reverse-mortality-vs.-osfd-sign">Why a Mixture Breaks Proportional Odds—and Can Reverse Mortality vs.&nbsp;OSFD Sign!</a></li>
+  <li><a href="#why-a-mixture-breaks-proportional-odds-and-can-reverse-mortality-vs-osfd-sign" id="toc-why-a-mixture-breaks-proportional-odds-and-can-reverse-mortality-vs-osfd-sign" class="nav-link" data-scroll-target="#why-a-mixture-breaks-proportional-odds-and-can-reverse-mortality-vs-osfd-sign">Why a mixture breaks proportional odds (and can reverse mortality vs OSFD sign)</a></li>
   </ul></li>
-  <li><a href="#decision-taxonomy-harm-metrics-explicit-denominators" id="toc-decision-taxonomy-harm-metrics-explicit-denominators" class="nav-link" data-scroll-target="#decision-taxonomy-harm-metrics-explicit-denominators">1.4 Decision Taxonomy, Harm Metrics &amp; Explicit Denominators</a></li>
-  <li><a href="#generating-the-1000-replicate-common-random-number-crn-pool" id="toc-generating-the-1000-replicate-common-random-number-crn-pool" class="nav-link" data-scroll-target="#generating-the-1000-replicate-common-random-number-crn-pool">1.5 Generating the 1,000-Replicate Common Random Number (CRN) Pool</a></li>
+  <li><a href="#decision-taxonomy-harm-metrics-and-explicit-denominators" id="toc-decision-taxonomy-harm-metrics-and-explicit-denominators" class="nav-link" data-scroll-target="#decision-taxonomy-harm-metrics-and-explicit-denominators">1.4 Decision taxonomy, harm metrics, and explicit denominators</a></li>
+  <li><a href="#generating-the-1000-replicate-common-random-number-crn-pool" id="toc-generating-the-1000-replicate-common-random-number-crn-pool" class="nav-link" data-scroll-target="#generating-the-1000-replicate-common-random-number-crn-pool">1.5 Generating the 1,000-replicate Common Random Number (CRN) pool</a></li>
   </ul>
 </nav>
     </div>
@@ -217,8 +221,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">1. PANTHER Study Anchoring, Data-Generating Process &amp; Scenario Grid</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
-<p class="subtitle lead">Translating the PANTHER ARDS Platform Trial into a Controlled 99-Scenario Simulation Experiment</p>
+<div class="quarto-title-block"><div><h1 class="title">1. PANTHER study anchoring, data-generating process, and scenario grid</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<p class="subtitle lead">Translating the PANTHER ARDS platform trial into a controlled 99-scenario simulation experiment</p>
 </div>
 
 
@@ -236,21 +240,20 @@ window.Quarto = {
 
 
 <div class="pipeline-box">
-<p><strong>Pipeline Role:</strong> <em>Entry point (Chapter 1 of 6)</em><br>
-<strong>Inputs:</strong> Published PANTHER protocol and design materials (ISRCTN81435672 / NCT06384742; NIHR design report; August 2025 SIV slides)<br>
+<p><strong>Inputs:</strong> Published PANTHER protocol and design materials (ISRCTN81435672 / NCT06384742; NIHR design report; August 2025 SIV slides)<br>
 <strong>Outputs:</strong><br>
 - <code>data/01_config.rds</code> — Master study parameters, 7-band &amp; 30-level baseline OSFDs, 99-cell <span class="math inline">\((p_{\text{min}}, m)\)</span> population truths, exact numerical cancellation contour, and random seeds<br>
 - <code>data/01_crn_pool.rds</code> — Common Random Number (CRN) patient cohort pool (<span class="math inline">\(R = 1{,}000\)</span> replicates <span class="math inline">\(\times N = 1{,}040\)</span> patients) shared identically across Designs (a)–(d)</p>
 </div>
 <section id="clinical-motivation-separating-panther-protocol-facts-from-modeling-choices" class="level2">
-<h2 class="anchored" data-anchor-id="clinical-motivation-separating-panther-protocol-facts-from-modeling-choices">1.1 Clinical Motivation: Separating PANTHER Protocol Facts from Modeling Choices</h2>
-<p>The <strong>PANTHER</strong> trial (<em>Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe</em>; <strong>ISRCTN81435672</strong> / <strong>NCT06384742</strong>) is an international Phase 2 Bayesian adaptive platform randomized clinical trial evaluating pharmacological therapies (initially simvastatin and baricitinib vs.&nbsp;usual care) in adults with Acute Respiratory Distress Syndrome (ARDS).</p>
-<p>PANTHER was built specifically to address <strong>heterogeneity of treatment effect (HTE)</strong>: retrospective analyses of landmark ARDS trials showed that biologically distinct <em>hyperinflammatory</em> and <em>hypoinflammatory</em> subphenotypes can respond in opposite directions to the same drug. PANTHER addresses this prospectively by stratifying patients at enrollment via point-of-care biomarker testing and running separate Bayesian analyses within each phenotype.</p>
+<h2 class="anchored" data-anchor-id="clinical-motivation-separating-panther-protocol-facts-from-modeling-choices">1.1 Clinical motivation: Separating PANTHER protocol facts from modeling choices</h2>
+<p>The <a href="https://panthertrial.org.uk/">PANTHER</a> trial (<em>Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe</em>; ISRCTN81435672 / NCT06384742) is an international Phase 2 Bayesian adaptive platform randomized clinical trial evaluating pharmacological therapies (initially simvastatin and baricitinib vs.&nbsp;usual care) in adults with Acute Respiratory Distress Syndrome (ARDS).</p>
+<p>PANTHER was built specifically to address heterogeneity of treatment effect (HTE). Retrospective analyses of landmark ARDS trials showed that biologically distinct <em>hyperinflammatory</em> and <em>hypoinflammatory</em> subphenotypes can respond in opposite directions to the same drug. PANTHER addresses this prospectively by stratifying patients at enrollment via point-of-care biomarker testing and running separate Bayesian analyses within each phenotype.</p>
 <p>Here we run the converse stress test:</p>
 <blockquote class="blockquote">
-<p><strong>What happens if a single-intervention trial with PANTHER’s ordinal endpoint and recruitment scale is run on an <em>all-comer</em> population (ignoring an unmeasured minority subpopulation) when the majority benefits as expected, while the minority experiences anywhere from zero effect to twice the expected effect in the <em>harmful</em> direction?</strong></p>
+<p>What happens if a single-intervention trial with PANTHER’s ordinal endpoint and recruitment scale is run on an <em>all-comer</em> population (ignoring an unmeasured minority subpopulation) when the majority benefits as expected, while the minority experiences anywhere from zero effect to twice the expected effect in the <em>harmful</em> direction?</p>
 </blockquote>
-<p>To maintain scientific precision, we explicitly distinguish <strong>published PANTHER protocol elements</strong> from <strong>our simplified modeling choices</strong>:</p>
+<p>To maintain scientific precision, we explicitly distinguish published PANTHER protocol elements from our simplified modeling choices:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -269,7 +272,7 @@ window.Quarto = {
 <tbody>
 <tr class="odd">
 <td><strong>Primary endpoint</strong></td>
-<td>28-day Organ Support-Free Days (OSFDs); <strong>in-hospital</strong> death = <code>-1</code>, survivors <code>0</code>–<code>28</code></td>
+<td>28-day Organ Support-Free Days (OSFDs); in-hospital death = <code>-1</code>, survivors <code>0</code>–<code>28</code></td>
 <td>7-band ordinal 28-day OSFD scale where lowest band = 28-day death (<code>-1</code>)</td>
 <td>Preserves composite mortality + recovery structure while ensuring well-populated categories at interim looks</td>
 </tr>
@@ -281,39 +284,39 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td><strong>Population &amp; arms</strong></td>
-<td>Multi-arm (simvastatin, baricitinib vs.&nbsp;usual care), <strong>prospectively stratified</strong> into hyper-/hypoinflammatory phenotypes with 1:1:1 randomization <em>within</em> each phenotype</td>
-<td><strong>One active intervention vs.&nbsp;usual care</strong>, <strong>pooled all-comers</strong> (subgroup hidden from Designs a–d)</td>
+<td>Multi-arm (simvastatin, baricitinib vs.&nbsp;usual care), prospectively stratified into hyper-/hypoinflammatory phenotypes with 1:1:1 randomization <em>within</em> each phenotype</td>
+<td>One active intervention vs.&nbsp;usual care, pooled all-comers (subgroup hidden from Designs a–d)</td>
 <td>Simplifies to one intervention as requested and isolates the unstratified all-comer failure mode</td>
 </tr>
 <tr class="even">
 <td><strong>Recruitment scale</strong></td>
 <td>1,563 registered across 3 arms (<span class="math inline">\(\approx 521\)</span>/arm); per-intervention caps of 504 (hypo) and 529 (hyper)</td>
-<td><strong><span class="math inline">\(N_{\max} = 1{,}040\)</span></strong> (expected 520/arm under 1:1 allocation; 4 equal blocks of 260)</td>
+<td><span class="math inline">\(N_{\max} = 1{,}040\)</span> (expected 520/arm under 1:1 allocation; 4 equal blocks of 260)</td>
 <td>Matches PANTHER’s per-arm scale (~520/arm) and aligns cleanly with 4 sequential interim reviews</td>
 </tr>
 <tr class="odd">
 <td><strong>Randomization</strong></td>
 <td>Fixed randomization within phenotypes (no RAR)</td>
-<td>Fixed 1:1 in Designs (a)–(b); <strong>Response-Adaptive Randomization (RAR)</strong> in Designs (c)–(d)</td>
+<td>Fixed 1:1 in Designs (a)–(b); Response-Adaptive Randomization (RAR) in Designs (c)–(d)</td>
 <td>Explicitly compares fixed vs.&nbsp;adaptive allocation as requested (not claiming PANTHER uses RAR)</td>
 </tr>
 <tr class="even">
 <td><strong>Interim looks &amp; triggers</strong></td>
 <td>First look at 240/phenotype, then 3- or 6-monthly; illustrative Phase 2 triggers <span class="math inline">\(\Pr(\text{OR}&gt;1.1)\ge 0.84\)</span> (efficacy), <span class="math inline">\(\Pr(\text{OR}&lt;1.075)\ge 0.78\)</span> (futility)</td>
-<td>4 complete blocks of 260 (no 28-day accrual lag); directional efficacy/harm rules + futility <span class="math inline">\(\Pr(\text{OR} &gt; 1.20) &lt; 0.05\)</span>, evaluated both <strong>uncalibrated</strong> and <strong>calibrated to 2.5% one-sided null error</strong></td>
+<td>4 complete blocks of 260 (no 28-day accrual lag); directional efficacy/harm rules + futility <span class="math inline">\(\Pr(\text{OR} &gt; 1.20) &lt; 0.05\)</span>, evaluated both uncalibrated and calibrated to 2.5% one-sided null error</td>
 <td>Enables apples-to-apples frequentist vs.&nbsp;Bayesian comparison at matched 2.5% one-sided error while also analyzing uncalibrated Bayesian monitoring</td>
 </tr>
 <tr class="odd">
 <td><strong>Majority effect &amp; baseline</strong></td>
 <td>Illustrative critical care platform OR targets (~1.35–1.50); phenotype-specific baseline severity</td>
-<td><strong><span class="math inline">\(\text{OR}_{\text{maj}} = 1.40\)</span></strong> (<span class="math inline">\(\beta_{\text{maj}} = \ln 1.40 \approx +0.3365\)</span>); shared 28.0% control mortality</td>
+<td><span class="math inline">\(\text{OR}_{\text{maj}} = 1.40\)</span> (<span class="math inline">\(\beta_{\text{maj}} = \ln 1.40 \approx +0.3365\)</span>); shared 28.0% control mortality</td>
 <td>Yields ~85% two-sided <span class="math inline">\(\alpha = 0.05\)</span> power at <span class="math inline">\(N = 1{,}040\)</span> in a homogeneous majority cohort</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="setup-calibrating-the-28-day-osfd-control-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="setup-calibrating-the-28-day-osfd-control-distribution">1.2 Setup &amp; Calibrating the 28-Day OSFD Control Distribution</h2>
+<section id="setup-and-calibrating-the-28-day-osfd-control-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="setup-and-calibrating-the-28-day-osfd-control-distribution">1.2 Setup and calibrating the 28-day OSFD control distribution</h2>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -323,10 +326,10 @@ window.Quarto = {
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"data"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>In ARDS usual-care cohorts (such as HARP-2 and REMAP-CAP), 28-day Organ Support-Free Days follow a characteristic <strong>bimodal ordinal distribution</strong>: a large point mass at death (<code>-1</code>, specified here as 28.0%), a secondary spike at <code>0 days</code> (9.0%) among survivors still requiring organ support at day 28, and a broad recovery distribution spanning 1–28 days. These baseline probabilities are <strong>modeling specifications chosen for this simulation</strong> rather than direct estimates from PANTHER patient records.</p>
-<section id="verifying-whiteheads-local-efficiency-30-levels-vs.-7-clinical-bands" class="level3">
-<h3 class="anchored" data-anchor-id="verifying-whiteheads-local-efficiency-30-levels-vs.-7-clinical-bands">Verifying Whitehead’s Local Efficiency: 30 Levels vs.&nbsp;7 Clinical Bands</h3>
-<p>Fitting a proportional odds model to all 30 individual days (<code>-1, 0, 1, ..., 28</code>) requires estimating 29 threshold intercepts, many of which are sparse at early interim looks (<span class="math inline">\(n = 260\)</span>). By Whitehead’s (1993) local proportional odds efficiency calculation, Fisher information for a common odds shift scales with <span class="math inline">\(1 - \sum_{k=1}^{K} p_k^3\)</span>. Below, we construct a 30-level reference distribution by distributing each band’s mass uniformly across its constituent days and compute the exact local information retained by our 7 clinical bands.</p>
+<p>In ARDS usual-care cohorts (such as <a href="https://www.nejm.org/doi/full/10.1056/NEJMoa1403285">HARP-2</a> and <a href="https://www.remapcap.org">REMAP-CAP</a>), 28-day Organ Support-Free Days (OSFD) follow a characteristic bimodal ordinal distribution: a large point mass at death (<code>-1</code>, specified here as 28.0%), a secondary spike at <code>0 days</code> (9.0%) among survivors still requiring organ support at day 28, and a broad recovery distribution spanning 1–28 days. These baseline probabilities are modeling specifications chosen for this simulation rather than direct estimates from PANTHER patient records.</p>
+<section id="verifying-whiteheads-local-efficiency-30-levels-vs-7-clinical-bands" class="level3">
+<h3 class="anchored" data-anchor-id="verifying-whiteheads-local-efficiency-30-levels-vs-7-clinical-bands">Verifying Whitehead’s local efficiency: 30 levels vs 7 clinical bands</h3>
+<p>Fitting a proportional odds model to all 30 individual days (<code>-1, 0, 1, ..., 28</code>) requires estimating 29 threshold intercepts, many of which are sparse at early interim looks (<span class="math inline">\(n = 260\)</span>). By <a href="https://onlinelibrary.wiley.com/doi/10.1002/sim.4780122404">Whitehead’s (1993) local proportional odds efficiency calculation</a>, Fisher information for a common odds shift scales with <span class="math inline">\(1 - \sum_{k=1}^{K} p_k^3\)</span>. Below, we construct a 30-level reference distribution by distributing each band’s mass uniformly across its constituent days and compute the exact local information retained by our 7 clinical bands.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -374,23 +377,23 @@ window.Quarto = {
 <span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
-<div id="ftocgkvmqo" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#ftocgkvmqo table {
+<div id="odqorsimsu" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#odqorsimsu table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#ftocgkvmqo thead, #ftocgkvmqo tbody, #ftocgkvmqo tfoot, #ftocgkvmqo tr, #ftocgkvmqo td, #ftocgkvmqo th {
+#odqorsimsu thead, #odqorsimsu tbody, #odqorsimsu tfoot, #odqorsimsu tr, #odqorsimsu td, #odqorsimsu th {
   border-style: none;
 }
 
-#ftocgkvmqo p {
+#odqorsimsu p {
   margin: 0;
   padding: 0;
 }
 
-#ftocgkvmqo .gt_table {
+#odqorsimsu .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -416,12 +419,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_caption {
+#odqorsimsu .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#ftocgkvmqo .gt_title {
+#odqorsimsu .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -433,7 +436,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#ftocgkvmqo .gt_subtitle {
+#odqorsimsu .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -445,7 +448,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#ftocgkvmqo .gt_heading {
+#odqorsimsu .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -457,13 +460,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_bottom_border {
+#odqorsimsu .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_col_headings {
+#odqorsimsu .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -478,7 +481,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_col_heading {
+#odqorsimsu .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -498,7 +501,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#ftocgkvmqo .gt_column_spanner_outer {
+#odqorsimsu .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -510,15 +513,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#ftocgkvmqo .gt_column_spanner_outer:first-child {
+#odqorsimsu .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#ftocgkvmqo .gt_column_spanner_outer:last-child {
+#odqorsimsu .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#ftocgkvmqo .gt_column_spanner {
+#odqorsimsu .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -530,11 +533,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#ftocgkvmqo .gt_spanner_row {
+#odqorsimsu .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#ftocgkvmqo .gt_group_heading {
+#odqorsimsu .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -560,7 +563,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#ftocgkvmqo .gt_empty_group_heading {
+#odqorsimsu .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -575,15 +578,15 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#ftocgkvmqo .gt_from_md > :first-child {
+#odqorsimsu .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#ftocgkvmqo .gt_from_md > :last-child {
+#odqorsimsu .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#ftocgkvmqo .gt_row {
+#odqorsimsu .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -602,7 +605,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#ftocgkvmqo .gt_stub {
+#odqorsimsu .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -615,7 +618,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#ftocgkvmqo .gt_stub_row_group {
+#odqorsimsu .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -629,15 +632,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#ftocgkvmqo .gt_row_group_first td {
+#odqorsimsu .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#ftocgkvmqo .gt_row_group_first th {
+#odqorsimsu .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#ftocgkvmqo .gt_summary_row {
+#odqorsimsu .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -647,16 +650,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#ftocgkvmqo .gt_first_summary_row {
+#odqorsimsu .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_first_summary_row.thick {
+#odqorsimsu .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#ftocgkvmqo .gt_last_summary_row {
+#odqorsimsu .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -666,7 +669,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_grand_summary_row {
+#odqorsimsu .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -676,7 +679,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#ftocgkvmqo .gt_first_grand_summary_row {
+#odqorsimsu .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -686,7 +689,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_last_grand_summary_row_top {
+#odqorsimsu .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -696,11 +699,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_striped {
+#odqorsimsu .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#ftocgkvmqo .gt_table_body {
+#odqorsimsu .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -709,7 +712,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_footnotes {
+#odqorsimsu .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -723,7 +726,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_footnote {
+#odqorsimsu .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -732,7 +735,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#ftocgkvmqo .gt_sourcenotes {
+#odqorsimsu .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -746,7 +749,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#ftocgkvmqo .gt_sourcenote {
+#odqorsimsu .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -754,72 +757,72 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#ftocgkvmqo .gt_left {
+#odqorsimsu .gt_left {
   text-align: left;
 }
 
-#ftocgkvmqo .gt_center {
+#odqorsimsu .gt_center {
   text-align: center;
 }
 
-#ftocgkvmqo .gt_right {
+#odqorsimsu .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#ftocgkvmqo .gt_font_normal {
+#odqorsimsu .gt_font_normal {
   font-weight: normal;
 }
 
-#ftocgkvmqo .gt_font_bold {
+#odqorsimsu .gt_font_bold {
   font-weight: bold;
 }
 
-#ftocgkvmqo .gt_font_italic {
+#odqorsimsu .gt_font_italic {
   font-style: italic;
 }
 
-#ftocgkvmqo .gt_super {
+#odqorsimsu .gt_super {
   font-size: 65%;
 }
 
-#ftocgkvmqo .gt_footnote_marks {
+#odqorsimsu .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#ftocgkvmqo .gt_asterisk {
+#odqorsimsu .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#ftocgkvmqo .gt_indent_1 {
+#odqorsimsu .gt_indent_1 {
   text-indent: 5px;
 }
 
-#ftocgkvmqo .gt_indent_2 {
+#odqorsimsu .gt_indent_2 {
   text-indent: 10px;
 }
 
-#ftocgkvmqo .gt_indent_3 {
+#odqorsimsu .gt_indent_3 {
   text-indent: 15px;
 }
 
-#ftocgkvmqo .gt_indent_4 {
+#odqorsimsu .gt_indent_4 {
   text-indent: 20px;
 }
 
-#ftocgkvmqo .gt_indent_5 {
+#odqorsimsu .gt_indent_5 {
   text-indent: 25px;
 }
 
-#ftocgkvmqo .katex-display {
+#odqorsimsu .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#ftocgkvmqo div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#odqorsimsu div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -863,17 +866,17 @@ window.Quarto = {
 </div>
 <p>Collapsing from 30 constructed levels to 7 clinical bands retains <strong>98.97%</strong> (nearly 99%) of the local Fisher information under a common proportional-odds shift. Note that this is a <em>local</em> asymptotic check; finite-sample operating characteristics and interval coverage under heterogeneous mixtures are explicitly verified in Chapters 2–6.</p>
 </section>
-<section id="proportional-odds-sign-convention-baseline-mortality-sensitivity" class="level3">
-<h3 class="anchored" data-anchor-id="proportional-odds-sign-convention-baseline-mortality-sensitivity">Proportional Odds Sign Convention &amp; Baseline Mortality Sensitivity</h3>
+<section id="proportional-odds-sign-convention-and-baseline-mortality-sensitivity" class="level3">
+<h3 class="anchored" data-anchor-id="proportional-odds-sign-convention-and-baseline-mortality-sensitivity">Proportional odds sign convention and baseline mortality sensitivity</h3>
 <p>Under the cumulative logistic parameterization shared identically by <code>MASS::polr()</code>, <code>brms::cumulative("logit")</code>, and our compiled C++ solver <code>R/ordinal.cpp</code>:</p>
 <p><span class="math display">\[\text{logit}\, P(Y \le k \mid \text{arm} = x) = \tau_k - \beta x, \qquad k \in \{1, \dots, 6\}\]</span></p>
 <ul>
-<li><strong><span class="math inline">\(\beta &gt; 0\)</span> (<span class="math inline">\(\text{OR} = e^\beta &gt; 1\)</span>)</strong> lowers <span class="math inline">\(P(Y \le k)\)</span> at every threshold <span class="math inline">\(k\)</span>, shifting patients rightward toward survival and more organ support-free days (<strong>benefit</strong>).</li>
-<li><strong><span class="math inline">\(\beta &lt; 0\)</span> (<span class="math inline">\(\text{OR} = e^\beta &lt; 1\)</span>)</strong> raises <span class="math inline">\(P(Y \le k)\)</span>, shifting patients leftward toward organ support and death (<strong>active harm</strong>).</li>
+<li><span class="math inline">\(\beta &gt; 0\)</span> (<span class="math inline">\(\text{OR} = e^\beta &gt; 1\)</span>) lowers <span class="math inline">\(P(Y \le k)\)</span> at every threshold <span class="math inline">\(k\)</span>, shifting patients rightward toward survival and more organ support-free days (benefit).</li>
+<li><span class="math inline">\(\beta &lt; 0\)</span> (<span class="math inline">\(\text{OR} = e^\beta &lt; 1\)</span>) raises <span class="math inline">\(P(Y \le k)\)</span>, shifting patients leftward toward organ support and death (active harm).</li>
 </ul>
 <p>Because proportional odds shifts are additive and symmetric on the log-odds scale, the majority and minority effects are parameterized cleanly as:</p>
 <p><span class="math display">\[\beta_{\text{maj}} = +\ln(1.40) \approx +0.3365, \qquad \beta_{\text{min}}(m) = -m \cdot \beta_{\text{maj}}, \quad m \in [0, 2]\]</span></p>
-<p>Before plotting the shift, notice an important sensitivity: because the proportional odds shift acts multiplicatively on the odds of death, the <strong>absolute mortality increase</strong> caused by a <span class="math inline">\(-2\times\)</span> shift (<span class="math inline">\(\text{OR}_{\text{min}} = 1.40^{-2} = 0.5102\)</span>) depends on baseline mortality:</p>
+<p>Before plotting the shift, notice an important sensitivity: because the proportional odds shift acts multiplicatively on the odds of death, the absolute mortality increase caused by a <span class="math inline">\(-2\times\)</span> shift (<span class="math inline">\(\text{OR}_{\text{min}} = 1.40^{-2} = 0.5102\)</span>) depends on baseline mortality:</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -907,23 +910,23 @@ window.Quarto = {
 <span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
-<div id="zvbhrjtjcr" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#zvbhrjtjcr table {
+<div id="yqekubsjct" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yqekubsjct table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#zvbhrjtjcr thead, #zvbhrjtjcr tbody, #zvbhrjtjcr tfoot, #zvbhrjtjcr tr, #zvbhrjtjcr td, #zvbhrjtjcr th {
+#yqekubsjct thead, #yqekubsjct tbody, #yqekubsjct tfoot, #yqekubsjct tr, #yqekubsjct td, #yqekubsjct th {
   border-style: none;
 }
 
-#zvbhrjtjcr p {
+#yqekubsjct p {
   margin: 0;
   padding: 0;
 }
 
-#zvbhrjtjcr .gt_table {
+#yqekubsjct .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -949,12 +952,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_caption {
+#yqekubsjct .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#zvbhrjtjcr .gt_title {
+#yqekubsjct .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -966,7 +969,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#zvbhrjtjcr .gt_subtitle {
+#yqekubsjct .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -978,7 +981,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#zvbhrjtjcr .gt_heading {
+#yqekubsjct .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -990,13 +993,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_bottom_border {
+#yqekubsjct .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_col_headings {
+#yqekubsjct .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1011,7 +1014,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_col_heading {
+#yqekubsjct .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1031,7 +1034,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#zvbhrjtjcr .gt_column_spanner_outer {
+#yqekubsjct .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1043,15 +1046,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#zvbhrjtjcr .gt_column_spanner_outer:first-child {
+#yqekubsjct .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#zvbhrjtjcr .gt_column_spanner_outer:last-child {
+#yqekubsjct .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#zvbhrjtjcr .gt_column_spanner {
+#yqekubsjct .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1063,11 +1066,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#zvbhrjtjcr .gt_spanner_row {
+#yqekubsjct .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#zvbhrjtjcr .gt_group_heading {
+#yqekubsjct .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1093,7 +1096,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#zvbhrjtjcr .gt_empty_group_heading {
+#yqekubsjct .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1108,15 +1111,15 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#zvbhrjtjcr .gt_from_md > :first-child {
+#yqekubsjct .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#zvbhrjtjcr .gt_from_md > :last-child {
+#yqekubsjct .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#zvbhrjtjcr .gt_row {
+#yqekubsjct .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1135,7 +1138,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#zvbhrjtjcr .gt_stub {
+#yqekubsjct .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1148,7 +1151,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#zvbhrjtjcr .gt_stub_row_group {
+#yqekubsjct .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1162,15 +1165,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#zvbhrjtjcr .gt_row_group_first td {
+#yqekubsjct .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#zvbhrjtjcr .gt_row_group_first th {
+#yqekubsjct .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#zvbhrjtjcr .gt_summary_row {
+#yqekubsjct .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1180,16 +1183,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#zvbhrjtjcr .gt_first_summary_row {
+#yqekubsjct .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_first_summary_row.thick {
+#yqekubsjct .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#zvbhrjtjcr .gt_last_summary_row {
+#yqekubsjct .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1199,7 +1202,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_grand_summary_row {
+#yqekubsjct .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1209,7 +1212,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#zvbhrjtjcr .gt_first_grand_summary_row {
+#yqekubsjct .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1219,7 +1222,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_last_grand_summary_row_top {
+#yqekubsjct .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1229,11 +1232,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_striped {
+#yqekubsjct .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#zvbhrjtjcr .gt_table_body {
+#yqekubsjct .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1242,7 +1245,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_footnotes {
+#yqekubsjct .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1256,7 +1259,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_footnote {
+#yqekubsjct .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1265,7 +1268,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#zvbhrjtjcr .gt_sourcenotes {
+#yqekubsjct .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1279,7 +1282,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#zvbhrjtjcr .gt_sourcenote {
+#yqekubsjct .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1287,72 +1290,72 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#zvbhrjtjcr .gt_left {
+#yqekubsjct .gt_left {
   text-align: left;
 }
 
-#zvbhrjtjcr .gt_center {
+#yqekubsjct .gt_center {
   text-align: center;
 }
 
-#zvbhrjtjcr .gt_right {
+#yqekubsjct .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#zvbhrjtjcr .gt_font_normal {
+#yqekubsjct .gt_font_normal {
   font-weight: normal;
 }
 
-#zvbhrjtjcr .gt_font_bold {
+#yqekubsjct .gt_font_bold {
   font-weight: bold;
 }
 
-#zvbhrjtjcr .gt_font_italic {
+#yqekubsjct .gt_font_italic {
   font-style: italic;
 }
 
-#zvbhrjtjcr .gt_super {
+#yqekubsjct .gt_super {
   font-size: 65%;
 }
 
-#zvbhrjtjcr .gt_footnote_marks {
+#yqekubsjct .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#zvbhrjtjcr .gt_asterisk {
+#yqekubsjct .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#zvbhrjtjcr .gt_indent_1 {
+#yqekubsjct .gt_indent_1 {
   text-indent: 5px;
 }
 
-#zvbhrjtjcr .gt_indent_2 {
+#yqekubsjct .gt_indent_2 {
   text-indent: 10px;
 }
 
-#zvbhrjtjcr .gt_indent_3 {
+#yqekubsjct .gt_indent_3 {
   text-indent: 15px;
 }
 
-#zvbhrjtjcr .gt_indent_4 {
+#yqekubsjct .gt_indent_4 {
   text-indent: 20px;
 }
 
-#zvbhrjtjcr .gt_indent_5 {
+#yqekubsjct .gt_indent_5 {
   text-indent: 25px;
 }
 
-#zvbhrjtjcr .katex-display {
+#yqekubsjct .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#zvbhrjtjcr div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yqekubsjct div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1405,7 +1408,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Now let’s visualize the 7-band OSFD shift as a <strong>Grotta bar chart</strong> (the standard critical-care ordinal outcome chart). Notice we pass <code>position = position_stack(reverse = TRUE)</code> so that <code>Death (-1)</code> anchors on the <strong>left</strong> edge (0% upward) and the text label sits strictly inside the dark-red death bar, computed directly from the same probabilities plotted in the bars.</p>
+<p>Now let’s visualize the 7-band OSFD shift as a Grotta bar chart (stacked proportional bar charts, the standard ordinal outcome chart in stroke and critical care research). Notice we pass <code>position = position_stack(reverse = TRUE)</code> so that <code>Death (-1)</code> anchors on the left edge (0% upward) and the text label sits strictly inside the dark-red death bar, computed directly from the same probabilities plotted in the bars.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1478,17 +1481,17 @@ window.Quarto = {
 </div>
 </section>
 </section>
-<section id="the-99-scenario-grid-exact-cancellation-contour-mortality-sign-reversal" class="level2">
-<h2 class="anchored" data-anchor-id="the-99-scenario-grid-exact-cancellation-contour-mortality-sign-reversal">1.3 The 99-Scenario Grid, Exact Cancellation Contour &amp; Mortality Sign Reversal</h2>
+<section id="the-99-scenario-grid-exact-cancellation-contour-and-mortality-sign-reversal" class="level2">
+<h2 class="anchored" data-anchor-id="the-99-scenario-grid-exact-cancellation-contour-and-mortality-sign-reversal">1.3 The 99-scenario grid, exact cancellation contour, and mortality sign reversal</h2>
 <p>We evaluate the full requested 2D domain across 99 scenarios:</p>
 <ul>
-<li><strong>Minority prevalence (<span class="math inline">\(p_{\text{min}}\)</span>):</strong> 11 values from <strong>1% to 49%</strong> (<code>0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49</code>).</li>
-<li><strong>Minority negative effect multiplier (<span class="math inline">\(m\)</span>):</strong> 9 values from <strong>0 to 2.0</strong> in steps of 0.25 (<code>0.00, 0.25, ..., 2.00</code>).</li>
+<li><strong>Minority prevalence (</strong><span class="math inline">\(p_{\text{min}}\)</span>): 11 values from 1% to 49% (<code>0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49</code>).</li>
+<li><strong>Minority negative effect multiplier (</strong><span class="math inline">\(m\)</span>): 9 values from 0 to 2.0 in steps of 0.25 (<code>0.00, 0.25, ..., 2.00</code>).</li>
 </ul>
-<section id="why-a-mixture-breaks-proportional-oddsand-can-reverse-mortality-vs.-osfd-sign" class="level3">
-<h3 class="anchored" data-anchor-id="why-a-mixture-breaks-proportional-oddsand-can-reverse-mortality-vs.-osfd-sign">Why a Mixture Breaks Proportional Odds—and Can Reverse Mortality vs.&nbsp;OSFD Sign!</h3>
-<p>Subgroup-specific proportional odds hold by construction, but <strong>mixing two opposing proportional odds shifts violates marginal proportional odds</strong>: the pooled odds ratio varies across cutpoints!</p>
-<p>For every <span class="math inline">\((p_{\text{min}}, m)\)</span> cell, <code>compute_population_truth()</code> computes the <strong>balanced population proportional-odds projection</strong> (<code>beta_all_proj</code>, <code>or_all_proj</code>)—the single log-OR minimizing KL divergence against the exact population mixture probabilities with equal arm weights (½ control, ½ treated). Rather than relying on the linear log-OR approximation <span class="math inline">\(p_{\text{min}} = 1 / (1 + m)\)</span>, we solve <strong>numerically via <code>uniroot()</code></strong> for the exact curve where <code>beta_all_proj == 0</code>.</p>
+<section id="why-a-mixture-breaks-proportional-odds-and-can-reverse-mortality-vs-osfd-sign" class="level3">
+<h3 class="anchored" data-anchor-id="why-a-mixture-breaks-proportional-odds-and-can-reverse-mortality-vs-osfd-sign">Why a mixture breaks proportional odds (and can reverse mortality vs OSFD sign)</h3>
+<p>Subgroup-specific proportional odds hold by construction, but mixing two opposing proportional odds shifts violates marginal proportional odds: the pooled odds ratio varies across cutpoints!</p>
+<p>For every <span class="math inline">\((p_{\text{min}}, m)\)</span> cell, <code>compute_population_truth()</code> computes the balanced population proportional-odds projection (<code>beta_all_proj</code>, <code>or_all_proj</code>), i.e.&nbsp;the single log-OR minimizing KL divergence against the exact population mixture probabilities with equal arm weights (½ control, ½ treated). Rather than relying on the linear log-OR approximation <span class="math inline">\(p_{\text{min}} = 1 / (1 + m)\)</span>, we solve numerically via <strong><code>uniroot()</code></strong> for the exact curve where <code>beta_all_proj == 0</code>.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1565,7 +1568,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Inspect the exact cutpoint-specific pooled odds ratios at <strong><span class="math inline">\(p_{\text{min}} = 30\%\)</span> and <span class="math inline">\(m = 2.0\)</span></strong> (<code>or_all_proj =</code> 1.0415):</p>
+<p>Inspect the exact cutpoint-specific pooled odds ratios at <span class="math inline">\(p_{\text{min}} = 30\%\)</span> and <span class="math inline">\(m = 2.0\)</span> (<code>or_all_proj =</code> 1.0415):</p>
 </div>
 </div>
 <div class="cell">
@@ -1593,23 +1596,23 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
 <span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
-<div id="pthbiumimm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#pthbiumimm table {
+<div id="sswlyxrwvq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#sswlyxrwvq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#pthbiumimm thead, #pthbiumimm tbody, #pthbiumimm tfoot, #pthbiumimm tr, #pthbiumimm td, #pthbiumimm th {
+#sswlyxrwvq thead, #sswlyxrwvq tbody, #sswlyxrwvq tfoot, #sswlyxrwvq tr, #sswlyxrwvq td, #sswlyxrwvq th {
   border-style: none;
 }
 
-#pthbiumimm p {
+#sswlyxrwvq p {
   margin: 0;
   padding: 0;
 }
 
-#pthbiumimm .gt_table {
+#sswlyxrwvq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1635,12 +1638,12 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-left-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_caption {
+#sswlyxrwvq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#pthbiumimm .gt_title {
+#sswlyxrwvq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1652,7 +1655,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-bottom-width: 0;
 }
 
-#pthbiumimm .gt_subtitle {
+#sswlyxrwvq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1664,7 +1667,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-top-width: 0;
 }
 
-#pthbiumimm .gt_heading {
+#sswlyxrwvq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1676,13 +1679,13 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-right-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_bottom_border {
+#sswlyxrwvq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_col_headings {
+#sswlyxrwvq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1697,7 +1700,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-right-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_col_heading {
+#sswlyxrwvq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1717,7 +1720,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   overflow-x: hidden;
 }
 
-#pthbiumimm .gt_column_spanner_outer {
+#sswlyxrwvq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1729,15 +1732,15 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   padding-right: 4px;
 }
 
-#pthbiumimm .gt_column_spanner_outer:first-child {
+#sswlyxrwvq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#pthbiumimm .gt_column_spanner_outer:last-child {
+#sswlyxrwvq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#pthbiumimm .gt_column_spanner {
+#sswlyxrwvq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1749,11 +1752,11 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   width: 100%;
 }
 
-#pthbiumimm .gt_spanner_row {
+#sswlyxrwvq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#pthbiumimm .gt_group_heading {
+#sswlyxrwvq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1779,7 +1782,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   text-align: left;
 }
 
-#pthbiumimm .gt_empty_group_heading {
+#sswlyxrwvq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1794,15 +1797,15 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   vertical-align: middle;
 }
 
-#pthbiumimm .gt_from_md > :first-child {
+#sswlyxrwvq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#pthbiumimm .gt_from_md > :last-child {
+#sswlyxrwvq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#pthbiumimm .gt_row {
+#sswlyxrwvq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1821,7 +1824,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   overflow-x: hidden;
 }
 
-#pthbiumimm .gt_stub {
+#sswlyxrwvq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1834,7 +1837,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   padding-right: 5px;
 }
 
-#pthbiumimm .gt_stub_row_group {
+#sswlyxrwvq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1848,15 +1851,15 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   vertical-align: top;
 }
 
-#pthbiumimm .gt_row_group_first td {
+#sswlyxrwvq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#pthbiumimm .gt_row_group_first th {
+#sswlyxrwvq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#pthbiumimm .gt_summary_row {
+#sswlyxrwvq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1866,16 +1869,16 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   padding-right: 5px;
 }
 
-#pthbiumimm .gt_first_summary_row {
+#sswlyxrwvq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_first_summary_row.thick {
+#sswlyxrwvq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#pthbiumimm .gt_last_summary_row {
+#sswlyxrwvq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1885,7 +1888,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-bottom-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_grand_summary_row {
+#sswlyxrwvq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1895,7 +1898,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   padding-right: 5px;
 }
 
-#pthbiumimm .gt_first_grand_summary_row {
+#sswlyxrwvq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1905,7 +1908,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-top-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_last_grand_summary_row_top {
+#sswlyxrwvq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1915,11 +1918,11 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-bottom-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_striped {
+#sswlyxrwvq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#pthbiumimm .gt_table_body {
+#sswlyxrwvq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1928,7 +1931,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-bottom-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_footnotes {
+#sswlyxrwvq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1942,7 +1945,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-right-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_footnote {
+#sswlyxrwvq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1951,7 +1954,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   padding-right: 5px;
 }
 
-#pthbiumimm .gt_sourcenotes {
+#sswlyxrwvq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1965,7 +1968,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   border-right-color: #D3D3D3;
 }
 
-#pthbiumimm .gt_sourcenote {
+#sswlyxrwvq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1973,72 +1976,72 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
   padding-right: 5px;
 }
 
-#pthbiumimm .gt_left {
+#sswlyxrwvq .gt_left {
   text-align: left;
 }
 
-#pthbiumimm .gt_center {
+#sswlyxrwvq .gt_center {
   text-align: center;
 }
 
-#pthbiumimm .gt_right {
+#sswlyxrwvq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#pthbiumimm .gt_font_normal {
+#sswlyxrwvq .gt_font_normal {
   font-weight: normal;
 }
 
-#pthbiumimm .gt_font_bold {
+#sswlyxrwvq .gt_font_bold {
   font-weight: bold;
 }
 
-#pthbiumimm .gt_font_italic {
+#sswlyxrwvq .gt_font_italic {
   font-style: italic;
 }
 
-#pthbiumimm .gt_super {
+#sswlyxrwvq .gt_super {
   font-size: 65%;
 }
 
-#pthbiumimm .gt_footnote_marks {
+#sswlyxrwvq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#pthbiumimm .gt_asterisk {
+#sswlyxrwvq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#pthbiumimm .gt_indent_1 {
+#sswlyxrwvq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#pthbiumimm .gt_indent_2 {
+#sswlyxrwvq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#pthbiumimm .gt_indent_3 {
+#sswlyxrwvq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#pthbiumimm .gt_indent_4 {
+#sswlyxrwvq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#pthbiumimm .gt_indent_5 {
+#sswlyxrwvq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#pthbiumimm .katex-display {
+#sswlyxrwvq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#pthbiumimm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#sswlyxrwvq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2101,7 +2104,7 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
 </div>
 </div>
 </div>
-<p>Look closely at that table: at <strong>30% minority and <span class="math inline">\(-2\times\)</span> harm</strong>, the pooled proportional-odds projection is <strong>1.0415</strong> (technically favorable on the composite OSFD scale because survivor recovery improves at upper cutpoints), <strong>even though overall 28-day mortality across the entire trial population actually worsens from 28.00% to 28.19%</strong>! Equating a green “OR &gt; 1” region with improved population survival would therefore be clinically misleading.</p>
+<p>Look closely at that table: at 30% minority and <span class="math inline">\(-2\times\)</span> harm, the pooled proportional-odds projection is 1.0415 (technically favorable on the composite OSFD scale because survivor recovery improves at upper cutpoints), even though overall 28-day mortality across the entire trial population actually worsens from 28.00% to 28.19%! Equating a green “OR &gt; 1” region with improved population survival would therefore be clinically misleading.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -2162,21 +2165,21 @@ Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher A
 <p>Across <strong>88 of our 99 sampled grid cells</strong>, the balanced pooled ordinal OR remains strictly above <code>1.00</code>, even when treated minority patients face up to <strong>+152.5 excess deaths per 1,000</strong> (+15.3 pp).</p>
 </section>
 </section>
-<section id="decision-taxonomy-harm-metrics-explicit-denominators" class="level2">
-<h2 class="anchored" data-anchor-id="decision-taxonomy-harm-metrics-explicit-denominators">1.4 Decision Taxonomy, Harm Metrics &amp; Explicit Denominators</h2>
+<section id="decision-taxonomy-harm-metrics-and-explicit-denominators" class="level2">
+<h2 class="anchored" data-anchor-id="decision-taxonomy-harm-metrics-and-explicit-denominators">1.4 Decision taxonomy, harm metrics, and explicit denominators</h2>
 <p>To avoid conflating statistical estimation with clinical policy, we standardize all terminology and denominators across Chapters 2–6:</p>
 <ol type="1">
-<li><strong>Three-Way All-Comer Trial Decisions:</strong>
+<li><strong>Three-way all-comer trial decisions:</strong>
 <ul>
 <li><strong>Positive:</strong> Trial crosses its superiority threshold (<span class="math inline">\(\text{OR} &gt; 1\)</span>).</li>
 <li><strong>Negative:</strong> Trial crosses its harm threshold (<span class="math inline">\(\text{OR} &lt; 1\)</span>).</li>
-<li><strong>Indeterminate:</strong> Neither directional boundary is crossed. Importantly, <code>"Indeterminate"</code> is <strong>not</strong> equivalence—in Design (d) we explicitly separate <em>Early Futility</em> stops (<span class="math inline">\(\Pr(\text{OR} &gt; 1.20) &lt; 0.05\)</span>) from <em>Inconclusive Final</em> analyses.</li>
+<li><strong>Indeterminate:</strong> Neither directional boundary is crossed. Importantly, <code>"Indeterminate"</code> is not equivalence - in Design (d) we explicitly separate <em>Early Futility</em> stops (<span class="math inline">\(\Pr(\text{OR} &gt; 1.20) &lt; 0.05\)</span>) from <em>Inconclusive Final</em> analyses.</li>
 </ul></li>
-<li><strong>Probability of a Positive Pooled Decision When the Minority Is Harmed (Decision Frequency):</strong>
+<li><strong>Probability of a positive pooled decision when the minority is harmed:</strong>
 <ul>
 <li>For cells with <span class="math inline">\(m &gt; 0\)</span>, this equals <span class="math inline">\(P(\text{Trial declares Positive})\)</span>. When <span class="math inline">\(m = 0\)</span> (neutral in the minority), a positive decision causes zero excess minority harm by construction. Note that a positive pooled decision can be <em>statistically accurate</em> for the pooled estimand (<code>or_all_proj &gt; 1</code>) while being <em>clinically unsafe</em> as an undifferentiated treatment policy for the minority!</li>
 </ul></li>
-<li><strong>Policy-Conditional Post-Trial Mortality Projections (Three Distinct Denominators):</strong><br>
+<li><strong>Policy-conditional post-trial mortality projections (i.e.&nbsp;three different denominators):</strong><br>
 Assuming an illustrative universal-adoption policy (all eligible patients receive the drug if the trial declares Positive; usual care otherwise; future risks match the trial):
 <ul>
 <li><strong>Per 1,000 future minority candidates</strong> (unconditional over trial realizations): <span class="math inline">\(1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)\)</span>.</li>
@@ -2184,24 +2187,24 @@ Assuming an illustrative universal-adoption policy (all eligible patients receiv
 <li><strong>Per 1,000 future all-comers (minority contribution):</strong> <span class="math inline">\(1{,}000 \times p_{\text{min}} \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)\)</span>.</li>
 <li><strong>Net all-comer deaths per 1,000 future patients</strong> (combining majority survival benefit and minority harm): <span class="math inline">\(1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{all}}(p_{\text{min}}, m)\)</span> (negative = net lives saved overall, which can still coexist with substantial preventable minority deaths!).</li>
 </ul></li>
-<li><strong>In-Trial Minority Exposure:</strong><br>
+<li><strong>In-trial minority exposure:</strong><br>
 Mean number of enrolled minority trial participants assigned to the active arm (<code>mean_n_min_trt</code>), and expected in-trial excess minority deaths relative to usual care (<code>mean_n_min_trt * delta_mort_min</code>). Note that shorter trials (early stopping) mechanically enroll fewer participants; comparing total lives saved across designs would additionally require a common calendar horizon and post-stop treatment policy.</li>
 </ol>
 </section>
 <section id="generating-the-1000-replicate-common-random-number-crn-pool" class="level2">
-<h2 class="anchored" data-anchor-id="generating-the-1000-replicate-common-random-number-crn-pool">1.5 Generating the 1,000-Replicate Common Random Number (CRN) Pool</h2>
-<p>We generate <strong><span class="math inline">\(R = 1{,}000\)</span> independent trial replicates</strong> of size <span class="math inline">\(N_{\max} = 1{,}040\)</span> (4× larger than v1, cutting single-cell Monte Carlo SE in half to at most <span class="math inline">\(\pm 1.58\)</span> percentage points at <span class="math inline">\(p = 0.50\)</span>). Each patient <span class="math inline">\((i, r)\)</span> receives three independent <span class="math inline">\(\text{Uniform}(0, 1)\)</span> latent variates:</p>
+<h2 class="anchored" data-anchor-id="generating-the-1000-replicate-common-random-number-crn-pool">1.5 Generating the 1,000-replicate Common Random Number (CRN) pool</h2>
+<p>We generate <span class="math inline">\(R = 1{,}000\)</span> independent trial replicates of size <span class="math inline">\(N_{\max} = 1{,}040\)</span> (keeping single-cell Monte Carlo SE to at most <span class="math inline">\(\pm 1.58\)</span> percentage points at <span class="math inline">\(p = 0.50\)</span>). Each patient <span class="math inline">\((i, r)\)</span> receives three independent <span class="math inline">\(\text{Uniform}(0, 1)\)</span> latent variates:</p>
 <ul>
 <li><code>u_sub</code>: subgroup membership (<code>u_sub &lt; p_min</code>), providing monotone coupling across prevalences.</li>
 <li><code>u_out</code>: rank-coupled potential outcomes via inverse-CDF mapping (<code>Y(0)</code> and <code>Y(1)</code>).</li>
 <li><code>u_arm</code>: treatment assignment (<code>u_arm &lt; pi_k</code>), identical across fixed designs (a)–(b) (<span class="math inline">\(\pi = 0.50\)</span>) and smoothly coupled under RAR in designs (c)–(d).</li>
 </ul>
-<p>Because all 99 scenarios reuse the same 1,000 patient-sequence matrices, <strong>within-scenario contrasts across Designs (a)–(d) enjoy dramatic variance reduction</strong>, while adjacent cells in the heatmap are positively correlated (which we note whenever summarizing across cells).</p>
+<p>Because all 99 scenarios reuse the same 1,000 patient-sequence matrices, within-scenario contrasts across Designs (a)–(d) enjoy dramatic variance reduction, while adjacent cells in the heatmap are positively correlated (which we note whenever summarizing across cells).</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
 <div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>config <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">study_name          =</span> <span class="st">"PANTHER-Anchored Simplified Single-Intervention Trial (v2)"</span>,</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">study_name          =</span> <span class="st">"PANTHER-Anchored Simplified Single-Intervention Trial"</span>,</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">n_total             =</span> <span class="dv">1040</span>L,</span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">block_sizes         =</span> <span class="fu">c</span>(<span class="dv">260</span>L, <span class="dv">260</span>L, <span class="dv">260</span>L, <span class="dv">260</span>L),</span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">interim_n           =</span> <span class="fu">c</span>(<span class="dv">260</span>L, <span class="dv">520</span>L, <span class="dv">780</span>L, <span class="dv">1040</span>L),</span>
@@ -2268,7 +2271,7 @@ Mean number of enrolled minority trial participants assigned to the active arm (
 <pre><code>Simulation scale: 99 scenarios x 1,000 replicates = 99,000 simulated trials per design.</code></pre>
 </div>
 </div>
-<p>Next, <strong><a href="./02-design-a-frequentist.html">Chapter 2</a></strong> loads <code>data/01_config.rds</code> and <code>data/01_crn_pool.rds</code> to simulate <strong>Design (a): the standard fixed-sample frequentist proportional odds trial</strong>.</p>
+<p>Next, <a href="./02-design-a-frequentist.html"><strong>Chapter 2</strong></a> loads <code>data/01_config.rds</code> and <code>data/01_crn_pool.rds</code> to simulate Design (a): the standard fixed-sample frequentist proportional odds trial.</p>
 
 
 <!-- -->
@@ -2745,282 +2748,282 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb15" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "1. PANTHER Study Anchoring, Data-Generating Process &amp; Scenario Grid"</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Translating the PANTHER ARDS Platform Trial into a Controlled 99-Scenario Simulation Experiment"</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "1. PANTHER study anchoring, data-generating process, and scenario grid"</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Translating the PANTHER ARDS platform trial into a controlled 99-scenario simulation experiment"</span></span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>::: {.pipeline-box}</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>**Pipeline Role:** *Entry point (Chapter 1 of 6)*  </span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>**Inputs:** Published PANTHER protocol and design materials (ISRCTN81435672 / NCT06384742; NIHR design report; August 2025 SIV slides)  </span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>**Outputs:**  </span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/01_config.rds`</span> — Master study parameters, 7-band &amp; 30-level baseline OSFDs, 99-cell $(p_{\text{min}}, m)$ population truths, exact numerical cancellation contour, and random seeds  </span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/01_crn_pool.rds`</span> — Common Random Number (CRN) patient cohort pool ($R = 1{,}000$ replicates $\times N = 1{,}040$ patients) shared identically across Designs (a)–(d)</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.1 Clinical Motivation: Separating PANTHER Protocol Facts from Modeling Choices</span></span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>The **PANTHER** trial (*Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe*; **ISRCTN81435672** / **NCT06384742**) is an international Phase 2 Bayesian adaptive platform randomized clinical trial evaluating pharmacological therapies (initially simvastatin and baricitinib vs. usual care) in adults with Acute Respiratory Distress Syndrome (ARDS).</span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a>PANTHER was built specifically to address **heterogeneity of treatment effect (HTE)**: retrospective analyses of landmark ARDS trials showed that biologically distinct *hyperinflammatory* and *hypoinflammatory* subphenotypes can respond in opposite directions to the same drug. PANTHER addresses this prospectively by stratifying patients at enrollment via point-of-care biomarker testing and running separate Bayesian analyses within each phenotype.</span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>Here we run the converse stress test:</span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; **What happens if a single-intervention trial with PANTHER's ordinal endpoint and recruitment scale is run on an *all-comer* population (ignoring an unmeasured minority subpopulation) when the majority benefits as expected, while the minority experiences anywhere from zero effect to twice the expected effect in the *harmful* direction?**</span></span>
-<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a>To maintain scientific precision, we explicitly distinguish **published PANTHER protocol elements** from **our simplified modeling choices**:</span>
-<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>| Feature | Published PANTHER Trial (ISRCTN81435672 / Aug 2025 SIV / NIHR) | Simplified Model in This Series | Why We Made This Modeling Choice |</span>
-<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>|---|---|---|---|</span>
-<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>| **Primary endpoint** | 28-day Organ Support-Free Days (OSFDs); **in-hospital** death = <span class="in">`-1`</span>, survivors <span class="in">`0`</span>–<span class="in">`28`</span> | 7-band ordinal 28-day OSFD scale where lowest band = 28-day death (<span class="in">`-1`</span>) | Preserves composite mortality + recovery structure while ensuring well-populated categories at interim looks |</span>
-<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>| **Statistical model** | Bayesian cumulative logistic (proportional odds) model | Proportional odds model (<span class="in">`MASS::polr`</span>, <span class="in">`brms::cumulative("logit")`</span>, checked C++ Newton solver) | Exact same model family ($\text{OR} &gt; 1$ = better outcomes) |</span>
-<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>| **Population &amp; arms** | Multi-arm (simvastatin, baricitinib vs. usual care), **prospectively stratified** into hyper-/hypoinflammatory phenotypes with 1:1:1 randomization *within* each phenotype | **One active intervention vs. usual care**, **pooled all-comers** (subgroup hidden from Designs a–d) | Simplifies to one intervention as requested and isolates the unstratified all-comer failure mode |</span>
-<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>| **Recruitment scale** | 1,563 registered across 3 arms ($\approx 521$/arm); per-intervention caps of 504 (hypo) and 529 (hyper) | **$N_{\max} = 1{,}040$** (expected 520/arm under 1:1 allocation; 4 equal blocks of 260) | Matches PANTHER's per-arm scale (~520/arm) and aligns cleanly with 4 sequential interim reviews |</span>
-<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>| **Randomization** | Fixed randomization within phenotypes (no RAR) | Fixed 1:1 in Designs (a)–(b); **Response-Adaptive Randomization (RAR)** in Designs (c)–(d) | Explicitly compares fixed vs. adaptive allocation as requested (not claiming PANTHER uses RAR) |</span>
-<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>| **Interim looks &amp; triggers** | First look at 240/phenotype, then 3- or 6-monthly; illustrative Phase 2 triggers $\Pr(\text{OR}&gt;1.1)\ge 0.84$ (efficacy), $\Pr(\text{OR}&lt;1.075)\ge 0.78$ (futility) | 4 complete blocks of 260 (no 28-day accrual lag); directional efficacy/harm rules + futility $\Pr(\text{OR} &gt; 1.20) &lt; 0.05$, evaluated both **uncalibrated** and **calibrated to 2.5% one-sided null error** | Enables apples-to-apples frequentist vs. Bayesian comparison at matched 2.5% one-sided error while also analyzing uncalibrated Bayesian monitoring |</span>
-<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>| **Majority effect &amp; baseline** | Illustrative critical care platform OR targets (~1.35–1.50); phenotype-specific baseline severity | **$\text{OR}_{\text{maj}} = 1.40$** ($\beta_{\text{maj}} = \ln 1.40 \approx +0.3365$); shared 28.0% control mortality | Yields ~85% two-sided $\alpha = 0.05$ power at $N = 1{,}040$ in a homogeneous majority cohort |</span>
-<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.2 Setup &amp; Calibrating the 28-Day OSFD Control Distribution</span></span>
-<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
-<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a><span class="in">source("R/panther_helpers.R")</span></span>
-<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a><span class="in">library(gt)</span></span>
-<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a><span class="in">dir.create("data", showWarnings = FALSE, recursive = TRUE)</span></span>
-<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a>In ARDS usual-care cohorts (such as HARP-2 and REMAP-CAP), 28-day Organ Support-Free Days follow a characteristic **bimodal ordinal distribution**: a large point mass at death (`-1`, specified here as 28.0%), a secondary spike at `0 days` (9.0%) among survivors still requiring organ support at day 28, and a broad recovery distribution spanning 1–28 days. These baseline probabilities are **modeling specifications chosen for this simulation** rather than direct estimates from PANTHER patient records.</span>
-<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a><span class="fu">### Verifying Whitehead's Local Efficiency: 30 Levels vs. 7 Clinical Bands</span></span>
-<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a>Fitting a proportional odds model to all 30 individual days (<span class="in">`-1, 0, 1, ..., 28`</span>) requires estimating 29 threshold intercepts, many of which are sparse at early interim looks ($n = 260$). By Whitehead's (1993) local proportional odds efficiency calculation, Fisher information for a common odds shift scales with $1 - \sum_{k=1}^{K} p_k^3$. Below, we construct a 30-level reference distribution by distributing each band's mass uniformly across its constituent days and compute the exact local information retained by our 7 clinical bands.</span>
-<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a><span class="in">```{r calibrate-osfd}</span></span>
-<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a><span class="in">band_labels &lt;- c(</span></span>
-<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a><span class="in">  "Death (-1)",</span></span>
-<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a><span class="in">  "0 days",</span></span>
-<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a><span class="in">  "1-7 days",</span></span>
-<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a><span class="in">  "8-14 days",</span></span>
-<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a><span class="in">  "15-20 days",</span></span>
-<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a><span class="in">  "21-24 days",</span></span>
-<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a><span class="in">  "25-28 days"</span></span>
-<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a><span class="in">p_ctrl_7 &lt;- c(0.28, 0.09, 0.10, 0.13, 0.15, 0.13, 0.12)</span></span>
-<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a><span class="in">names(p_ctrl_7) &lt;- band_labels</span></span>
-<span id="cb15-63"><a href="#cb15-63" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a><span class="in"># Constructed 30-level reference distribution (uniform mass within each multi-day band)</span></span>
-<span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a><span class="in">p_ctrl_30 &lt;- c(</span></span>
-<span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a><span class="in">  0.28,</span></span>
-<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a><span class="in">  0.09,</span></span>
-<span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.10 / 7, 7),</span></span>
-<span id="cb15-69"><a href="#cb15-69" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.13 / 7, 7),</span></span>
-<span id="cb15-70"><a href="#cb15-70" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.15 / 6, 6),</span></span>
-<span id="cb15-71"><a href="#cb15-71" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.13 / 4, 4),</span></span>
-<span id="cb15-72"><a href="#cb15-72" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.12 / 4, 4)</span></span>
-<span id="cb15-73"><a href="#cb15-73" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb15-74"><a href="#cb15-74" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(abs(sum(p_ctrl_7) - 1) &lt; 1e-12, abs(sum(p_ctrl_30) - 1) &lt; 1e-12)</span></span>
-<span id="cb15-75"><a href="#cb15-75" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-76"><a href="#cb15-76" aria-hidden="true" tabindex="-1"></a><span class="in">info_30 &lt;- 1 - sum(p_ctrl_30^3)</span></span>
-<span id="cb15-77"><a href="#cb15-77" aria-hidden="true" tabindex="-1"></a><span class="in">info_7  &lt;- 1 - sum(p_ctrl_7^3)</span></span>
-<span id="cb15-78"><a href="#cb15-78" aria-hidden="true" tabindex="-1"></a><span class="in">rel_eff &lt;- info_7 / info_30</span></span>
-<span id="cb15-79"><a href="#cb15-79" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-80"><a href="#cb15-80" aria-hidden="true" tabindex="-1"></a><span class="in">tibble(</span></span>
-<span id="cb15-81"><a href="#cb15-81" aria-hidden="true" tabindex="-1"></a><span class="in">  Representation = c("Constructed 30-level OSFD (-1 to 28)", "7 Clinical OSFD Bands"),</span></span>
-<span id="cb15-82"><a href="#cb15-82" aria-hidden="true" tabindex="-1"></a><span class="in">  `Ordinal Categories (K)` = c(30L, 7L),</span></span>
-<span id="cb15-83"><a href="#cb15-83" aria-hidden="true" tabindex="-1"></a><span class="in">  `Threshold Parameters (K - 1)` = c(29L, 6L),</span></span>
-<span id="cb15-84"><a href="#cb15-84" aria-hidden="true" tabindex="-1"></a><span class="in">  `Whitehead Local Info (1 - sum p^3)` = c(info_30, info_7),</span></span>
-<span id="cb15-85"><a href="#cb15-85" aria-hidden="true" tabindex="-1"></a><span class="in">  `Relative Local Efficiency` = c(1.0, rel_eff)</span></span>
-<span id="cb15-86"><a href="#cb15-86" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
-<span id="cb15-87"><a href="#cb15-87" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
-<span id="cb15-88"><a href="#cb15-88" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = `Whitehead Local Info (1 - sum p^3)`, decimals = 4) |&gt;</span></span>
-<span id="cb15-89"><a href="#cb15-89" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_percent(columns = `Relative Local Efficiency`, decimals = 2) |&gt;</span></span>
-<span id="cb15-90"><a href="#cb15-90" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
-<span id="cb15-91"><a href="#cb15-91" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Local Proportional Odds Efficiency: 30 Levels vs. 7 Clinical Bands",</span></span>
-<span id="cb15-92"><a href="#cb15-92" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = sprintf("Retains %.2f%% (~99%%) of local Fisher information under a common shift while cutting thresholds from 29 to 6", 100 * rel_eff)</span></span>
-<span id="cb15-93"><a href="#cb15-93" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb15-94"><a href="#cb15-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb15-95"><a href="#cb15-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-96"><a href="#cb15-96" aria-hidden="true" tabindex="-1"></a>Collapsing from 30 constructed levels to 7 clinical bands retains **`r percent(rel_eff, accuracy = 0.01)`** (nearly 99%) of the local Fisher information under a common proportional-odds shift. Note that this is a *local* asymptotic check; finite-sample operating characteristics and interval coverage under heterogeneous mixtures are explicitly verified in Chapters 2–6.</span>
-<span id="cb15-97"><a href="#cb15-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-98"><a href="#cb15-98" aria-hidden="true" tabindex="-1"></a><span class="fu">### Proportional Odds Sign Convention &amp; Baseline Mortality Sensitivity</span></span>
-<span id="cb15-99"><a href="#cb15-99" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-100"><a href="#cb15-100" aria-hidden="true" tabindex="-1"></a>Under the cumulative logistic parameterization shared identically by <span class="in">`MASS::polr()`</span>, <span class="in">`brms::cumulative("logit")`</span>, and our compiled C++ solver <span class="in">`R/ordinal.cpp`</span>:</span>
-<span id="cb15-101"><a href="#cb15-101" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-102"><a href="#cb15-102" aria-hidden="true" tabindex="-1"></a>$$\text{logit}\, P(Y \le k \mid \text{arm} = x) = \tau_k - \beta x, \qquad k \in <span class="sc">\{</span>1, \dots, 6<span class="sc">\}</span>$$</span>
-<span id="cb15-103"><a href="#cb15-103" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-104"><a href="#cb15-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$\beta &gt; 0$ ($\text{OR} = e^\beta &gt; 1$)** lowers $P(Y \le k)$ at every threshold $k$, shifting patients rightward toward survival and more organ support-free days (**benefit**).</span>
-<span id="cb15-105"><a href="#cb15-105" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**$\beta &lt; 0$ ($\text{OR} = e^\beta &lt; 1$)** raises $P(Y \le k)$, shifting patients leftward toward organ support and death (**active harm**).</span>
-<span id="cb15-106"><a href="#cb15-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-107"><a href="#cb15-107" aria-hidden="true" tabindex="-1"></a>Because proportional odds shifts are additive and symmetric on the log-odds scale, the majority and minority effects are parameterized cleanly as:</span>
-<span id="cb15-108"><a href="#cb15-108" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-109"><a href="#cb15-109" aria-hidden="true" tabindex="-1"></a>$$\beta_{\text{maj}} = +\ln(1.40) \approx +0.3365, \qquad \beta_{\text{min}}(m) = -m \cdot \beta_{\text{maj}}, \quad m \in <span class="co">[</span><span class="ot">0, 2</span><span class="co">]</span>$$</span>
-<span id="cb15-110"><a href="#cb15-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-111"><a href="#cb15-111" aria-hidden="true" tabindex="-1"></a>Before plotting the shift, notice an important sensitivity: because the proportional odds shift acts multiplicatively on the odds of death, the **absolute mortality increase** caused by a $-2\times$ shift ($\text{OR}_{\text{min}} = 1.40^{-2} = 0.5102$) depends on baseline mortality:</span>
-<span id="cb15-112"><a href="#cb15-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-113"><a href="#cb15-113" aria-hidden="true" tabindex="-1"></a><span class="in">```{r mortality-sensitivity}</span></span>
-<span id="cb15-114"><a href="#cb15-114" aria-hidden="true" tabindex="-1"></a><span class="in">tau_ctrl &lt;- qlogis(cumsum(p_ctrl_7)[-length(p_ctrl_7)])</span></span>
-<span id="cb15-115"><a href="#cb15-115" aria-hidden="true" tabindex="-1"></a><span class="in">beta_maj &lt;- log(1.40)</span></span>
-<span id="cb15-116"><a href="#cb15-116" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-117"><a href="#cb15-117" aria-hidden="true" tabindex="-1"></a><span class="in">sens_mort &lt;- tibble(baseline_mort = c(0.20, 0.28, 0.40)) |&gt;</span></span>
-<span id="cb15-118"><a href="#cb15-118" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
-<span id="cb15-119"><a href="#cb15-119" aria-hidden="true" tabindex="-1"></a><span class="in">    maj_trt_mort  = plogis(qlogis(baseline_mort) - beta_maj),</span></span>
-<span id="cb15-120"><a href="#cb15-120" aria-hidden="true" tabindex="-1"></a><span class="in">    min_1x_mort   = plogis(qlogis(baseline_mort) + beta_maj),</span></span>
-<span id="cb15-121"><a href="#cb15-121" aria-hidden="true" tabindex="-1"></a><span class="in">    min_2x_mort   = plogis(qlogis(baseline_mort) + 2 * beta_maj),</span></span>
-<span id="cb15-122"><a href="#cb15-122" aria-hidden="true" tabindex="-1"></a><span class="in">    delta_maj_pp  = 100 * (maj_trt_mort - baseline_mort),</span></span>
-<span id="cb15-123"><a href="#cb15-123" aria-hidden="true" tabindex="-1"></a><span class="in">    delta_2x_pp   = 100 * (min_2x_mort  - baseline_mort)</span></span>
-<span id="cb15-124"><a href="#cb15-124" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-126"><a href="#cb15-126" aria-hidden="true" tabindex="-1"></a><span class="in">sens_mort |&gt;</span></span>
-<span id="cb15-127"><a href="#cb15-127" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
-<span id="cb15-128"><a href="#cb15-128" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_percent(columns = c(baseline_mort, maj_trt_mort, min_1x_mort, min_2x_mort), decimals = 1) |&gt;</span></span>
-<span id="cb15-129"><a href="#cb15-129" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(delta_maj_pp, delta_2x_pp), decimals = 1, force_sign = TRUE) |&gt;</span></span>
-<span id="cb15-130"><a href="#cb15-130" aria-hidden="true" tabindex="-1"></a><span class="in">  cols_label(</span></span>
-<span id="cb15-131"><a href="#cb15-131" aria-hidden="true" tabindex="-1"></a><span class="in">    baseline_mort = "Baseline Mortality",</span></span>
-<span id="cb15-132"><a href="#cb15-132" aria-hidden="true" tabindex="-1"></a><span class="in">    maj_trt_mort  = "Majority (+1x, OR=1.40)",</span></span>
-<span id="cb15-133"><a href="#cb15-133" aria-hidden="true" tabindex="-1"></a><span class="in">    min_1x_mort   = "Minority (-1x, OR=0.71)",</span></span>
-<span id="cb15-134"><a href="#cb15-134" aria-hidden="true" tabindex="-1"></a><span class="in">    min_2x_mort   = "Minority (-2x, OR=0.51)",</span></span>
-<span id="cb15-135"><a href="#cb15-135" aria-hidden="true" tabindex="-1"></a><span class="in">    delta_maj_pp  = "Majority Shift (pp)",</span></span>
-<span id="cb15-136"><a href="#cb15-136" aria-hidden="true" tabindex="-1"></a><span class="in">    delta_2x_pp   = "Minority -2x Shift (pp)"</span></span>
-<span id="cb15-137"><a href="#cb15-137" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb15-138"><a href="#cb15-138" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
-<span id="cb15-139"><a href="#cb15-139" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Sensitivity of Absolute Mortality Shift to Assumed Baseline Risk",</span></span>
-<span id="cb15-140"><a href="#cb15-140" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Our simulation uses 28.0% common baseline mortality; subgroup baseline differences would shift absolute death counts"</span></span>
-<span id="cb15-141"><a href="#cb15-141" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb15-142"><a href="#cb15-142" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb15-143"><a href="#cb15-143" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-144"><a href="#cb15-144" aria-hidden="true" tabindex="-1"></a>Now let's visualize the 7-band OSFD shift as a **Grotta bar chart** (the standard critical-care ordinal outcome chart). Notice we pass `position = position_stack(reverse = TRUE)` so that `Death (-1)` anchors on the **left** edge (0% upward) and the text label sits strictly inside the dark-red death bar, computed directly from the same probabilities plotted in the bars.</span>
-<span id="cb15-145"><a href="#cb15-145" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-146"><a href="#cb15-146" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-osfd-shift, fig.width=10.2, fig.height=5.0}</span></span>
-<span id="cb15-147"><a href="#cb15-147" aria-hidden="true" tabindex="-1"></a><span class="in">shift_df &lt;- tibble(</span></span>
-<span id="cb15-148"><a href="#cb15-148" aria-hidden="true" tabindex="-1"></a><span class="in">  group = factor(</span></span>
-<span id="cb15-149"><a href="#cb15-149" aria-hidden="true" tabindex="-1"></a><span class="in">    c("Majority Treated (+1x, OR = 1.40)",</span></span>
-<span id="cb15-150"><a href="#cb15-150" aria-hidden="true" tabindex="-1"></a><span class="in">      "Usual Care (Control, OR = 1.00)",</span></span>
-<span id="cb15-151"><a href="#cb15-151" aria-hidden="true" tabindex="-1"></a><span class="in">      "Minority Treated (-1x, OR = 0.71)",</span></span>
-<span id="cb15-152"><a href="#cb15-152" aria-hidden="true" tabindex="-1"></a><span class="in">      "Minority Treated (-2x, OR = 0.51)"),</span></span>
-<span id="cb15-153"><a href="#cb15-153" aria-hidden="true" tabindex="-1"></a><span class="in">    levels = c(</span></span>
-<span id="cb15-154"><a href="#cb15-154" aria-hidden="true" tabindex="-1"></a><span class="in">      "Majority Treated (+1x, OR = 1.40)",</span></span>
-<span id="cb15-155"><a href="#cb15-155" aria-hidden="true" tabindex="-1"></a><span class="in">      "Usual Care (Control, OR = 1.00)",</span></span>
-<span id="cb15-156"><a href="#cb15-156" aria-hidden="true" tabindex="-1"></a><span class="in">      "Minority Treated (-1x, OR = 0.71)",</span></span>
-<span id="cb15-157"><a href="#cb15-157" aria-hidden="true" tabindex="-1"></a><span class="in">      "Minority Treated (-2x, OR = 0.51)"</span></span>
-<span id="cb15-158"><a href="#cb15-158" aria-hidden="true" tabindex="-1"></a><span class="in">    )</span></span>
-<span id="cb15-159"><a href="#cb15-159" aria-hidden="true" tabindex="-1"></a><span class="in">  ),</span></span>
-<span id="cb15-160"><a href="#cb15-160" aria-hidden="true" tabindex="-1"></a><span class="in">  beta = c(beta_maj, 0, -beta_maj, -2 * beta_maj)</span></span>
-<span id="cb15-161"><a href="#cb15-161" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
-<span id="cb15-162"><a href="#cb15-162" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(probs = map(beta, ~ tibble(</span></span>
-<span id="cb15-163"><a href="#cb15-163" aria-hidden="true" tabindex="-1"></a><span class="in">    band = factor(band_labels, levels = band_labels),</span></span>
-<span id="cb15-164"><a href="#cb15-164" aria-hidden="true" tabindex="-1"></a><span class="in">    prob = po_probs_from_cutpoints(tau_ctrl, .x)</span></span>
-<span id="cb15-165"><a href="#cb15-165" aria-hidden="true" tabindex="-1"></a><span class="in">  ))) |&gt;</span></span>
-<span id="cb15-166"><a href="#cb15-166" aria-hidden="true" tabindex="-1"></a><span class="in">  unnest(probs)</span></span>
-<span id="cb15-167"><a href="#cb15-167" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-168"><a href="#cb15-168" aria-hidden="true" tabindex="-1"></a><span class="in"># Extract exact inline mortality numbers for subtitle consistency</span></span>
-<span id="cb15-169"><a href="#cb15-169" aria-hidden="true" tabindex="-1"></a><span class="in">m_ctrl &lt;- filter(shift_df, group == "Usual Care (Control, OR = 1.00)", band == "Death (-1)")$prob</span></span>
-<span id="cb15-170"><a href="#cb15-170" aria-hidden="true" tabindex="-1"></a><span class="in">m_maj  &lt;- filter(shift_df, group == "Majority Treated (+1x, OR = 1.40)", band == "Death (-1)")$prob</span></span>
-<span id="cb15-171"><a href="#cb15-171" aria-hidden="true" tabindex="-1"></a><span class="in">m_m2   &lt;- filter(shift_df, group == "Minority Treated (-2x, OR = 0.51)", band == "Death (-1)")$prob</span></span>
-<span id="cb15-172"><a href="#cb15-172" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-173"><a href="#cb15-173" aria-hidden="true" tabindex="-1"></a><span class="in">band_palette &lt;- c(</span></span>
-<span id="cb15-174"><a href="#cb15-174" aria-hidden="true" tabindex="-1"></a><span class="in">  "Death (-1)" = "#8c1d18",</span></span>
-<span id="cb15-175"><a href="#cb15-175" aria-hidden="true" tabindex="-1"></a><span class="in">  "0 days"     = "#d64541",</span></span>
-<span id="cb15-176"><a href="#cb15-176" aria-hidden="true" tabindex="-1"></a><span class="in">  "1-7 days"   = "#f28e2b",</span></span>
-<span id="cb15-177"><a href="#cb15-177" aria-hidden="true" tabindex="-1"></a><span class="in">  "8-14 days"  = "#e6c229",</span></span>
-<span id="cb15-178"><a href="#cb15-178" aria-hidden="true" tabindex="-1"></a><span class="in">  "15-20 days" = "#88c057",</span></span>
-<span id="cb15-179"><a href="#cb15-179" aria-hidden="true" tabindex="-1"></a><span class="in">  "21-24 days" = "#2a9d8f",</span></span>
-<span id="cb15-180"><a href="#cb15-180" aria-hidden="true" tabindex="-1"></a><span class="in">  "25-28 days" = "#145369"</span></span>
-<span id="cb15-181"><a href="#cb15-181" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb15-182"><a href="#cb15-182" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-183"><a href="#cb15-183" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(shift_df, aes(x = prob, y = fct_rev(group), fill = band)) +</span></span>
-<span id="cb15-184"><a href="#cb15-184" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_col(position = position_stack(reverse = TRUE), width = 0.62, color = "white", linewidth = 0.35) +</span></span>
-<span id="cb15-185"><a href="#cb15-185" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_text(</span></span>
-<span id="cb15-186"><a href="#cb15-186" aria-hidden="true" tabindex="-1"></a><span class="in">    data = shift_df |&gt; filter(band == "Death (-1)"),</span></span>
-<span id="cb15-187"><a href="#cb15-187" aria-hidden="true" tabindex="-1"></a><span class="in">    aes(x = prob / 2, label = paste0("Death\n", percent(prob, accuracy = 0.1))),</span></span>
-<span id="cb15-188"><a href="#cb15-188" aria-hidden="true" tabindex="-1"></a><span class="in">    color = "white", fontface = "bold", size = 3.3</span></span>
-<span id="cb15-189"><a href="#cb15-189" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb15-190"><a href="#cb15-190" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_manual(values = band_palette, name = "28-Day OSFD Band") +</span></span>
-<span id="cb15-191"><a href="#cb15-191" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(), expand = c(0, 0.01)) +</span></span>
-<span id="cb15-192"><a href="#cb15-192" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
-<span id="cb15-193"><a href="#cb15-193" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "How the Trial Drug Shifts 28-Day Organ Support-Free Days by Subpopulation",</span></span>
-<span id="cb15-194"><a href="#cb15-194" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = sprintf(</span></span>
-<span id="cb15-195"><a href="#cb15-195" aria-hidden="true" tabindex="-1"></a><span class="in">      "Majority (+1x, OR = 1.40): mortality %.1f%% -&gt; %.1f%% (%.1f pp) | Minority (-2x, OR = 0.51): %.1f%% -&gt; %.1f%% (+%.1f pp)",</span></span>
-<span id="cb15-196"><a href="#cb15-196" aria-hidden="true" tabindex="-1"></a><span class="in">      100 * m_ctrl, 100 * m_maj, 100 * (m_maj - m_ctrl),</span></span>
-<span id="cb15-197"><a href="#cb15-197" aria-hidden="true" tabindex="-1"></a><span class="in">      100 * m_ctrl, 100 * m_m2,  100 * (m_m2  - m_ctrl)</span></span>
-<span id="cb15-198"><a href="#cb15-198" aria-hidden="true" tabindex="-1"></a><span class="in">    ),</span></span>
-<span id="cb15-199"><a href="#cb15-199" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Proportion of Patients",</span></span>
-<span id="cb15-200"><a href="#cb15-200" aria-hidden="true" tabindex="-1"></a><span class="in">    y = NULL,</span></span>
-<span id="cb15-201"><a href="#cb15-201" aria-hidden="true" tabindex="-1"></a><span class="in">    caption = "Proportional odds shift: logit P(Y &lt;= k | arm) = tau_k - beta * arm. Death (-1) is anchored on the left; higher OSFD bands extend rightward."</span></span>
-<span id="cb15-202"><a href="#cb15-202" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb15-203"><a href="#cb15-203" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther() +</span></span>
-<span id="cb15-204"><a href="#cb15-204" aria-hidden="true" tabindex="-1"></a><span class="in">  guides(fill = guide_legend(nrow = 1))</span></span>
-<span id="cb15-205"><a href="#cb15-205" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb15-206"><a href="#cb15-206" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-207"><a href="#cb15-207" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.3 The 99-Scenario Grid, Exact Cancellation Contour &amp; Mortality Sign Reversal</span></span>
-<span id="cb15-208"><a href="#cb15-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-209"><a href="#cb15-209" aria-hidden="true" tabindex="-1"></a>We evaluate the full requested 2D domain across 99 scenarios:</span>
-<span id="cb15-210"><a href="#cb15-210" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-211"><a href="#cb15-211" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minority prevalence ($p_{\text{min}}$):** 11 values from **1% to 49%** (<span class="in">`0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49`</span>).</span>
-<span id="cb15-212"><a href="#cb15-212" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minority negative effect multiplier ($m$):** 9 values from **0 to 2.0** in steps of 0.25 (<span class="in">`0.00, 0.25, ..., 2.00`</span>).</span>
-<span id="cb15-213"><a href="#cb15-213" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-214"><a href="#cb15-214" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why a Mixture Breaks Proportional Odds—and Can Reverse Mortality vs. OSFD Sign!</span></span>
-<span id="cb15-215"><a href="#cb15-215" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-216"><a href="#cb15-216" aria-hidden="true" tabindex="-1"></a>Subgroup-specific proportional odds hold by construction, but **mixing two opposing proportional odds shifts violates marginal proportional odds**: the pooled odds ratio varies across cutpoints!</span>
-<span id="cb15-217"><a href="#cb15-217" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-218"><a href="#cb15-218" aria-hidden="true" tabindex="-1"></a>For every $(p_{\text{min}}, m)$ cell, <span class="in">`compute_population_truth()`</span> computes the **balanced population proportional-odds projection** (`beta_all_proj`, `or_all_proj`)—the single log-OR minimizing KL divergence against the exact population mixture probabilities with equal arm weights (½ control, ½ treated). Rather than relying on the linear log-OR approximation $p_{\text{min}} = 1 / (1 + m)$, we solve **numerically via `uniroot()`** for the exact curve where <span class="in">`beta_all_proj == 0`</span>.</span>
-<span id="cb15-219"><a href="#cb15-219" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-220"><a href="#cb15-220" aria-hidden="true" tabindex="-1"></a><span class="in">```{r build-grid}</span></span>
-<span id="cb15-221"><a href="#cb15-221" aria-hidden="true" tabindex="-1"></a><span class="in">p_min_grid     &lt;- c(0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49)</span></span>
-<span id="cb15-222"><a href="#cb15-222" aria-hidden="true" tabindex="-1"></a><span class="in">harm_mult_grid &lt;- seq(0, 2, by = 0.25)</span></span>
-<span id="cb15-223"><a href="#cb15-223" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-224"><a href="#cb15-224" aria-hidden="true" tabindex="-1"></a><span class="in"># Seamless tile boundaries for uneven endpoints (1%, 49%)</span></span>
-<span id="cb15-225"><a href="#cb15-225" aria-hidden="true" tabindex="-1"></a><span class="in">p_breaks_mid &lt;- (head(p_min_grid, -1) + tail(p_min_grid, -1)) / 2</span></span>
-<span id="cb15-226"><a href="#cb15-226" aria-hidden="true" tabindex="-1"></a><span class="in">p_bounds_tbl &lt;- tibble(</span></span>
-<span id="cb15-227"><a href="#cb15-227" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min  = p_min_grid,</span></span>
-<span id="cb15-228"><a href="#cb15-228" aria-hidden="true" tabindex="-1"></a><span class="in">  p_xmin = c(0.00, p_breaks_mid),</span></span>
-<span id="cb15-229"><a href="#cb15-229" aria-hidden="true" tabindex="-1"></a><span class="in">  p_xmax = c(p_breaks_mid, 0.50)</span></span>
-<span id="cb15-230"><a href="#cb15-230" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb15-231"><a href="#cb15-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-232"><a href="#cb15-232" aria-hidden="true" tabindex="-1"></a><span class="in">scenario_grid &lt;- crossing(</span></span>
-<span id="cb15-233"><a href="#cb15-233" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min     = p_min_grid,</span></span>
-<span id="cb15-234"><a href="#cb15-234" aria-hidden="true" tabindex="-1"></a><span class="in">  harm_mult = harm_mult_grid</span></span>
-<span id="cb15-235"><a href="#cb15-235" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
-<span id="cb15-236"><a href="#cb15-236" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(p_bounds_tbl, by = "p_min") |&gt;</span></span>
-<span id="cb15-237"><a href="#cb15-237" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
-<span id="cb15-238"><a href="#cb15-238" aria-hidden="true" tabindex="-1"></a><span class="in">    m_ymin      = harm_mult - 0.125,</span></span>
-<span id="cb15-239"><a href="#cb15-239" aria-hidden="true" tabindex="-1"></a><span class="in">    m_ymax      = harm_mult + 0.125,</span></span>
-<span id="cb15-240"><a href="#cb15-240" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_id = row_number()</span></span>
-<span id="cb15-241"><a href="#cb15-241" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb15-242"><a href="#cb15-242" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(truth = map2(p_min, harm_mult, ~ compute_population_truth(</span></span>
-<span id="cb15-243"><a href="#cb15-243" aria-hidden="true" tabindex="-1"></a><span class="in">    tau = tau_ctrl, beta_maj = beta_maj, p_min = .x, harm_mult = .y</span></span>
-<span id="cb15-244"><a href="#cb15-244" aria-hidden="true" tabindex="-1"></a><span class="in">  ))) |&gt;</span></span>
-<span id="cb15-245"><a href="#cb15-245" aria-hidden="true" tabindex="-1"></a><span class="in">  unnest(truth)</span></span>
-<span id="cb15-246"><a href="#cb15-246" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-247"><a href="#cb15-247" aria-hidden="true" tabindex="-1"></a><span class="in"># Solve numerically for the exact zero-projection contour: beta_all_proj(p_min, m) == 0</span></span>
-<span id="cb15-248"><a href="#cb15-248" aria-hidden="true" tabindex="-1"></a><span class="in">solve_cancel_p &lt;- function(m) {</span></span>
-<span id="cb15-249"><a href="#cb15-249" aria-hidden="true" tabindex="-1"></a><span class="in">  f &lt;- function(p) compute_population_truth(tau_ctrl, beta_maj, p, m)$beta_all_proj</span></span>
-<span id="cb15-250"><a href="#cb15-250" aria-hidden="true" tabindex="-1"></a><span class="in">  if (f(0.001) * f(0.50) &gt; 0) return(NA_real_)</span></span>
-<span id="cb15-251"><a href="#cb15-251" aria-hidden="true" tabindex="-1"></a><span class="in">  uniroot(f, interval = c(0.001, 0.50), tol = 1e-8)$root</span></span>
-<span id="cb15-252"><a href="#cb15-252" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
-<span id="cb15-253"><a href="#cb15-253" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-254"><a href="#cb15-254" aria-hidden="true" tabindex="-1"></a><span class="in">cancel_curve &lt;- tibble(harm_mult = seq(1.05, 2.00, length.out = 80)) |&gt;</span></span>
-<span id="cb15-255"><a href="#cb15-255" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(p_min = map_dbl(harm_mult, solve_cancel_p)) |&gt;</span></span>
-<span id="cb15-256"><a href="#cb15-256" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(!is.na(p_min), p_min &lt;= 0.50)</span></span>
-<span id="cb15-257"><a href="#cb15-257" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-258"><a href="#cb15-258" aria-hidden="true" tabindex="-1"></a><span class="in">p_cancel_at_2 &lt;- tail(cancel_curve$p_min, 1)</span></span>
-<span id="cb15-259"><a href="#cb15-259" aria-hidden="true" tabindex="-1"></a><span class="in">n_cells_gt_1  &lt;- sum(scenario_grid$or_all_proj &gt; 1)</span></span>
-<span id="cb15-260"><a href="#cb15-260" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-261"><a href="#cb15-261" aria-hidden="true" tabindex="-1"></a><span class="in"># Asymptotic homogeneous majority power at N = 1,040</span></span>
-<span id="cb15-262"><a href="#cb15-262" aria-hidden="true" tabindex="-1"></a><span class="in">se_homog_1040 &lt;- sqrt(3 / (1040 * 0.25 * info_7))</span></span>
-<span id="cb15-263"><a href="#cb15-263" aria-hidden="true" tabindex="-1"></a><span class="in">power_homog   &lt;- pnorm(beta_maj / se_homog_1040 - qnorm(0.975))</span></span>
-<span id="cb15-264"><a href="#cb15-264" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-265"><a href="#cb15-265" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
-<span id="cb15-266"><a href="#cb15-266" aria-hidden="true" tabindex="-1"></a><span class="in">  "Exact zero-projection contour at m = 2: p_min = %.2f%% (linear approx 1/(1+m) = 33.33%%)\n",</span></span>
-<span id="cb15-267"><a href="#cb15-267" aria-hidden="true" tabindex="-1"></a><span class="in">  100 * p_cancel_at_2</span></span>
-<span id="cb15-268"><a href="#cb15-268" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
-<span id="cb15-269"><a href="#cb15-269" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
-<span id="cb15-270"><a href="#cb15-270" aria-hidden="true" tabindex="-1"></a><span class="in">  "Cells with balanced pooled OR &gt; 1: %d / %d | Homogeneous majority power (N=1,040, alpha=0.05): %.1f%%\n",</span></span>
-<span id="cb15-271"><a href="#cb15-271" aria-hidden="true" tabindex="-1"></a><span class="in">  n_cells_gt_1, nrow(scenario_grid), 100 * power_homog</span></span>
-<span id="cb15-272"><a href="#cb15-272" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
-<span id="cb15-273"><a href="#cb15-273" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb15-274"><a href="#cb15-274" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-275"><a href="#cb15-275" aria-hidden="true" tabindex="-1"></a>::: {.callout-important}</span>
-<span id="cb15-276"><a href="#cb15-276" aria-hidden="true" tabindex="-1"></a><span class="fu">### Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher All-Comer Mortality!</span></span>
-<span id="cb15-277"><a href="#cb15-277" aria-hidden="true" tabindex="-1"></a>Inspect the exact cutpoint-specific pooled odds ratios at **$p_{\text{min}} = 30\%$ and $m = 2.0$** (<span class="in">`or_all_proj = `</span> <span class="in">`r sprintf("%.4f", filter(scenario_grid, p_min == 0.30, harm_mult == 2.0)$or_all_proj)`</span>):</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>::: pipeline-box</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>**Inputs:** Published PANTHER protocol and design materials (ISRCTN81435672 / NCT06384742; NIHR design report; August 2025 SIV slides)\</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>**Outputs:**\</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/01_config.rds`</span> — Master study parameters, 7-band &amp; 30-level baseline OSFDs, 99-cell $(p_{\text{min}}, m)$ population truths, exact numerical cancellation contour, and random seeds\</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`data/01_crn_pool.rds`</span> — Common Random Number (CRN) patient cohort pool ($R = 1{,}000$ replicates $\times N = 1{,}040$ patients) shared identically across Designs (a)–(d)</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.1 Clinical motivation: Separating PANTHER protocol facts from modeling choices</span></span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>The <span class="co">[</span><span class="ot">PANTHER</span><span class="co">](https://panthertrial.org.uk/)</span> trial (*Precision medicine Adaptive Network platform Trial in Hypoxaemic acutE respiratory failuRe*; ISRCTN81435672 / NCT06384742) is an international Phase 2 Bayesian adaptive platform randomized clinical trial evaluating pharmacological therapies (initially simvastatin and baricitinib vs. usual care) in adults with Acute Respiratory Distress Syndrome (ARDS).</span>
+<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>PANTHER was built specifically to address heterogeneity of treatment effect (HTE). Retrospective analyses of landmark ARDS trials showed that biologically distinct *hyperinflammatory* and *hypoinflammatory* subphenotypes can respond in opposite directions to the same drug. PANTHER addresses this prospectively by stratifying patients at enrollment via point-of-care biomarker testing and running separate Bayesian analyses within each phenotype.</span>
+<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a>Here we run the converse stress test:</span>
+<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="at">&gt; What happens if a single-intervention trial with PANTHER's ordinal endpoint and recruitment scale is run on an *all-comer* population (ignoring an unmeasured minority subpopulation) when the majority benefits as expected, while the minority experiences anywhere from zero effect to twice the expected effect in the *harmful* direction?</span></span>
+<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a>To maintain scientific precision, we explicitly distinguish published PANTHER protocol elements from our simplified modeling choices:</span>
+<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>| Feature | Published PANTHER Trial (ISRCTN81435672 / Aug 2025 SIV / NIHR) | Simplified Model in This Series | Why We Made This Modeling Choice |</span>
+<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>|------------------|------------------|------------------|------------------|</span>
+<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>| **Primary endpoint** | 28-day Organ Support-Free Days (OSFDs); in-hospital death = <span class="in">`-1`</span>, survivors <span class="in">`0`</span>–<span class="in">`28`</span> | 7-band ordinal 28-day OSFD scale where lowest band = 28-day death (<span class="in">`-1`</span>) | Preserves composite mortality + recovery structure while ensuring well-populated categories at interim looks |</span>
+<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a>| **Statistical model** | Bayesian cumulative logistic (proportional odds) model | Proportional odds model (<span class="in">`MASS::polr`</span>, <span class="in">`brms::cumulative("logit")`</span>, checked C++ Newton solver) | Exact same model family ($\text{OR} &gt; 1$ = better outcomes) |</span>
+<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a>| **Population &amp; arms** | Multi-arm (simvastatin, baricitinib vs. usual care), prospectively stratified into hyper-/hypoinflammatory phenotypes with 1:1:1 randomization *within* each phenotype | One active intervention vs. usual care, pooled all-comers (subgroup hidden from Designs a–d) | Simplifies to one intervention as requested and isolates the unstratified all-comer failure mode |</span>
+<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>| **Recruitment scale** | 1,563 registered across 3 arms ($\approx 521$/arm); per-intervention caps of 504 (hypo) and 529 (hyper) | $N_{\max} = 1{,}040$ (expected 520/arm under 1:1 allocation; 4 equal blocks of 260) | Matches PANTHER's per-arm scale (\~520/arm) and aligns cleanly with 4 sequential interim reviews |</span>
+<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>| **Randomization** | Fixed randomization within phenotypes (no RAR) | Fixed 1:1 in Designs (a)–(b); Response-Adaptive Randomization (RAR) in Designs (c)–(d) | Explicitly compares fixed vs. adaptive allocation as requested (not claiming PANTHER uses RAR) |</span>
+<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>| **Interim looks &amp; triggers** | First look at 240/phenotype, then 3- or 6-monthly; illustrative Phase 2 triggers $\Pr(\text{OR}&gt;1.1)\ge 0.84$ (efficacy), $\Pr(\text{OR}&lt;1.075)\ge 0.78$ (futility) | 4 complete blocks of 260 (no 28-day accrual lag); directional efficacy/harm rules + futility $\Pr(\text{OR} &gt; 1.20) &lt; 0.05$, evaluated both uncalibrated and calibrated to 2.5% one-sided null error | Enables apples-to-apples frequentist vs. Bayesian comparison at matched 2.5% one-sided error while also analyzing uncalibrated Bayesian monitoring |</span>
+<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>| **Majority effect &amp; baseline** | Illustrative critical care platform OR targets (\~1.35–1.50); phenotype-specific baseline severity | $\text{OR}_{\text{maj}} = 1.40$ ($\beta_{\text{maj}} = \ln 1.40 \approx +0.3365$); shared 28.0% control mortality | Yields \~85% two-sided $\alpha = 0.05$ power at $N = 1{,}040$ in a homogeneous majority cohort |</span>
+<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.2 Setup and calibrating the 28-day OSFD control distribution</span></span>
+<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
+<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a><span class="in">source("R/panther_helpers.R")</span></span>
+<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a><span class="in">library(gt)</span></span>
+<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a><span class="in">dir.create("data", showWarnings = FALSE, recursive = TRUE)</span></span>
+<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-44"><a href="#cb15-44" aria-hidden="true" tabindex="-1"></a>In ARDS usual-care cohorts (such as <span class="co">[</span><span class="ot">HARP-2</span><span class="co">](https://www.nejm.org/doi/full/10.1056/NEJMoa1403285)</span> and <span class="co">[</span><span class="ot">REMAP-CAP</span><span class="co">](https://www.remapcap.org)</span>), 28-day Organ Support-Free Days (OSFD) follow a characteristic bimodal ordinal distribution: a large point mass at death (<span class="in">`-1`</span>, specified here as 28.0%), a secondary spike at <span class="in">`0 days`</span> (9.0%) among survivors still requiring organ support at day 28, and a broad recovery distribution spanning 1–28 days. These baseline probabilities are modeling specifications chosen for this simulation rather than direct estimates from PANTHER patient records.</span>
+<span id="cb15-45"><a href="#cb15-45" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-46"><a href="#cb15-46" aria-hidden="true" tabindex="-1"></a><span class="fu">### Verifying Whitehead's local efficiency: 30 levels vs 7 clinical bands</span></span>
+<span id="cb15-47"><a href="#cb15-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-48"><a href="#cb15-48" aria-hidden="true" tabindex="-1"></a>Fitting a proportional odds model to all 30 individual days (<span class="in">`-1, 0, 1, ..., 28`</span>) requires estimating 29 threshold intercepts, many of which are sparse at early interim looks ($n = 260$). By <span class="co">[</span><span class="ot">Whitehead's (1993) local proportional odds efficiency calculation</span><span class="co">](https://onlinelibrary.wiley.com/doi/10.1002/sim.4780122404)</span>, Fisher information for a common odds shift scales with $1 - \sum_{k=1}^{K} p_k^3$. Below, we construct a 30-level reference distribution by distributing each band's mass uniformly across its constituent days and compute the exact local information retained by our 7 clinical bands.</span>
+<span id="cb15-49"><a href="#cb15-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-50"><a href="#cb15-50" aria-hidden="true" tabindex="-1"></a><span class="in">```{r calibrate-osfd}</span></span>
+<span id="cb15-51"><a href="#cb15-51" aria-hidden="true" tabindex="-1"></a><span class="in">band_labels &lt;- c(</span></span>
+<span id="cb15-52"><a href="#cb15-52" aria-hidden="true" tabindex="-1"></a><span class="in">  "Death (-1)",</span></span>
+<span id="cb15-53"><a href="#cb15-53" aria-hidden="true" tabindex="-1"></a><span class="in">  "0 days",</span></span>
+<span id="cb15-54"><a href="#cb15-54" aria-hidden="true" tabindex="-1"></a><span class="in">  "1-7 days",</span></span>
+<span id="cb15-55"><a href="#cb15-55" aria-hidden="true" tabindex="-1"></a><span class="in">  "8-14 days",</span></span>
+<span id="cb15-56"><a href="#cb15-56" aria-hidden="true" tabindex="-1"></a><span class="in">  "15-20 days",</span></span>
+<span id="cb15-57"><a href="#cb15-57" aria-hidden="true" tabindex="-1"></a><span class="in">  "21-24 days",</span></span>
+<span id="cb15-58"><a href="#cb15-58" aria-hidden="true" tabindex="-1"></a><span class="in">  "25-28 days"</span></span>
+<span id="cb15-59"><a href="#cb15-59" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb15-60"><a href="#cb15-60" aria-hidden="true" tabindex="-1"></a><span class="in">p_ctrl_7 &lt;- c(0.28, 0.09, 0.10, 0.13, 0.15, 0.13, 0.12)</span></span>
+<span id="cb15-61"><a href="#cb15-61" aria-hidden="true" tabindex="-1"></a><span class="in">names(p_ctrl_7) &lt;- band_labels</span></span>
+<span id="cb15-62"><a href="#cb15-62" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-63"><a href="#cb15-63" aria-hidden="true" tabindex="-1"></a><span class="in"># Constructed 30-level reference distribution (uniform mass within each multi-day band)</span></span>
+<span id="cb15-64"><a href="#cb15-64" aria-hidden="true" tabindex="-1"></a><span class="in">p_ctrl_30 &lt;- c(</span></span>
+<span id="cb15-65"><a href="#cb15-65" aria-hidden="true" tabindex="-1"></a><span class="in">  0.28,</span></span>
+<span id="cb15-66"><a href="#cb15-66" aria-hidden="true" tabindex="-1"></a><span class="in">  0.09,</span></span>
+<span id="cb15-67"><a href="#cb15-67" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.10 / 7, 7),</span></span>
+<span id="cb15-68"><a href="#cb15-68" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.13 / 7, 7),</span></span>
+<span id="cb15-69"><a href="#cb15-69" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.15 / 6, 6),</span></span>
+<span id="cb15-70"><a href="#cb15-70" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.13 / 4, 4),</span></span>
+<span id="cb15-71"><a href="#cb15-71" aria-hidden="true" tabindex="-1"></a><span class="in">  rep(0.12 / 4, 4)</span></span>
+<span id="cb15-72"><a href="#cb15-72" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb15-73"><a href="#cb15-73" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(abs(sum(p_ctrl_7) - 1) &lt; 1e-12, abs(sum(p_ctrl_30) - 1) &lt; 1e-12)</span></span>
+<span id="cb15-74"><a href="#cb15-74" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-75"><a href="#cb15-75" aria-hidden="true" tabindex="-1"></a><span class="in">info_30 &lt;- 1 - sum(p_ctrl_30^3)</span></span>
+<span id="cb15-76"><a href="#cb15-76" aria-hidden="true" tabindex="-1"></a><span class="in">info_7  &lt;- 1 - sum(p_ctrl_7^3)</span></span>
+<span id="cb15-77"><a href="#cb15-77" aria-hidden="true" tabindex="-1"></a><span class="in">rel_eff &lt;- info_7 / info_30</span></span>
+<span id="cb15-78"><a href="#cb15-78" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-79"><a href="#cb15-79" aria-hidden="true" tabindex="-1"></a><span class="in">tibble(</span></span>
+<span id="cb15-80"><a href="#cb15-80" aria-hidden="true" tabindex="-1"></a><span class="in">  Representation = c("Constructed 30-level OSFD (-1 to 28)", "7 Clinical OSFD Bands"),</span></span>
+<span id="cb15-81"><a href="#cb15-81" aria-hidden="true" tabindex="-1"></a><span class="in">  `Ordinal Categories (K)` = c(30L, 7L),</span></span>
+<span id="cb15-82"><a href="#cb15-82" aria-hidden="true" tabindex="-1"></a><span class="in">  `Threshold Parameters (K - 1)` = c(29L, 6L),</span></span>
+<span id="cb15-83"><a href="#cb15-83" aria-hidden="true" tabindex="-1"></a><span class="in">  `Whitehead Local Info (1 - sum p^3)` = c(info_30, info_7),</span></span>
+<span id="cb15-84"><a href="#cb15-84" aria-hidden="true" tabindex="-1"></a><span class="in">  `Relative Local Efficiency` = c(1.0, rel_eff)</span></span>
+<span id="cb15-85"><a href="#cb15-85" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
+<span id="cb15-86"><a href="#cb15-86" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
+<span id="cb15-87"><a href="#cb15-87" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = `Whitehead Local Info (1 - sum p^3)`, decimals = 4) |&gt;</span></span>
+<span id="cb15-88"><a href="#cb15-88" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_percent(columns = `Relative Local Efficiency`, decimals = 2) |&gt;</span></span>
+<span id="cb15-89"><a href="#cb15-89" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
+<span id="cb15-90"><a href="#cb15-90" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Local Proportional Odds Efficiency: 30 Levels vs. 7 Clinical Bands",</span></span>
+<span id="cb15-91"><a href="#cb15-91" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = sprintf("Retains %.2f%% (~99%%) of local Fisher information under a common shift while cutting thresholds from 29 to 6", 100 * rel_eff)</span></span>
+<span id="cb15-92"><a href="#cb15-92" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb15-93"><a href="#cb15-93" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-94"><a href="#cb15-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-95"><a href="#cb15-95" aria-hidden="true" tabindex="-1"></a>Collapsing from 30 constructed levels to 7 clinical bands retains **`r percent(rel_eff, accuracy = 0.01)`** (nearly 99%) of the local Fisher information under a common proportional-odds shift. Note that this is a *local* asymptotic check; finite-sample operating characteristics and interval coverage under heterogeneous mixtures are explicitly verified in Chapters 2–6.</span>
+<span id="cb15-96"><a href="#cb15-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-97"><a href="#cb15-97" aria-hidden="true" tabindex="-1"></a><span class="fu">### Proportional odds sign convention and baseline mortality sensitivity</span></span>
+<span id="cb15-98"><a href="#cb15-98" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-99"><a href="#cb15-99" aria-hidden="true" tabindex="-1"></a>Under the cumulative logistic parameterization shared identically by <span class="in">`MASS::polr()`</span>, <span class="in">`brms::cumulative("logit")`</span>, and our compiled C++ solver <span class="in">`R/ordinal.cpp`</span>:</span>
+<span id="cb15-100"><a href="#cb15-100" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-101"><a href="#cb15-101" aria-hidden="true" tabindex="-1"></a>$$\text{logit}\, P(Y \le k \mid \text{arm} = x) = \tau_k - \beta x, \qquad k \in <span class="sc">\{</span>1, \dots, 6<span class="sc">\}</span>$$</span>
+<span id="cb15-102"><a href="#cb15-102" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-103"><a href="#cb15-103" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\beta &gt; 0$ ($\text{OR} = e^\beta &gt; 1$) lowers $P(Y \le k)$ at every threshold $k$, shifting patients rightward toward survival and more organ support-free days (benefit).</span>
+<span id="cb15-104"><a href="#cb15-104" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>$\beta &lt; 0$ ($\text{OR} = e^\beta &lt; 1$) raises $P(Y \le k)$, shifting patients leftward toward organ support and death (active harm).</span>
+<span id="cb15-105"><a href="#cb15-105" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-106"><a href="#cb15-106" aria-hidden="true" tabindex="-1"></a>Because proportional odds shifts are additive and symmetric on the log-odds scale, the majority and minority effects are parameterized cleanly as:</span>
+<span id="cb15-107"><a href="#cb15-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-108"><a href="#cb15-108" aria-hidden="true" tabindex="-1"></a>$$\beta_{\text{maj}} = +\ln(1.40) \approx +0.3365, \qquad \beta_{\text{min}}(m) = -m \cdot \beta_{\text{maj}}, \quad m \in <span class="co">[</span><span class="ot">0, 2</span><span class="co">]</span>$$</span>
+<span id="cb15-109"><a href="#cb15-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-110"><a href="#cb15-110" aria-hidden="true" tabindex="-1"></a>Before plotting the shift, notice an important sensitivity: because the proportional odds shift acts multiplicatively on the odds of death, the absolute mortality increase caused by a $-2\times$ shift ($\text{OR}_{\text{min}} = 1.40^{-2} = 0.5102$) depends on baseline mortality:</span>
+<span id="cb15-111"><a href="#cb15-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-112"><a href="#cb15-112" aria-hidden="true" tabindex="-1"></a><span class="in">```{r mortality-sensitivity}</span></span>
+<span id="cb15-113"><a href="#cb15-113" aria-hidden="true" tabindex="-1"></a><span class="in">tau_ctrl &lt;- qlogis(cumsum(p_ctrl_7)[-length(p_ctrl_7)])</span></span>
+<span id="cb15-114"><a href="#cb15-114" aria-hidden="true" tabindex="-1"></a><span class="in">beta_maj &lt;- log(1.40)</span></span>
+<span id="cb15-115"><a href="#cb15-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-116"><a href="#cb15-116" aria-hidden="true" tabindex="-1"></a><span class="in">sens_mort &lt;- tibble(baseline_mort = c(0.20, 0.28, 0.40)) |&gt;</span></span>
+<span id="cb15-117"><a href="#cb15-117" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
+<span id="cb15-118"><a href="#cb15-118" aria-hidden="true" tabindex="-1"></a><span class="in">    maj_trt_mort  = plogis(qlogis(baseline_mort) - beta_maj),</span></span>
+<span id="cb15-119"><a href="#cb15-119" aria-hidden="true" tabindex="-1"></a><span class="in">    min_1x_mort   = plogis(qlogis(baseline_mort) + beta_maj),</span></span>
+<span id="cb15-120"><a href="#cb15-120" aria-hidden="true" tabindex="-1"></a><span class="in">    min_2x_mort   = plogis(qlogis(baseline_mort) + 2 * beta_maj),</span></span>
+<span id="cb15-121"><a href="#cb15-121" aria-hidden="true" tabindex="-1"></a><span class="in">    delta_maj_pp  = 100 * (maj_trt_mort - baseline_mort),</span></span>
+<span id="cb15-122"><a href="#cb15-122" aria-hidden="true" tabindex="-1"></a><span class="in">    delta_2x_pp   = 100 * (min_2x_mort  - baseline_mort)</span></span>
+<span id="cb15-123"><a href="#cb15-123" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb15-124"><a href="#cb15-124" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-125"><a href="#cb15-125" aria-hidden="true" tabindex="-1"></a><span class="in">sens_mort |&gt;</span></span>
+<span id="cb15-126"><a href="#cb15-126" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
+<span id="cb15-127"><a href="#cb15-127" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_percent(columns = c(baseline_mort, maj_trt_mort, min_1x_mort, min_2x_mort), decimals = 1) |&gt;</span></span>
+<span id="cb15-128"><a href="#cb15-128" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(delta_maj_pp, delta_2x_pp), decimals = 1, force_sign = TRUE) |&gt;</span></span>
+<span id="cb15-129"><a href="#cb15-129" aria-hidden="true" tabindex="-1"></a><span class="in">  cols_label(</span></span>
+<span id="cb15-130"><a href="#cb15-130" aria-hidden="true" tabindex="-1"></a><span class="in">    baseline_mort = "Baseline Mortality",</span></span>
+<span id="cb15-131"><a href="#cb15-131" aria-hidden="true" tabindex="-1"></a><span class="in">    maj_trt_mort  = "Majority (+1x, OR=1.40)",</span></span>
+<span id="cb15-132"><a href="#cb15-132" aria-hidden="true" tabindex="-1"></a><span class="in">    min_1x_mort   = "Minority (-1x, OR=0.71)",</span></span>
+<span id="cb15-133"><a href="#cb15-133" aria-hidden="true" tabindex="-1"></a><span class="in">    min_2x_mort   = "Minority (-2x, OR=0.51)",</span></span>
+<span id="cb15-134"><a href="#cb15-134" aria-hidden="true" tabindex="-1"></a><span class="in">    delta_maj_pp  = "Majority Shift (pp)",</span></span>
+<span id="cb15-135"><a href="#cb15-135" aria-hidden="true" tabindex="-1"></a><span class="in">    delta_2x_pp   = "Minority -2x Shift (pp)"</span></span>
+<span id="cb15-136"><a href="#cb15-136" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb15-137"><a href="#cb15-137" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
+<span id="cb15-138"><a href="#cb15-138" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Sensitivity of Absolute Mortality Shift to Assumed Baseline Risk",</span></span>
+<span id="cb15-139"><a href="#cb15-139" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Our simulation uses 28.0% common baseline mortality; subgroup baseline differences would shift absolute death counts"</span></span>
+<span id="cb15-140"><a href="#cb15-140" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb15-141"><a href="#cb15-141" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-142"><a href="#cb15-142" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-143"><a href="#cb15-143" aria-hidden="true" tabindex="-1"></a>Now let's visualize the 7-band OSFD shift as a Grotta bar chart (stacked proportional bar charts, the standard ordinal outcome chart in stroke and critical care research). Notice we pass <span class="in">`position = position_stack(reverse = TRUE)`</span> so that <span class="in">`Death (-1)`</span> anchors on the left edge (0% upward) and the text label sits strictly inside the dark-red death bar, computed directly from the same probabilities plotted in the bars.</span>
+<span id="cb15-144"><a href="#cb15-144" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-145"><a href="#cb15-145" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-osfd-shift, fig.width=10.2, fig.height=5.0}</span></span>
+<span id="cb15-146"><a href="#cb15-146" aria-hidden="true" tabindex="-1"></a><span class="in">shift_df &lt;- tibble(</span></span>
+<span id="cb15-147"><a href="#cb15-147" aria-hidden="true" tabindex="-1"></a><span class="in">  group = factor(</span></span>
+<span id="cb15-148"><a href="#cb15-148" aria-hidden="true" tabindex="-1"></a><span class="in">    c("Majority Treated (+1x, OR = 1.40)",</span></span>
+<span id="cb15-149"><a href="#cb15-149" aria-hidden="true" tabindex="-1"></a><span class="in">      "Usual Care (Control, OR = 1.00)",</span></span>
+<span id="cb15-150"><a href="#cb15-150" aria-hidden="true" tabindex="-1"></a><span class="in">      "Minority Treated (-1x, OR = 0.71)",</span></span>
+<span id="cb15-151"><a href="#cb15-151" aria-hidden="true" tabindex="-1"></a><span class="in">      "Minority Treated (-2x, OR = 0.51)"),</span></span>
+<span id="cb15-152"><a href="#cb15-152" aria-hidden="true" tabindex="-1"></a><span class="in">    levels = c(</span></span>
+<span id="cb15-153"><a href="#cb15-153" aria-hidden="true" tabindex="-1"></a><span class="in">      "Majority Treated (+1x, OR = 1.40)",</span></span>
+<span id="cb15-154"><a href="#cb15-154" aria-hidden="true" tabindex="-1"></a><span class="in">      "Usual Care (Control, OR = 1.00)",</span></span>
+<span id="cb15-155"><a href="#cb15-155" aria-hidden="true" tabindex="-1"></a><span class="in">      "Minority Treated (-1x, OR = 0.71)",</span></span>
+<span id="cb15-156"><a href="#cb15-156" aria-hidden="true" tabindex="-1"></a><span class="in">      "Minority Treated (-2x, OR = 0.51)"</span></span>
+<span id="cb15-157"><a href="#cb15-157" aria-hidden="true" tabindex="-1"></a><span class="in">    )</span></span>
+<span id="cb15-158"><a href="#cb15-158" aria-hidden="true" tabindex="-1"></a><span class="in">  ),</span></span>
+<span id="cb15-159"><a href="#cb15-159" aria-hidden="true" tabindex="-1"></a><span class="in">  beta = c(beta_maj, 0, -beta_maj, -2 * beta_maj)</span></span>
+<span id="cb15-160"><a href="#cb15-160" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
+<span id="cb15-161"><a href="#cb15-161" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(probs = map(beta, ~ tibble(</span></span>
+<span id="cb15-162"><a href="#cb15-162" aria-hidden="true" tabindex="-1"></a><span class="in">    band = factor(band_labels, levels = band_labels),</span></span>
+<span id="cb15-163"><a href="#cb15-163" aria-hidden="true" tabindex="-1"></a><span class="in">    prob = po_probs_from_cutpoints(tau_ctrl, .x)</span></span>
+<span id="cb15-164"><a href="#cb15-164" aria-hidden="true" tabindex="-1"></a><span class="in">  ))) |&gt;</span></span>
+<span id="cb15-165"><a href="#cb15-165" aria-hidden="true" tabindex="-1"></a><span class="in">  unnest(probs)</span></span>
+<span id="cb15-166"><a href="#cb15-166" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-167"><a href="#cb15-167" aria-hidden="true" tabindex="-1"></a><span class="in"># Extract exact inline mortality numbers for subtitle consistency</span></span>
+<span id="cb15-168"><a href="#cb15-168" aria-hidden="true" tabindex="-1"></a><span class="in">m_ctrl &lt;- filter(shift_df, group == "Usual Care (Control, OR = 1.00)", band == "Death (-1)")$prob</span></span>
+<span id="cb15-169"><a href="#cb15-169" aria-hidden="true" tabindex="-1"></a><span class="in">m_maj  &lt;- filter(shift_df, group == "Majority Treated (+1x, OR = 1.40)", band == "Death (-1)")$prob</span></span>
+<span id="cb15-170"><a href="#cb15-170" aria-hidden="true" tabindex="-1"></a><span class="in">m_m2   &lt;- filter(shift_df, group == "Minority Treated (-2x, OR = 0.51)", band == "Death (-1)")$prob</span></span>
+<span id="cb15-171"><a href="#cb15-171" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-172"><a href="#cb15-172" aria-hidden="true" tabindex="-1"></a><span class="in">band_palette &lt;- c(</span></span>
+<span id="cb15-173"><a href="#cb15-173" aria-hidden="true" tabindex="-1"></a><span class="in">  "Death (-1)" = "#8c1d18",</span></span>
+<span id="cb15-174"><a href="#cb15-174" aria-hidden="true" tabindex="-1"></a><span class="in">  "0 days"     = "#d64541",</span></span>
+<span id="cb15-175"><a href="#cb15-175" aria-hidden="true" tabindex="-1"></a><span class="in">  "1-7 days"   = "#f28e2b",</span></span>
+<span id="cb15-176"><a href="#cb15-176" aria-hidden="true" tabindex="-1"></a><span class="in">  "8-14 days"  = "#e6c229",</span></span>
+<span id="cb15-177"><a href="#cb15-177" aria-hidden="true" tabindex="-1"></a><span class="in">  "15-20 days" = "#88c057",</span></span>
+<span id="cb15-178"><a href="#cb15-178" aria-hidden="true" tabindex="-1"></a><span class="in">  "21-24 days" = "#2a9d8f",</span></span>
+<span id="cb15-179"><a href="#cb15-179" aria-hidden="true" tabindex="-1"></a><span class="in">  "25-28 days" = "#145369"</span></span>
+<span id="cb15-180"><a href="#cb15-180" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb15-181"><a href="#cb15-181" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-182"><a href="#cb15-182" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(shift_df, aes(x = prob, y = fct_rev(group), fill = band)) +</span></span>
+<span id="cb15-183"><a href="#cb15-183" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_col(position = position_stack(reverse = TRUE), width = 0.62, color = "white", linewidth = 0.35) +</span></span>
+<span id="cb15-184"><a href="#cb15-184" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_text(</span></span>
+<span id="cb15-185"><a href="#cb15-185" aria-hidden="true" tabindex="-1"></a><span class="in">    data = shift_df |&gt; filter(band == "Death (-1)"),</span></span>
+<span id="cb15-186"><a href="#cb15-186" aria-hidden="true" tabindex="-1"></a><span class="in">    aes(x = prob / 2, label = paste0("Death\n", percent(prob, accuracy = 0.1))),</span></span>
+<span id="cb15-187"><a href="#cb15-187" aria-hidden="true" tabindex="-1"></a><span class="in">    color = "white", fontface = "bold", size = 3.3</span></span>
+<span id="cb15-188"><a href="#cb15-188" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb15-189"><a href="#cb15-189" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_manual(values = band_palette, name = "28-Day OSFD Band") +</span></span>
+<span id="cb15-190"><a href="#cb15-190" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(), expand = c(0, 0.01)) +</span></span>
+<span id="cb15-191"><a href="#cb15-191" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb15-192"><a href="#cb15-192" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "How the Trial Drug Shifts 28-Day Organ Support-Free Days by Subpopulation",</span></span>
+<span id="cb15-193"><a href="#cb15-193" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = sprintf(</span></span>
+<span id="cb15-194"><a href="#cb15-194" aria-hidden="true" tabindex="-1"></a><span class="in">      "Majority (+1x, OR = 1.40): mortality %.1f%% -&gt; %.1f%% (%.1f pp) | Minority (-2x, OR = 0.51): %.1f%% -&gt; %.1f%% (+%.1f pp)",</span></span>
+<span id="cb15-195"><a href="#cb15-195" aria-hidden="true" tabindex="-1"></a><span class="in">      100 * m_ctrl, 100 * m_maj, 100 * (m_maj - m_ctrl),</span></span>
+<span id="cb15-196"><a href="#cb15-196" aria-hidden="true" tabindex="-1"></a><span class="in">      100 * m_ctrl, 100 * m_m2,  100 * (m_m2  - m_ctrl)</span></span>
+<span id="cb15-197"><a href="#cb15-197" aria-hidden="true" tabindex="-1"></a><span class="in">    ),</span></span>
+<span id="cb15-198"><a href="#cb15-198" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Proportion of Patients",</span></span>
+<span id="cb15-199"><a href="#cb15-199" aria-hidden="true" tabindex="-1"></a><span class="in">    y = NULL,</span></span>
+<span id="cb15-200"><a href="#cb15-200" aria-hidden="true" tabindex="-1"></a><span class="in">    caption = "Proportional odds shift: logit P(Y &lt;= k | arm) = tau_k - beta * arm. Death (-1) is anchored on the left; higher OSFD bands extend rightward."</span></span>
+<span id="cb15-201"><a href="#cb15-201" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb15-202"><a href="#cb15-202" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther() +</span></span>
+<span id="cb15-203"><a href="#cb15-203" aria-hidden="true" tabindex="-1"></a><span class="in">  guides(fill = guide_legend(nrow = 1))</span></span>
+<span id="cb15-204"><a href="#cb15-204" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-205"><a href="#cb15-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-206"><a href="#cb15-206" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.3 The 99-scenario grid, exact cancellation contour, and mortality sign reversal</span></span>
+<span id="cb15-207"><a href="#cb15-207" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-208"><a href="#cb15-208" aria-hidden="true" tabindex="-1"></a>We evaluate the full requested 2D domain across 99 scenarios:</span>
+<span id="cb15-209"><a href="#cb15-209" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-210"><a href="#cb15-210" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minority prevalence (**$p_{\text{min}}$): 11 values from 1% to 49% (<span class="in">`0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49`</span>).</span>
+<span id="cb15-211"><a href="#cb15-211" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Minority negative effect multiplier (**$m$): 9 values from 0 to 2.0 in steps of 0.25 (<span class="in">`0.00, 0.25, ..., 2.00`</span>).</span>
+<span id="cb15-212"><a href="#cb15-212" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-213"><a href="#cb15-213" aria-hidden="true" tabindex="-1"></a><span class="fu">### Why a mixture breaks proportional odds (and can reverse mortality vs OSFD sign)</span></span>
+<span id="cb15-214"><a href="#cb15-214" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-215"><a href="#cb15-215" aria-hidden="true" tabindex="-1"></a>Subgroup-specific proportional odds hold by construction, but mixing two opposing proportional odds shifts violates marginal proportional odds: the pooled odds ratio varies across cutpoints!</span>
+<span id="cb15-216"><a href="#cb15-216" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-217"><a href="#cb15-217" aria-hidden="true" tabindex="-1"></a>For every $(p_{\text{min}}, m)$ cell, <span class="in">`compute_population_truth()`</span> computes the balanced population proportional-odds projection (<span class="in">`beta_all_proj`</span>, <span class="in">`or_all_proj`</span>), i.e. the single log-OR minimizing KL divergence against the exact population mixture probabilities with equal arm weights (½ control, ½ treated). Rather than relying on the linear log-OR approximation $p_{\text{min}} = 1 / (1 + m)$, we solve numerically via **`uniroot()`** for the exact curve where <span class="in">`beta_all_proj == 0`</span>.</span>
+<span id="cb15-218"><a href="#cb15-218" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-219"><a href="#cb15-219" aria-hidden="true" tabindex="-1"></a><span class="in">```{r build-grid}</span></span>
+<span id="cb15-220"><a href="#cb15-220" aria-hidden="true" tabindex="-1"></a><span class="in">p_min_grid     &lt;- c(0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49)</span></span>
+<span id="cb15-221"><a href="#cb15-221" aria-hidden="true" tabindex="-1"></a><span class="in">harm_mult_grid &lt;- seq(0, 2, by = 0.25)</span></span>
+<span id="cb15-222"><a href="#cb15-222" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-223"><a href="#cb15-223" aria-hidden="true" tabindex="-1"></a><span class="in"># Seamless tile boundaries for uneven endpoints (1%, 49%)</span></span>
+<span id="cb15-224"><a href="#cb15-224" aria-hidden="true" tabindex="-1"></a><span class="in">p_breaks_mid &lt;- (head(p_min_grid, -1) + tail(p_min_grid, -1)) / 2</span></span>
+<span id="cb15-225"><a href="#cb15-225" aria-hidden="true" tabindex="-1"></a><span class="in">p_bounds_tbl &lt;- tibble(</span></span>
+<span id="cb15-226"><a href="#cb15-226" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min  = p_min_grid,</span></span>
+<span id="cb15-227"><a href="#cb15-227" aria-hidden="true" tabindex="-1"></a><span class="in">  p_xmin = c(0.00, p_breaks_mid),</span></span>
+<span id="cb15-228"><a href="#cb15-228" aria-hidden="true" tabindex="-1"></a><span class="in">  p_xmax = c(p_breaks_mid, 0.50)</span></span>
+<span id="cb15-229"><a href="#cb15-229" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb15-230"><a href="#cb15-230" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-231"><a href="#cb15-231" aria-hidden="true" tabindex="-1"></a><span class="in">scenario_grid &lt;- crossing(</span></span>
+<span id="cb15-232"><a href="#cb15-232" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min     = p_min_grid,</span></span>
+<span id="cb15-233"><a href="#cb15-233" aria-hidden="true" tabindex="-1"></a><span class="in">  harm_mult = harm_mult_grid</span></span>
+<span id="cb15-234"><a href="#cb15-234" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
+<span id="cb15-235"><a href="#cb15-235" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(p_bounds_tbl, by = "p_min") |&gt;</span></span>
+<span id="cb15-236"><a href="#cb15-236" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
+<span id="cb15-237"><a href="#cb15-237" aria-hidden="true" tabindex="-1"></a><span class="in">    m_ymin      = harm_mult - 0.125,</span></span>
+<span id="cb15-238"><a href="#cb15-238" aria-hidden="true" tabindex="-1"></a><span class="in">    m_ymax      = harm_mult + 0.125,</span></span>
+<span id="cb15-239"><a href="#cb15-239" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_id = row_number()</span></span>
+<span id="cb15-240"><a href="#cb15-240" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb15-241"><a href="#cb15-241" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(truth = map2(p_min, harm_mult, ~ compute_population_truth(</span></span>
+<span id="cb15-242"><a href="#cb15-242" aria-hidden="true" tabindex="-1"></a><span class="in">    tau = tau_ctrl, beta_maj = beta_maj, p_min = .x, harm_mult = .y</span></span>
+<span id="cb15-243"><a href="#cb15-243" aria-hidden="true" tabindex="-1"></a><span class="in">  ))) |&gt;</span></span>
+<span id="cb15-244"><a href="#cb15-244" aria-hidden="true" tabindex="-1"></a><span class="in">  unnest(truth)</span></span>
+<span id="cb15-245"><a href="#cb15-245" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-246"><a href="#cb15-246" aria-hidden="true" tabindex="-1"></a><span class="in"># Solve numerically for the exact zero-projection contour: beta_all_proj(p_min, m) == 0</span></span>
+<span id="cb15-247"><a href="#cb15-247" aria-hidden="true" tabindex="-1"></a><span class="in">solve_cancel_p &lt;- function(m) {</span></span>
+<span id="cb15-248"><a href="#cb15-248" aria-hidden="true" tabindex="-1"></a><span class="in">  f &lt;- function(p) compute_population_truth(tau_ctrl, beta_maj, p, m)$beta_all_proj</span></span>
+<span id="cb15-249"><a href="#cb15-249" aria-hidden="true" tabindex="-1"></a><span class="in">  if (f(0.001) * f(0.50) &gt; 0) return(NA_real_)</span></span>
+<span id="cb15-250"><a href="#cb15-250" aria-hidden="true" tabindex="-1"></a><span class="in">  uniroot(f, interval = c(0.001, 0.50), tol = 1e-8)$root</span></span>
+<span id="cb15-251"><a href="#cb15-251" aria-hidden="true" tabindex="-1"></a><span class="in">}</span></span>
+<span id="cb15-252"><a href="#cb15-252" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-253"><a href="#cb15-253" aria-hidden="true" tabindex="-1"></a><span class="in">cancel_curve &lt;- tibble(harm_mult = seq(1.05, 2.00, length.out = 80)) |&gt;</span></span>
+<span id="cb15-254"><a href="#cb15-254" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(p_min = map_dbl(harm_mult, solve_cancel_p)) |&gt;</span></span>
+<span id="cb15-255"><a href="#cb15-255" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(!is.na(p_min), p_min &lt;= 0.50)</span></span>
+<span id="cb15-256"><a href="#cb15-256" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-257"><a href="#cb15-257" aria-hidden="true" tabindex="-1"></a><span class="in">p_cancel_at_2 &lt;- tail(cancel_curve$p_min, 1)</span></span>
+<span id="cb15-258"><a href="#cb15-258" aria-hidden="true" tabindex="-1"></a><span class="in">n_cells_gt_1  &lt;- sum(scenario_grid$or_all_proj &gt; 1)</span></span>
+<span id="cb15-259"><a href="#cb15-259" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-260"><a href="#cb15-260" aria-hidden="true" tabindex="-1"></a><span class="in"># Asymptotic homogeneous majority power at N = 1,040</span></span>
+<span id="cb15-261"><a href="#cb15-261" aria-hidden="true" tabindex="-1"></a><span class="in">se_homog_1040 &lt;- sqrt(3 / (1040 * 0.25 * info_7))</span></span>
+<span id="cb15-262"><a href="#cb15-262" aria-hidden="true" tabindex="-1"></a><span class="in">power_homog   &lt;- pnorm(beta_maj / se_homog_1040 - qnorm(0.975))</span></span>
+<span id="cb15-263"><a href="#cb15-263" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-264"><a href="#cb15-264" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
+<span id="cb15-265"><a href="#cb15-265" aria-hidden="true" tabindex="-1"></a><span class="in">  "Exact zero-projection contour at m = 2: p_min = %.2f%% (linear approx 1/(1+m) = 33.33%%)\n",</span></span>
+<span id="cb15-266"><a href="#cb15-266" aria-hidden="true" tabindex="-1"></a><span class="in">  100 * p_cancel_at_2</span></span>
+<span id="cb15-267"><a href="#cb15-267" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
+<span id="cb15-268"><a href="#cb15-268" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
+<span id="cb15-269"><a href="#cb15-269" aria-hidden="true" tabindex="-1"></a><span class="in">  "Cells with balanced pooled OR &gt; 1: %d / %d | Homogeneous majority power (N=1,040, alpha=0.05): %.1f%%\n",</span></span>
+<span id="cb15-270"><a href="#cb15-270" aria-hidden="true" tabindex="-1"></a><span class="in">  n_cells_gt_1, nrow(scenario_grid), 100 * power_homog</span></span>
+<span id="cb15-271"><a href="#cb15-271" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
+<span id="cb15-272"><a href="#cb15-272" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb15-273"><a href="#cb15-273" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-274"><a href="#cb15-274" aria-hidden="true" tabindex="-1"></a>::: callout-important</span>
+<span id="cb15-275"><a href="#cb15-275" aria-hidden="true" tabindex="-1"></a><span class="fu">### Subtlety of Non-Proportional Odds: Pooled OSFD Benefit Can Coexist With Higher All-Comer Mortality!</span></span>
+<span id="cb15-276"><a href="#cb15-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-277"><a href="#cb15-277" aria-hidden="true" tabindex="-1"></a>Inspect the exact cutpoint-specific pooled odds ratios at $p_{\text{min}} = 30\%$ and $m = 2.0$ (<span class="in">`or_all_proj =`</span> <span class="in">`r sprintf("%.4f", filter(scenario_grid, p_min == 0.30, harm_mult == 2.0)$or_all_proj)`</span>):</span>
 <span id="cb15-278"><a href="#cb15-278" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb15-279"><a href="#cb15-279" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-280"><a href="#cb15-280" aria-hidden="true" tabindex="-1"></a><span class="in">```{r mixture-sign-reversal}</span></span>
@@ -3046,7 +3049,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb15-300"><a href="#cb15-300" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
 <span id="cb15-301"><a href="#cb15-301" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb15-302"><a href="#cb15-302" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-303"><a href="#cb15-303" aria-hidden="true" tabindex="-1"></a>Look closely at that table: at **30% minority and $-2\times$ harm**, the pooled proportional-odds projection is **`r sprintf("%.4f", ex_rev$or_all_proj)`** (technically favorable on the composite OSFD scale because survivor recovery improves at upper cutpoints), **even though overall 28-day mortality across the entire trial population actually worsens from `r percent(ex_rev$mort_ctrl, accuracy = 0.01)` to `r percent(ex_rev$mort_mix, accuracy = 0.01)`**! Equating a green "OR &gt; 1" region with improved population survival would therefore be clinically misleading.</span>
+<span id="cb15-303"><a href="#cb15-303" aria-hidden="true" tabindex="-1"></a>Look closely at that table: at 30% minority and $-2\times$ harm, the pooled proportional-odds projection is <span class="in">`r sprintf("%.4f", ex_rev$or_all_proj)`</span> (technically favorable on the composite OSFD scale because survivor recovery improves at upper cutpoints), even though overall 28-day mortality across the entire trial population actually worsens from <span class="in">`r percent(ex_rev$mort_ctrl, accuracy = 0.01)`</span> to <span class="in">`r percent(ex_rev$mort_mix, accuracy = 0.01)`</span>! Equating a green "OR <span class="sc">\&gt;</span> 1" region with improved population survival would therefore be clinically misleading.</span>
 <span id="cb15-304"><a href="#cb15-304" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-305"><a href="#cb15-305" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-theoretical-surface, fig.width=10.5, fig.height=5.2}</span></span>
 <span id="cb15-306"><a href="#cb15-306" aria-hidden="true" tabindex="-1"></a><span class="in">p_or &lt;- ggplot(scenario_grid) +</span></span>
@@ -3098,38 +3101,38 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb15-352"><a href="#cb15-352" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-353"><a href="#cb15-353" aria-hidden="true" tabindex="-1"></a>Across **`r n_cells_gt_1` of our `r nrow(scenario_grid)` sampled grid cells**, the balanced pooled ordinal OR remains strictly above `1.00`, even when treated minority patients face up to **`r sprintf("+%.1f", 1000 * max(scenario_grid$delta_mort_min))` excess deaths per 1,000** (<span class="in">`r sprintf("+%.1f pp", 100 * max(scenario_grid$delta_mort_min))`</span>).</span>
 <span id="cb15-354"><a href="#cb15-354" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-355"><a href="#cb15-355" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.4 Decision Taxonomy, Harm Metrics &amp; Explicit Denominators</span></span>
+<span id="cb15-355"><a href="#cb15-355" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.4 Decision taxonomy, harm metrics, and explicit denominators</span></span>
 <span id="cb15-356"><a href="#cb15-356" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-357"><a href="#cb15-357" aria-hidden="true" tabindex="-1"></a>To avoid conflating statistical estimation with clinical policy, we standardize all terminology and denominators across Chapters 2–6:</span>
 <span id="cb15-358"><a href="#cb15-358" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-359"><a href="#cb15-359" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>**Three-Way All-Comer Trial Decisions:**</span>
-<span id="cb15-360"><a href="#cb15-360" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Positive:** Trial crosses its superiority threshold ($\text{OR} &gt; 1$).</span>
-<span id="cb15-361"><a href="#cb15-361" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Negative:** Trial crosses its harm threshold ($\text{OR} &lt; 1$).</span>
-<span id="cb15-362"><a href="#cb15-362" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Indeterminate:** Neither directional boundary is crossed. Importantly, `"Indeterminate"` is **not** equivalence—in Design (d) we explicitly separate *Early Futility* stops ($\Pr(\text{OR} &gt; 1.20) &lt; 0.05$) from *Inconclusive Final* analyses.</span>
-<span id="cb15-363"><a href="#cb15-363" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>**Probability of a Positive Pooled Decision When the Minority Is Harmed (Decision Frequency):**</span>
-<span id="cb15-364"><a href="#cb15-364" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>For cells with $m &gt; 0$, this equals $P(\text{Trial declares Positive})$. When $m = 0$ (neutral in the minority), a positive decision causes zero excess minority harm by construction. Note that a positive pooled decision can be *statistically accurate* for the pooled estimand (`or_all_proj &gt; 1`) while being *clinically unsafe* as an undifferentiated treatment policy for the minority!</span>
-<span id="cb15-365"><a href="#cb15-365" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>**Policy-Conditional Post-Trial Mortality Projections (Three Distinct Denominators):**  </span>
-<span id="cb15-366"><a href="#cb15-366" aria-hidden="true" tabindex="-1"></a>   Assuming an illustrative universal-adoption policy (all eligible patients receive the drug if the trial declares Positive; usual care otherwise; future risks match the trial):</span>
-<span id="cb15-367"><a href="#cb15-367" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Per 1,000 future minority candidates** (unconditional over trial realizations): $1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)$.</span>
-<span id="cb15-368"><a href="#cb15-368" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Per 1,000 treated minority patients** (conditional on adoption): $1{,}000 \times \Delta\text{Mort}_{\text{min}}(m)$ (e.g., <span class="in">`+152.5`</span> at $-2\times$ harm).</span>
-<span id="cb15-369"><a href="#cb15-369" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Per 1,000 future all-comers (minority contribution):** $1{,}000 \times p_{\text{min}} \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)$.</span>
-<span id="cb15-370"><a href="#cb15-370" aria-hidden="true" tabindex="-1"></a><span class="ss">   - </span>**Net all-comer deaths per 1,000 future patients** (combining majority survival benefit and minority harm): $1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{all}}(p_{\text{min}}, m)$ (negative = net lives saved overall, which can still coexist with substantial preventable minority deaths!).</span>
-<span id="cb15-371"><a href="#cb15-371" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>**In-Trial Minority Exposure:**  </span>
-<span id="cb15-372"><a href="#cb15-372" aria-hidden="true" tabindex="-1"></a>   Mean number of enrolled minority trial participants assigned to the active arm (<span class="in">`mean_n_min_trt`</span>), and expected in-trial excess minority deaths relative to usual care (<span class="in">`mean_n_min_trt * delta_mort_min`</span>). Note that shorter trials (early stopping) mechanically enroll fewer participants; comparing total lives saved across designs would additionally require a common calendar horizon and post-stop treatment policy.</span>
+<span id="cb15-359"><a href="#cb15-359" aria-hidden="true" tabindex="-1"></a><span class="ss">1.  </span>**Three-way all-comer trial decisions:**</span>
+<span id="cb15-360"><a href="#cb15-360" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>**Positive:** Trial crosses its superiority threshold ($\text{OR} &gt; 1$).</span>
+<span id="cb15-361"><a href="#cb15-361" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>**Negative:** Trial crosses its harm threshold ($\text{OR} &lt; 1$).</span>
+<span id="cb15-362"><a href="#cb15-362" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>**Indeterminate:** Neither directional boundary is crossed. Importantly, <span class="in">`"Indeterminate"`</span> is not equivalence - in Design (d) we explicitly separate *Early Futility* stops ($\Pr(\text{OR} &gt; 1.20) &lt; 0.05$) from *Inconclusive Final* analyses.</span>
+<span id="cb15-363"><a href="#cb15-363" aria-hidden="true" tabindex="-1"></a><span class="ss">2.  </span>**Probability of a positive pooled decision when the minority is harmed:**</span>
+<span id="cb15-364"><a href="#cb15-364" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>For cells with $m &gt; 0$, this equals $P(\text{Trial declares Positive})$. When $m = 0$ (neutral in the minority), a positive decision causes zero excess minority harm by construction. Note that a positive pooled decision can be *statistically accurate* for the pooled estimand (`or_all_proj &gt; 1`) while being *clinically unsafe* as an undifferentiated treatment policy for the minority!</span>
+<span id="cb15-365"><a href="#cb15-365" aria-hidden="true" tabindex="-1"></a><span class="ss">3.  </span>**Policy-conditional post-trial mortality projections (i.e. three different denominators):**\</span>
+<span id="cb15-366"><a href="#cb15-366" aria-hidden="true" tabindex="-1"></a>    Assuming an illustrative universal-adoption policy (all eligible patients receive the drug if the trial declares Positive; usual care otherwise; future risks match the trial):</span>
+<span id="cb15-367"><a href="#cb15-367" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>**Per 1,000 future minority candidates** (unconditional over trial realizations): $1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)$.</span>
+<span id="cb15-368"><a href="#cb15-368" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>**Per 1,000 treated minority patients** (conditional on adoption): $1{,}000 \times \Delta\text{Mort}_{\text{min}}(m)$ (e.g., <span class="in">`+152.5`</span> at $-2\times$ harm).</span>
+<span id="cb15-369"><a href="#cb15-369" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>**Per 1,000 future all-comers (minority contribution):** $1{,}000 \times p_{\text{min}} \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{min}}(m)$.</span>
+<span id="cb15-370"><a href="#cb15-370" aria-hidden="true" tabindex="-1"></a><span class="ss">    - </span>**Net all-comer deaths per 1,000 future patients** (combining majority survival benefit and minority harm): $1{,}000 \times P(\text{Positive}) \times \Delta\text{Mort}_{\text{all}}(p_{\text{min}}, m)$ (negative = net lives saved overall, which can still coexist with substantial preventable minority deaths!).</span>
+<span id="cb15-371"><a href="#cb15-371" aria-hidden="true" tabindex="-1"></a><span class="ss">4.  </span>**In-trial minority exposure:**\</span>
+<span id="cb15-372"><a href="#cb15-372" aria-hidden="true" tabindex="-1"></a>    Mean number of enrolled minority trial participants assigned to the active arm (<span class="in">`mean_n_min_trt`</span>), and expected in-trial excess minority deaths relative to usual care (<span class="in">`mean_n_min_trt * delta_mort_min`</span>). Note that shorter trials (early stopping) mechanically enroll fewer participants; comparing total lives saved across designs would additionally require a common calendar horizon and post-stop treatment policy.</span>
 <span id="cb15-373"><a href="#cb15-373" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-374"><a href="#cb15-374" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.5 Generating the 1,000-Replicate Common Random Number (CRN) Pool</span></span>
+<span id="cb15-374"><a href="#cb15-374" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1.5 Generating the 1,000-replicate Common Random Number (CRN) pool</span></span>
 <span id="cb15-375"><a href="#cb15-375" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-376"><a href="#cb15-376" aria-hidden="true" tabindex="-1"></a>We generate **$R = 1{,}000$ independent trial replicates** of size $N_{\max} = 1{,}040$ (4× larger than v1, cutting single-cell Monte Carlo SE in half to at most $\pm 1.58$ percentage points at $p = 0.50$). Each patient $(i, r)$ receives three independent $\text{Uniform}(0, 1)$ latent variates:</span>
+<span id="cb15-376"><a href="#cb15-376" aria-hidden="true" tabindex="-1"></a>We generate $R = 1{,}000$ independent trial replicates of size $N_{\max} = 1{,}040$ (keeping single-cell Monte Carlo SE to at most $\pm 1.58$ percentage points at $p = 0.50$). Each patient $(i, r)$ receives three independent $\text{Uniform}(0, 1)$ latent variates:</span>
 <span id="cb15-377"><a href="#cb15-377" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-378"><a href="#cb15-378" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`u_sub`</span>: subgroup membership (<span class="in">`u_sub &lt; p_min`</span>), providing monotone coupling across prevalences.</span>
 <span id="cb15-379"><a href="#cb15-379" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`u_out`</span>: rank-coupled potential outcomes via inverse-CDF mapping (<span class="in">`Y(0)`</span> and <span class="in">`Y(1)`</span>).</span>
 <span id="cb15-380"><a href="#cb15-380" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span><span class="in">`u_arm`</span>: treatment assignment (<span class="in">`u_arm &lt; pi_k`</span>), identical across fixed designs (a)–(b) ($\pi = 0.50$) and smoothly coupled under RAR in designs (c)–(d).</span>
 <span id="cb15-381"><a href="#cb15-381" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-382"><a href="#cb15-382" aria-hidden="true" tabindex="-1"></a>Because all 99 scenarios reuse the same 1,000 patient-sequence matrices, **within-scenario contrasts across Designs (a)–(d) enjoy dramatic variance reduction**, while adjacent cells in the heatmap are positively correlated (which we note whenever summarizing across cells).</span>
+<span id="cb15-382"><a href="#cb15-382" aria-hidden="true" tabindex="-1"></a>Because all 99 scenarios reuse the same 1,000 patient-sequence matrices, within-scenario contrasts across Designs (a)–(d) enjoy dramatic variance reduction, while adjacent cells in the heatmap are positively correlated (which we note whenever summarizing across cells).</span>
 <span id="cb15-383"><a href="#cb15-383" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb15-384"><a href="#cb15-384" aria-hidden="true" tabindex="-1"></a><span class="in">```{r generate-crn-pool}</span></span>
 <span id="cb15-385"><a href="#cb15-385" aria-hidden="true" tabindex="-1"></a><span class="in">config &lt;- list(</span></span>
-<span id="cb15-386"><a href="#cb15-386" aria-hidden="true" tabindex="-1"></a><span class="in">  study_name          = "PANTHER-Anchored Simplified Single-Intervention Trial (v2)",</span></span>
+<span id="cb15-386"><a href="#cb15-386" aria-hidden="true" tabindex="-1"></a><span class="in">  study_name          = "PANTHER-Anchored Simplified Single-Intervention Trial",</span></span>
 <span id="cb15-387"><a href="#cb15-387" aria-hidden="true" tabindex="-1"></a><span class="in">  n_total             = 1040L,</span></span>
 <span id="cb15-388"><a href="#cb15-388" aria-hidden="true" tabindex="-1"></a><span class="in">  block_sizes         = c(260L, 260L, 260L, 260L),</span></span>
 <span id="cb15-389"><a href="#cb15-389" aria-hidden="true" tabindex="-1"></a><span class="in">  interim_n           = c(260L, 520L, 780L, 1040L),</span></span>
@@ -3187,7 +3190,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 <span id="cb15-441"><a href="#cb15-441" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
 <span id="cb15-442"><a href="#cb15-442" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb15-443"><a href="#cb15-443" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-444"><a href="#cb15-444" aria-hidden="true" tabindex="-1"></a>Next, **[Chapter 2](02-design-a-frequentist.qmd)** loads `data/01_config.rds` and `data/01_crn_pool.rds` to simulate **Design (a): the standard fixed-sample frequentist proportional odds trial**.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb15-444"><a href="#cb15-444" aria-hidden="true" tabindex="-1"></a>Next, <span class="co">[</span><span class="ot">**Chapter 2**</span><span class="co">](02-design-a-frequentist.qmd)</span> loads <span class="in">`data/01_config.rds`</span> and <span class="in">`data/01_crn_pool.rds`</span> to simulate Design (a): the standard fixed-sample frequentist proportional odds trial.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 

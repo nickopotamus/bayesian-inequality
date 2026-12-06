@@ -1,0 +1,644 @@
+---
+title: "Quick Primer: PROSEVA (Simple Binary 28-Day Mortality)"
+subtitle: "An Accessible, Zero-Ordinal-Math Walkthrough of All Four Trial Designs Using Pure R, tidyverse & brms"
+---
+
+::: pipeline-box
+**Who this page is for:** *Start here if you want the core statistical and clinical intuition without ordinal proportional-odds math!*\
+**Clinical anchor:** [PROSEVA](https://www.nejm.org/doi/full/10.1056/NEJMoa1214103) (*Prone Positioning in Severe ARDS*; Guérin et al., *NEJM* 2013) — simple binary 28-day mortality (alive vs. dead).\
+**Outputs:** `data/00_proseva_results.rds` (standalone primer dataset; Chapters 1–6 then extend the same framework to PANTHER's ordinal 28-day OSFD endpoint).
+:::
+
+## 0.1 Why start with PROSEVA?
+
+Chapters 1–6 model the modern PANTHER platform trial, whose primary endpoint is an ordinal composite (28-day Organ Support-Free Days) analysed with cumulative logistic regression. Ordinal models are statistically powerful, but cumulative cutpoints, log-odds shifts, and non-collapsibility can obscure the central phenomenon for a casual reader.
+
+Here we demonstrate the exact same four trial designs on the simplest possible clinical outcome: did the patient die within 28 days (`1`) or survive (`0`)?
+
+### Anchoring to the landmark PROSEVA trial
+
+In [PROSEVA](https://www.nejm.org/doi/full/10.1056/NEJMoa1214103) (Guérin et al., *N Engl J Med* 2013), patients with severe ARDS were randomized to prone positioning vs. supine usual care:
+
+- **Original design:** Planned for $N = 456$ (228/arm) to detect a 15 percentage-point absolute mortality reduction (expected 60% $\to$ 45%, 90% power).
+- **Actual trial result:** Enrolled $N = 466$ (237 prone, 229 supine). Observed 28-day mortality dropped from 32.8% (`75/229`) in the supine control arm to 16.0% (`38/237`) in the prone arm—a 16.8 percentage-point absolute reduction.
+
+To build a clean, immediately intuitive binary experiment, we anchor directly to PROSEVA's scale and observed baseline:
+
+- **Maximum sample size:** $N = 464$ (232/arm in 1:1 fixed allocation; cleanly divisible into 4 sequential blocks of 116 patients: $n = 116, 232, 348, 464$).
+- **Control (usual care) 28-day mortality:** $p_0 = 33.0\%$ (matching PROSEVA's observed 32.8%).
+- **Majority treated 28-day mortality:** $p_{1,\text{maj}} = 18.0\%$ ($-15.0$ percentage points benefit, matching PROSEVA's planned 15% target and closely matching its observed 16.0% prone mortality; yields \~96% two-sided $\alpha = 0.05$ power in a homogeneous majority cohort).
+- **Minority treated 28-day mortality:** Runs linearly from no effect ($m = 0$) to twice the expected effect in the harmful direction ($m = 2$): $$p_{1,\text{min}}(m) = 33\% + 15\% \times m \in [33\%,\; 63\%]$$
+  - At $m = 0$: 33% mortality (`0 pp` change — neutral).
+  - At $m = 1$: 48% mortality (`+15 pp` — equal-and-opposite harm).
+  - At $m = 2$: 63% mortality (`+30 pp` — twice the expected effect in the harmful direction!).
+
+### Why binary risk difference makes the maths instantaneous
+
+Unlike odds ratios, absolute risk differences average linearly across subpopulations. If the minority makes up fraction $p_{\text{min}} \in [1\%, 49\%]$ of the trial, the true all-comer treated mortality is simply:
+
+$$p_{1,\text{all}} = (1 - p_{\text{min}})\cdot 18\% + p_{\text{min}}\cdot (33\% + 15m\%)$$
+
+Subtracting the 33% control mortality gives the exact pooled all-comer mortality change:
+
+$$\Delta_{\text{all}} = p_{1,\text{all}} - 33\% = -15\% \cdot \big(1 - (1 + m)\,p_{\text{min}}\big)$$
+
+Setting $\Delta_{\text{all}} = 0$ gives an exact cancellation curve:
+
+$$p_{\text{min}} = \frac{1}{1 + m}$$
+
+- Thus even when the minority suffers +30 percentage points of excess mortality ($m = 2$, dying at 63% vs. 33%), the pooled all-comer trial still saves lives on average for every minority prevalence below $1/3 = 33.3\%$!
+
+## 0.2 Setup & Visualizing the Exact Binary Mixture
+
+```{r setup}
+source("R/panther_helpers.R")
+library(brms)
+library(ggdist)
+library(posterior)
+library(gt)
+
+configure_cmdstan_brms()
+
+dir.create("data", showWarnings = FALSE, recursive = TRUE)
+
+# PROSEVA binary study parameters
+cfg_p <- list(
+  n_total         = 464L,
+  block_sizes     = c(116L, 116L, 116L, 116L),
+  interim_n       = c(116L, 232L, 348L, 464L),
+  n_reps          = 1000L,
+  p_ctrl          = 0.33,
+  arr_maj         = 0.15,   # Majority mortality drops 33% -> 18% (-15 pp)
+  p_maj           = 0.18,
+  rar_gamma       = 0.50,
+  rar_bounds      = c(0.20, 0.80),
+  early_eff_thr   = 0.99,
+  early_harm_thr  = 0.99,
+  early_fut_arr   = 0.05,   # Futility: <5% posterior prob of >= 5 pp mortality reduction
+  early_fut_thr   = 0.05,
+  final_thr       = 0.975,
+  p_min_grid      = c(0.01, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.49),
+  harm_mult_grid  = seq(0, 2, by = 0.25)
+)
+
+# Seamless tile boundaries for 1%-49% x 0-2x heatmaps
+p_mid <- (head(cfg_p$p_min_grid, -1) + tail(cfg_p$p_min_grid, -1)) / 2
+p_bnd <- tibble(p_min = cfg_p$p_min_grid, p_xmin = c(0.00, p_mid), p_xmax = c(p_mid, 0.50))
+
+grid_p <- crossing(p_min = cfg_p$p_min_grid, harm_mult = cfg_p$harm_mult_grid) |>
+  left_join(p_bnd, by = "p_min") |>
+  mutate(
+    scenario_id    = row_number(),
+    m_ymin         = harm_mult - 0.125,
+    m_ymax         = harm_mult + 0.125,
+    p_min_trt      = cfg_p$p_ctrl + cfg_p$arr_maj * harm_mult,
+    delta_mort_min = p_min_trt - cfg_p$p_ctrl,
+    p_all_trt      = (1 - p_min) * cfg_p$p_maj + p_min * p_min_trt,
+    delta_mort_all = p_all_trt - cfg_p$p_ctrl   # negative = pooled mortality reduction (benefit)
+  )
+
+cancel_p <- tibble(harm_mult = seq(1.041, 2.0, length.out = 200), p_min = 1 / (1 + harm_mult))
+```
+
+```{r plot-proseva-truth, fig.width=10.5, fig.height=4.8}
+p_bars <- tibble(
+  Group = factor(c(
+    "Majority Treated (-15 pp)",
+    "Usual Care Control (0 pp)",
+    "Minority Treated (-1x: +15 pp)",
+    "Minority Treated (-2x: +30 pp)"
+  ), levels = rev(c(
+    "Majority Treated (-15 pp)",
+    "Usual Care Control (0 pp)",
+    "Minority Treated (-1x: +15 pp)",
+    "Minority Treated (-2x: +30 pp)"
+  ))),
+  Mortality = c(0.18, 0.33, 0.48, 0.63),
+  Fill = c("#16a34a", "#64748b", "#ea580c", "#b91c1c")
+) |>
+  ggplot(aes(x = Mortality, y = Group, fill = Fill)) +
+  geom_col(width = 0.58) +
+  geom_text(aes(label = percent(Mortality, accuracy = 1)), hjust = -0.2, fontface = "bold", size = 3.5) +
+  scale_fill_identity() +
+  scale_x_continuous(limits = c(0, 0.76), labels = percent_format()) +
+  labs(
+    title = "A. 28-Day Mortality by Subpopulation",
+    subtitle = "Anchored to PROSEVA (33% control, -15 pp majority benefit)",
+    x = "28-Day Mortality Rate",
+    y = NULL
+  ) +
+  theme_panther()
+
+p_surf <- ggplot(grid_p) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax,
+                fill = -100 * delta_mort_all),
+            color = "white", linewidth = 0.22) +
+  geom_line(data = cancel_p, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.9) +
+  annotate("text", x = 0.16, y = 0.50, label = "Pooled mortality\nDECREASES (Benefit)",
+           color = "#14532d", fontface = "bold", size = 3.0) +
+  annotate("text", x = 0.43, y = 1.68, label = "Pooled mortality\nINCREASES (Harm)",
+           color = "#7f1d1d", fontface = "bold", size = 3.0) +
+  scale_fill_gradient2(
+    low = "#b2182b", mid = "#f8fafc", high = "#1b7837",
+    midpoint = 0, limits = c(-10, 16),
+    name = "Pooled Mortality Reduction (pp)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "B. Exact Pooled All-Comer Mortality Reduction",
+    subtitle = "Dashed line: exact linear cancellation p_min = 1 / (1 + m)",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect"
+  ) +
+  theme_panther()
+
+p_bars + p_surf + plot_layout(widths = c(1, 1.3))
+```
+
+## 0.3 Binary bayesian inference: Exact beta-binomial and live `brms` logistic regression
+
+With a binary death outcome (`0 = alive`, `1 = dead`), Bayesian analysis is remarkably transparent—we can write it in two completely equivalent ways:
+
+1.  **Exact Conjugate Beta-Binomial (Closed-Form, Zero Approximation):**\
+    Place a flat $\text{Beta}(1, 1)$ prior on each arm's mortality rate ($p_0$ control, $p_1$ treated). After observing $d_0$ deaths in $n_0$ controls and $d_1$ deaths in $n_1$ treated patients, the exact posteriors are: $$p_0 \mid \text{data} \sim \text{Beta}(1 + d_0,\; 1 + n_0 - d_0), \qquad p_1 \mid \text{data} \sim \text{Beta}(1 + d_1,\; 1 + n_1 - d_1)$$ The exact posterior probability of benefit $\Pr(p_1 < p_0 \mid \text{data})$ is a one-line exact order-statistic identity in base R: `1 - phyper(d1, n1 + 1, n0 + 1, d1 + d0 + 1)`!
+2.  **Live `brms` Bernoulli Logistic Regression (`brm(dead ~ arm, family = bernoulli("logit"))`):**\
+    Fits the exact same binary data in Stan with weakly informative priors, letting us inspect full HMC posterior draws of the **mortality risk difference** (`p_ctrl - p_trt`, in percentage points!).
+
+Below, we fit four concrete single trials ($N = 464$) with live `brms` + CmdStan and confirm that `brms` HMC and the exact Beta-Binomial formula agree almost identically.
+
+```{r proseva-brms-case-studies, fig.width=10.2, fig.height=4.8}
+set.seed(20261126L)
+# Shared CRN pool for all 1,000 replicates of size N = 464
+pool_p <- list(
+  u_sub = matrix(runif(cfg_p$n_total * cfg_p$n_reps), nrow = cfg_p$n_total, ncol = cfg_p$n_reps),
+  u_out = matrix(runif(cfg_p$n_total * cfg_p$n_reps), nrow = cfg_p$n_total, ncol = cfg_p$n_reps),
+  u_arm = matrix(runif(cfg_p$n_total * cfg_p$n_reps), nrow = cfg_p$n_total, ncol = cfg_p$n_reps)
+)
+
+make_binary_trial_df <- function(p_min, harm_mult, rep = 7L) {
+  is_min <- pool_p$u_sub[, rep] < p_min
+  arm    <- as.integer(pool_p$u_arm[, rep] < 0.50)
+  p_death <- ifelse(arm == 0L, cfg_p$p_ctrl,
+                    ifelse(is_min, cfg_p$p_ctrl + cfg_p$arr_maj * harm_mult, cfg_p$p_maj))
+  dead   <- as.integer(pool_p$u_out[, rep] < p_death)
+  tibble(dead = dead, arm = arm, is_min = is_min)
+}
+
+demo_specs <- tibble(
+  label = factor(c(
+    "5% minority, -2x harm (+30 pp)\nStrong pooled mortality drop",
+    "20% minority, -1x harm (+15 pp)\nDiluted pooled benefit",
+    "35% minority, -2x harm (+30 pp)\nRight across exact cancellation",
+    "49% minority, -2x harm (+30 pp)\nMinority harm dominates trial"
+  ), levels = c(
+    "5% minority, -2x harm (+30 pp)\nStrong pooled mortality drop",
+    "20% minority, -1x harm (+15 pp)\nDiluted pooled benefit",
+    "35% minority, -2x harm (+30 pp)\nRight across exact cancellation",
+    "49% minority, -2x harm (+30 pp)\nMinority harm dominates trial"
+  )),
+  p_min     = c(0.05, 0.20, 0.35, 0.49),
+  harm_mult = c(2.0,  1.0,  2.0,  2.0)
+)
+
+# Compile Bernoulli brms model once via cmdstanr, then reuse across the 4 case studies
+df_first <- make_binary_trial_df(0.05, 2.0, rep = 7L)
+brms_bin_template <- brm(
+  formula = dead ~ arm,
+  data    = df_first,
+  family  = bernoulli("logit"),
+  prior   = c(prior(normal(0, 1.0), class = "b"), prior(normal(0, 2.5), class = "Intercept")),
+  backend = "cmdstanr",
+  chains = 4L, iter = 2000L, warmup = 1000L,
+  cores = min(4L, parallel::detectCores()),
+  seed = 7101L, silent = 2, refresh = 0
+)
+
+bin_case_fits <- pmap(demo_specs, function(label, p_min, harm_mult) {
+  df <- make_binary_trial_df(p_min, harm_mult, rep = 7L)
+  fit <- update(brms_bin_template, newdata = df, recompile = NULL,
+                chains = 4L, iter = 2000L, warmup = 1000L,
+                cores = min(4L, parallel::detectCores()),
+                seed = 7100L + round(100 * p_min), silent = 2, refresh = 0)
+  # Posterior draws of absolute mortality reduction: p_ctrl - p_trt (in percentage points)
+  ep <- posterior_epred(fit, newdata = tibble(arm = c(0L, 1L)))
+  arr_pp <- 100 * (ep[, 1] - ep[, 2]) # positive = mortality reduced (benefit!)
+
+  d0 <- sum(df$dead[df$arm == 0L]); n0 <- sum(df$arm == 0L)
+  d1 <- sum(df$dead[df$arm == 1L]); n1 <- sum(df$arm == 1L)
+  exact_bb <- 1 - phyper(d1, n1 + 1, n0 + 1, d1 + d0 + 1)
+
+  list(
+    draws = tibble(label = label, arr_pp = arr_pp),
+    meta  = tibble(
+      label = label,
+      hmc_prob_ben = mean(arr_pp > 0),
+      bb_prob_ben  = exact_bb,
+      txt = sprintf("brms P(Benefit) = %s\n(Exact Beta-Bin = %s)",
+                    percent(mean(arr_pp > 0), accuracy = 0.1),
+                    percent(exact_bb, accuracy = 0.1))
+    )
+  )
+})
+
+bin_draws <- map_dfr(bin_case_fits, "draws")
+bin_meta  <- map_dfr(bin_case_fits, "meta")
+
+ggplot(bin_draws, aes(x = arr_pp, y = fct_rev(label), fill = after_stat(x > 0))) +
+  stat_halfeye(.width = c(0.50, 0.95), slab_alpha = 0.78, point_interval = median_qi) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "#0f172a", linewidth = 0.8) +
+  geom_text(data = bin_meta, aes(x = 30, y = fct_rev(label), label = txt),
+            inherit.aes = FALSE, fontface = "bold", size = 2.9, hjust = 1, color = "#1e293b") +
+  scale_fill_manual(
+    values = c("FALSE" = "#ef4444", "TRUE" = "#16a34a"),
+    labels = c("Mortality Increased (Harm)", "Mortality Reduced (Benefit)"),
+    name = "Posterior Mass (brms Bernoulli HMC)"
+  ) +
+  coord_cartesian(xlim = c(-20, 31)) +
+  labs(
+    title = "Live brms + CmdStan HMC Posteriors of Pooled 28-Day Mortality Reduction (N = 464)",
+    subtitle = "Directly in percentage points! Exact Beta-Binomial agrees closely with brms logistic HMC",
+    x = "All-Comer 28-Day Mortality Reduction (Control - Treated, percentage points)",
+    y = NULL
+  ) +
+  theme_panther()
+```
+
+## 0.4 Simulating all four trial designs across 396,000 dinary trials 
+
+Because exact Beta-Binomial posteriors run in C inside base R (`phyper`), we can write all four designs transparently inline in \~60 lines of pure R, running **9**9 scenarios $\times$ 1,000 replicates $\times$ 4 designs = 396,000 trials plus 20,000 independent null-calibration trials in seconds.
+
+### How each binary design works
+
+- **a) Frequentist Fixed (**$N = 464$, 1:1): Standard two-proportion $z$-test (`two-sided alpha = 0.05`, $|z| > 1.96$). Positive if mortality significantly *lower* in treatment; Negative if significantly *higher*; else Indeterminate.
+- **b) Bayesian Fixed (**$N = 464$, 1:1): Exact conjugate $\text{Beta}(1, 1)$ per arm. Positive if $\Pr(p_1 < p_0 \mid y) > 0.975$; Negative if $\Pr(p_1 > p_0 \mid y) > 0.975$; else Indeterminate.
+- **c) Bayesian Adaptive RAR (**$N = 464$, 4 blocks of 116): Block 1 is 1:1; after Looks 1–3, active-arm allocation updates via power-transformed Thompson sampling $\pi_{k+1} = \text{clip}\!\left(\frac{q_k^{0.5}}{q_k^{0.5} + (1 - q_k)^{0.5}}, 0.20, 0.80\right)$ where $q_k = \Pr(p_1 < p_0 \mid y_{1:k})$.
+- **d) Bayesian Early Stopping (max** $N = 464$, 4 blocks of 116): Adds interim stopping triggers at Looks 1–3:
+  - **Early Efficacy:** $\Pr(p_1 < p_0 \mid y_{1:k}) > c_{\text{eff, int}}$ (calibrated on 20,000 independent null trials so benefit false-discovery rate matches 2.5%!)
+  - **Early Harm:** $\Pr(p_1 > p_0 \mid y_{1:k}) > 0.99$
+  - **Early Futility:** $\Pr(p_0 - p_1 > 5\text{ pp} \mid y_{1:k}) < 0.05$ (less than 5% posterior probability of achieving at least a 5 percentage-point mortality reduction)
+
+```{r simulate-proseva-all-4}
+# Vectorized exact Beta-Binomial probabilities across R replicates simultaneously
+beta_post_probs <- function(d0, n0, d1, n1, fut_arr = 0.05) {
+  p_harm <- phyper(d1, n1 + 1, n0 + 1, d1 + d0 + 1)
+  p_ben  <- 1 - p_harm
+  # Exact posterior mean & variance of (p0 - p1) under Beta(1+d, 1+n-d) for futility tail P(p0 - p1 > 5 pp)
+  a0 <- 1 + d0; b0 <- 1 + n0 - d0
+  a1 <- 1 + d1; b1 <- 1 + n1 - d1
+  mu_diff <- a0 / (a0 + b0) - a1 / (a1 + b1)
+  sd_diff <- sqrt((a0 * b0) / ((a0 + b0)^2 * (a0 + b0 + 1)) +
+                  (a1 * b1) / ((a1 + b1)^2 * (a1 + b1 + 1)))
+  p_gt_fut <- pnorm((mu_diff - fut_arr) / sd_diff)
+  list(p_ben = p_ben, p_harm = p_harm, p_gt_fut = p_gt_fut, arr_hat = mu_diff)
+}
+
+# Vectorized 4-block binary trial simulator for a single (p_min, harm_mult) cell across all reps
+sim_binary_cell <- function(u_sub, u_out, u_arm, p_min, harm_mult, cfg, p_maj_override = NULL) {
+  n_reps <- ncol(u_sub)
+  p_maj  <- if (is.null(p_maj_override)) cfg$p_maj else p_maj_override
+  p_m_t  <- if (is.null(p_maj_override)) (cfg$p_ctrl + cfg$arr_maj * harm_mult) else cfg$p_ctrl
+
+  is_min <- u_sub < p_min
+  p_t    <- ifelse(is_min, p_m_t, p_maj)
+  y0_all <- u_out < cfg$p_ctrl
+  y1_all <- u_out < p_t
+
+  # --- Fixed 1:1 (Designs a & b) ---
+  arm_fix <- u_arm < 0.50
+  d0_f <- colSums(y0_all & !arm_fix); n0_f <- colSums(!arm_fix)
+  d1_f <- colSums(y1_all &  arm_fix); n1_f <- colSums( arm_fix)
+  min_trt_f <- colSums(is_min & arm_fix)
+
+  # Frequentist two-proportion z-test (positive z = lower mortality in treated = benefit)
+  p0_hat <- d0_f / n0_f; p1_hat <- d1_f / n1_f
+  p_pool <- (d0_f + d1_f) / (n0_f + n1_f)
+  se_pool <- sqrt(pmax(p_pool * (1 - p_pool) * (1 / n0_f + 1 / n1_f), 1e-12))
+  z_freq  <- (p0_hat - p1_hat) / se_pool
+  dec_a   <- case_when(z_freq > qnorm(0.975) ~ "Positive", z_freq < -qnorm(0.975) ~ "Negative", TRUE ~ "Indeterminate")
+
+  # Exact Bayesian Fixed (Design b)
+  bb_f  <- beta_post_probs(d0_f, n0_f, d1_f, n1_f, cfg$early_fut_arr)
+  dec_b <- case_when(bb_f$p_ben > cfg$final_thr ~ "Positive", bb_f$p_harm > cfg$final_thr ~ "Negative", TRUE ~ "Indeterminate")
+
+  # --- Sequential 4-Block Adaptive RAR (Design c looks, also feeds Design d) ---
+  ends   <- cfg$interim_n
+  starts <- c(1L, head(ends, -1L) + 1L)
+  pi_vec <- rep(0.50, n_reps)
+
+  d0_c <- n0_c <- d1_c <- n1_c <- min_trt_c <- min_tot_c <- numeric(n_reps)
+  looks_list <- vector("list", length(ends))
+
+  for (b in seq_along(ends)) {
+    idx <- starts[b]:ends[b]
+    arm_b <- sweep(u_arm[idx, , drop = FALSE], 2, pi_vec, "<")
+    d0_c <- d0_c + colSums(y0_all[idx, , drop = FALSE] & !arm_b)
+    n0_c <- n0_c + colSums(!arm_b)
+    d1_c <- d1_c + colSums(y1_all[idx, , drop = FALSE] &  arm_b)
+    n1_c <- n1_c + colSums( arm_b)
+    min_trt_c <- min_trt_c + colSums(is_min[idx, , drop = FALSE] & arm_b)
+    min_tot_c <- min_tot_c + colSums(is_min[idx, , drop = FALSE])
+
+    bb_k <- beta_post_probs(d0_c, n0_c, d1_c, n1_c, cfg$early_fut_arr)
+    looks_list[[b]] <- tibble(
+      rep = seq_len(n_reps), look = b, n_enrolled = ends[b],
+      p_ben = bb_k$p_ben, p_harm = bb_k$p_harm, p_gt_fut = bb_k$p_gt_fut,
+      arr_hat = bb_k$arr_hat, n_min_trt = min_trt_c,
+      min_trt_share = ifelse(min_tot_c > 0, min_trt_c / min_tot_c, NA_real_)
+    )
+    if (b < length(ends)) {
+      w1 <- bb_k$p_ben^cfg$rar_gamma
+      w0 <- bb_k$p_harm^cfg$rar_gamma
+      pi_vec <- pmin(cfg$rar_bounds[2], pmax(cfg$rar_bounds[1], w1 / (w1 + w0)))
+    }
+  }
+
+  looks_c <- bind_rows(looks_list)
+  final_c <- filter(looks_c, look == length(ends)) |>
+    mutate(decision = case_when(p_ben > cfg$final_thr ~ "Positive",
+                                p_harm > cfg$final_thr ~ "Negative",
+                                TRUE ~ "Indeterminate"))
+
+  list(
+    a = tibble(rep = seq_len(n_reps), n_enrolled = cfg$n_total, dir_score = pnorm(z_freq),
+               decision = dec_a, n_min_trt = min_trt_f,
+               min_trt_share = ifelse(colSums(is_min) > 0, min_trt_f / colSums(is_min), NA_real_)),
+    b = tibble(rep = seq_len(n_reps), n_enrolled = cfg$n_total, dir_score = bb_f$p_ben,
+               decision = dec_b, n_min_trt = min_trt_f,
+               min_trt_share = ifelse(colSums(is_min) > 0, min_trt_f / colSums(is_min), NA_real_)),
+    c = final_c |> transmute(rep, n_enrolled, dir_score = p_ben, decision, n_min_trt, min_trt_share),
+    looks_c = looks_c
+  )
+}
+
+apply_binary_stop <- function(looks_c, cfg, z_offset = 0) {
+  is_int <- looks_c$look < length(cfg$block_sizes)
+  c_int  <- pnorm(qnorm(cfg$early_eff_thr) + z_offset)
+  c_fin  <- pnorm(qnorm(cfg$final_thr)     + z_offset)
+  pos_c  <- ifelse(is_int, c_int, c_fin)
+
+  reason <- case_when(
+    is_int & looks_c$p_ben    > pos_c              ~ "Early Efficacy",
+    is_int & looks_c$p_harm   > cfg$early_harm_thr ~ "Early Harm",
+    is_int & looks_c$p_gt_fut < cfg$early_fut_thr  ~ "Early Futility",
+    !is_int                                         ~ "Final Analysis",
+    TRUE                                            ~ "Continue"
+  )
+  cand <- which(reason != "Continue")
+  idx  <- cand[!duplicated(looks_c$rep[cand])]
+  looks_c[idx, ] |>
+    mutate(
+      stop_reason = reason[idx],
+      decision = case_when(
+        stop_reason == "Early Efficacy" ~ "Positive",
+        stop_reason == "Early Harm"     ~ "Negative",
+        stop_reason == "Early Futility" ~ "Indeterminate",
+        p_ben  > c_fin                  ~ "Positive",
+        p_harm > cfg$final_thr          ~ "Negative",
+        TRUE                            ~ "Indeterminate"
+      ),
+      dir_score = p_ben
+    ) |>
+    select(rep, n_enrolled, dir_score, decision, stop_reason, n_min_trt, min_trt_share)
+}
+
+# 1. Calibrate Design (d) benefit boundary on 20,000 independent homogeneous-null binary trials
+t0 <- proc.time()
+set.seed(88001L)
+n_null <- 20000L
+null_sim <- sim_binary_cell(
+  matrix(runif(cfg_p$n_total * n_null), cfg_p$n_total, n_null),
+  matrix(runif(cfg_p$n_total * n_null), cfg_p$n_total, n_null),
+  matrix(runif(cfg_p$n_total * n_null), cfg_p$n_total, n_null),
+  p_min = 0.20, harm_mult = 0, cfg = cfg_p, p_maj_override = cfg_p$p_ctrl
+)
+
+cal_p <- map_dfr(seq(0, 0.40, by = 0.025), function(delta) {
+  d_null <- apply_binary_stop(null_sim$looks_c, cfg_p, z_offset = delta)
+  tibble(
+    z_offset  = delta,
+    c_int     = pnorm(qnorm(cfg_p$early_eff_thr) + delta),
+    c_fin     = pnorm(qnorm(cfg_p$final_thr) + delta),
+    pos_rate  = mean(d_null$decision == "Positive"),
+    neg_rate  = mean(d_null$decision == "Negative"),
+    fut_rate  = mean(d_null$stop_reason == "Early Futility"),
+    mean_n    = mean(d_null$n_enrolled)
+  )
+})
+z_off_p <- cal_p |> filter(pos_rate <= 0.025) |> slice_head(n = 1) |> pull(z_offset)
+sel_p   <- filter(cal_p, z_offset == z_off_p)
+uncal_p <- filter(cal_p, z_offset == 0)
+
+# 2. Sweep all 99 scenarios x 1,000 replicates across all four designs
+proseva_summary <- map_dfr(seq_len(nrow(grid_p)), function(i) {
+  sc  <- grid_p[i, ]
+  sim <- sim_binary_cell(pool_p$u_sub, pool_p$u_out, pool_p$u_arm, sc$p_min, sc$harm_mult, cfg_p)
+  sim_d <- apply_binary_stop(sim$looks_c, cfg_p, z_offset = z_off_p)
+
+  summarize_one <- function(df, d_lab) {
+    pos <- mean(df$decision == "Positive")
+    tibble(
+      scenario_id          = sc$scenario_id,
+      p_min                = sc$p_min,
+      harm_mult            = sc$harm_mult,
+      design               = d_lab,
+      prob_positive        = pos,
+      prob_indeterminate   = mean(df$decision == "Indeterminate"),
+      prob_negative        = mean(df$decision == "Negative"),
+      prob_pos_when_harmed = if (sc$harm_mult > 0) pos else 0,
+      mean_dir_score       = mean(df$dir_score),
+      mean_n_enrolled      = mean(df$n_enrolled),
+      mean_n_min_trt       = mean(df$n_min_trt),
+      mean_min_trt_share   = mean(df$min_trt_share, na.rm = TRUE)
+    )
+  }
+
+  bind_rows(
+    summarize_one(sim$a, "a) Frequentist Fixed"),
+    summarize_one(sim$b, "b) Bayesian Fixed"),
+    summarize_one(sim$c, "c) Bayesian Adaptive (RAR)"),
+    summarize_one(sim_d, "d) Bayesian Early Stopping")
+  )
+}) |>
+  mutate(design = factor(design, levels = names(design_colors))) |>
+  left_join(grid_p, by = c("scenario_id", "p_min", "harm_mult")) |>
+  mutate(
+    exp_excess_deaths_per_1k_min = prob_pos_when_harmed * delta_mort_min * 1000,
+    exp_excess_deaths_per_1k_all = p_min * exp_excess_deaths_per_1k_min,
+    exp_net_deaths_per_1k_all    = prob_positive * delta_mort_all * 1000
+  )
+
+cat(sprintf(
+  "Completed 396,000 PROSEVA binary trials + 20,000 null calibrations in %.1f sec!\n",
+  (proc.time() - t0)[["elapsed"]]
+))
+cat(sprintf(
+  "Null calibration (20k trials): Uncalibrated 0.99/0.975 FP = %.2f%% -> Calibrated (+%.3f: %.4f/%.4f) FP = %.2f%% (Mean N = %.0f)\n",
+  100 * uncal_p$pos_rate, z_off_p, sel_p$c_int, sel_p$c_fin, 100 * sel_p$pos_rate, sel_p$mean_n
+))
+
+saveRDS(
+  list(config = cfg_p, grid = grid_p, calibration = cal_p, summary = proseva_summary),
+  "data/00_proseva_results.rds"
+)
+```
+
+## 0.5 Results across all four designs (binary 28-day mortality)
+
+### 1. All-comer outcomes
+
+```{r plot-proseva-outcomes, fig.width=10.4, fig.height=9.6}
+proseva_long <- proseva_summary |>
+  select(design, p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,
+         Positive = prob_positive, Indeterminate = prob_indeterminate, Negative = prob_negative) |>
+  pivot_longer(c(Positive, Indeterminate, Negative), names_to = "outcome", values_to = "prob") |>
+  mutate(outcome = factor(outcome, levels = c("Positive", "Indeterminate", "Negative")))
+
+ggplot(proseva_long) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob),
+            color = "white", linewidth = 0.18) +
+  geom_line(data = cancel_p, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.7) +
+  facet_grid(design ~ outcome, labeller = labeller(design = label_wrap_gen(width = 16))) +
+  scale_fill_viridis_c(
+    option = "mako", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1), name = "Decision Frequency (R = 1,000)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "PROSEVA Binary Example: All-Comer Trial Outcomes Across Four Designs",
+    subtitle = "N_max = 464 (33% control mortality, 18% majority mortality); dashed curve = exact linear cancellation p_min = 1/(1+m)",
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect Multiplier"
+  ) +
+  theme_panther(base_size = 10.5)
+```
+
+### 2. Chance trial declared "positive" when the minority Is harmed (`P(Positive | m > 0)`)
+
+```{r plot-proseva-harm, fig.width=10.2, fig.height=6.5}
+lab_p_harm <- proseva_summary |>
+  filter(harm_mult > 0, p_min %in% c(0.05, 0.15, 0.25, 0.35, 0.45), harm_mult %in% c(0.5, 1.0, 1.5, 2.0))
+
+sub_15_2 <- proseva_summary |> filter(p_min == 0.15, harm_mult == 2.0)
+
+ggplot(proseva_summary) +
+  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob_pos_when_harmed),
+            color = "white", linewidth = 0.18) +
+  geom_text(
+    data = lab_p_harm,
+    aes(x = p_min, y = harm_mult, label = percent(prob_pos_when_harmed, accuracy = 1),
+        color = prob_pos_when_harmed > 0.42),
+    fontface = "bold", size = 2.8, show.legend = FALSE
+  ) +
+  scale_color_manual(values = c("FALSE" = "#0f172a", "TRUE" = "white")) +
+  geom_line(data = cancel_p, aes(x = p_min, y = harm_mult),
+            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.75) +
+  facet_wrap(~ design, nrow = 2) +
+  scale_fill_viridis_c(
+    option = "inferno", direction = -1, limits = c(0, 1),
+    labels = percent_format(accuracy = 1), name = "P(Positive | m > 0)"
+  ) +
+  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +
+  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +
+  labs(
+    title = "PROSEVA Binary Example: Positive Pooled Verdict When Minority Is Harmed",
+    subtitle = sprintf("A 15%% minority dying at 63%% (+30 pp!) still gets a Positive trial %.0f%%-%.0f%% of the time across the four designs!",
+                       100 * min(sub_15_2$prob_positive), 100 * max(sub_15_2$prob_positive)),
+    x = "Minority Population Share (%)",
+    y = "Minority Negative Effect Multiplier"
+  ) +
+  theme_panther()
+```
+
+### 3. Executive summary table
+
+```{r plot-proseva-slices, fig.width=10.4, fig.height=7.4}
+p_slice <- proseva_summary |>
+  filter(p_min %in% c(0.10, 0.20, 0.30, 0.40)) |>
+  mutate(p_min_lab = factor(
+    paste0(percent(p_min, accuracy = 1), " Minority Share"),
+    levels = c("10% Minority Share", "20% Minority Share", "30% Minority Share", "40% Minority Share")
+  ))
+
+sub_10_2 <- proseva_summary |> filter(p_min == 0.10, harm_mult == 2.0)
+
+g1 <- ggplot(p_slice, aes(x = harm_mult, y = exp_excess_deaths_per_1k_min, color = design)) +
+  geom_line(linewidth = 1.05) + geom_point(size = 2.0) +
+  facet_wrap(~ p_min_lab, nrow = 1) +
+  scale_color_manual(values = design_colors, name = "Trial Design") +
+  scale_x_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x")) +
+  labs(
+    title = "A. Post-Trial Clinical Harm: Excess Deaths per 1,000 Future Minority Candidates",
+    subtitle = sprintf("Assuming universal adoption after a Positive trial: %.0f-%.0f excess deaths / 1,000 minority at 10%% share & -2x harm",
+                       min(sub_10_2$exp_excess_deaths_per_1k_min), max(sub_10_2$exp_excess_deaths_per_1k_min)),
+    x = "Minority Negative Effect Multiplier",
+    y = "Excess Deaths / 1k Minority"
+  ) +
+  theme_panther()
+
+g2 <- ggplot(p_slice |> filter(harm_mult > 0), aes(x = harm_mult, y = mean_n_min_trt, color = design)) +
+  geom_line(linewidth = 1.05) + geom_point(size = 2.0) +
+  facet_wrap(~ p_min_lab, nrow = 1) +
+  scale_color_manual(values = design_colors, name = "Trial Design") +
+  scale_x_continuous(breaks = seq(0.5, 2, by = 0.5), labels = function(x) paste0("-", x, "x")) +
+  labs(
+    title = "B. In-Trial Exposure: Mean Enrolled Minority Patients Assigned to Active Arm (Max N = 464)",
+    subtitle = "RAR (orange) exposes the MOST minority trial patients; Early Stopping (red) cuts in-trial exposure sharply",
+    x = "Minority Negative Effect Multiplier",
+    y = "Minority Patients on Drug"
+  ) +
+  theme_panther()
+
+(g1 / g2) + plot_layout(guides = "collect") & theme(legend.position = "bottom")
+```
+
+```{r table-proseva-exec}
+proseva_summary |>
+  filter(
+    (p_min == 0.10 & harm_mult == 2.0) |
+    (p_min == 0.20 & harm_mult == 1.0) |
+    (p_min == 0.25 & harm_mult == 2.0) |
+    (p_min == 0.40 & harm_mult == 2.0)
+  ) |>
+  mutate(Scenario = sprintf("%s minority, -%.0fx harm (Pooled mortality change: %+.1f pp)",
+                            percent(p_min, accuracy = 1), harm_mult, 100 * delta_mort_all)) |>
+  transmute(
+    Scenario,
+    Design = design,
+    `Positive` = prob_positive,
+    `Indet.` = prob_indeterminate,
+    `Negative` = prob_negative,
+    `Mean N` = mean_n_enrolled,
+    `In-Trial Min. Trt` = mean_n_min_trt,
+    `Excess / 1k Min.` = exp_excess_deaths_per_1k_min,
+    `Min. Excess / 1k All` = exp_excess_deaths_per_1k_all,
+    `Net Deaths / 1k All` = exp_net_deaths_per_1k_all
+  ) |>
+  gt(groupname_col = "Scenario") |>
+  fmt_percent(columns = c(`Positive`, `Indet.`, `Negative`), decimals = 1) |>
+  fmt_number(columns = c(`Mean N`, `In-Trial Min. Trt`, `Excess / 1k Min.`,
+                         `Min. Excess / 1k All`, `Net Deaths / 1k All`), decimals = 1) |>
+  tab_header(
+    title = "PROSEVA Binary Example — Head-to-Head Comparison Across All Four Designs (R = 1,000)",
+    subtitle = "Exact same qualitative lessons as PANTHER, with zero ordinal-regression complexity!"
+  )
+```
+
+## 0.6 What stays the same (and what doesn't) when moving on to PANTHER?
+
+This binary PROSEVA walkthrough captures every core mechanism in plain percentage points:
+
+1.  **All-comer pooling hides severe minority harm** across all four methodologies - at 10% minority share and $+30$ pp minority harm (`63%` vs. `33%` mortality!), the trial is declared positive in **`r percent(min(filter(proseva_summary, p_min == 0.10, harm_mult == 2.0)$prob_positive), accuracy = 0.1)`–`r percent(max(filter(proseva_summary, p_min == 0.10, harm_mult == 2.0)$prob_positive), accuracy = 0.1)`** of trials!
+2.  **Bayesian analysis alone (`b` vs. `a`)** yields intuitive posterior probabilities without changing the underlying risk of adopting a minority-harming drug.
+3.  **Unstratified RAR (`c`)** amplifies in-trial minority exposure (routing up to **`r percent(max(filter(proseva_summary, harm_mult > 0)$mean_min_trt_share), accuracy = 0.1)`** of enrolled minority participants onto the harmful arm!).
+4.  **Calibrated early stopping (`d`)** cuts sample size and in-trial exposure sharply while preserving 2.5% null control, yet still declares Positive whenever the majority drives an early stop.
+
+**Why read the PANTHER chapters next?** Modern critical care trials like PANTHER use ordinal composite outcomes (28-day Organ Support-Free Days), which add two real-world wrinkles that binary mortality cannot reveal:
+
+- **Non-proportional-odds sign reversal (Chapter 1):** A pooled ordinal Odds Ratio can be $> 1$ (apparent composite benefit) even while all-comer mortality actually increases!
+- **Full ordinal subgroup modeling (Chapter 6):** Measuring all 7 OSFD bands in a `brms` subgroup-interaction model (`osfd_band ~ arm * subgroup`) extracts far more power to detect minority harm than testing binary mortality alone!
+
+Continue to [**Chapter 1: PANTHER Study Anchoring & DGP**](01-panther-dgp-and-grid.qmd) to dive into the full ordinal platform analysis.

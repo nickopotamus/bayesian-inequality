@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>2. Design (a): Standard Fixed-Sample Frequentist Trial – Minority Harm in Clinical Trials (v2)</title>
+<title>2. Design (a): Standard fixed-sample frequentist trial – Minority Harm in Clinical Trials</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -144,7 +144,7 @@ window.Quarto = {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Minority Harm in Clinical Trials (v2)</span>
+    <span class="navbar-title">Minority Harm in Clinical Trials</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
@@ -156,6 +156,10 @@ window.Quarto = {
   <li class="nav-item">
     <a class="nav-link" href="./index.html"> 
 <span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./00-proseva-binary-primer.html"> 
+<span class="menu-text">0. PROSEVA Primer</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="./01-panther-dgp-and-grid.html"> 
@@ -197,16 +201,16 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#statistical-design-of-the-frequentist-benchmark" id="toc-statistical-design-of-the-frequentist-benchmark" class="nav-link active" data-scroll-target="#statistical-design-of-the-frequentist-benchmark">2.1 Statistical Design of the Frequentist Benchmark</a></li>
-  <li><a href="#loading-upstream-artifacts-verifying-the-c-mle-against-masspolr" id="toc-loading-upstream-artifacts-verifying-the-c-mle-against-masspolr" class="nav-link" data-scroll-target="#loading-upstream-artifacts-verifying-the-c-mle-against-masspolr">2.2 Loading Upstream Artifacts &amp; Verifying the C++ MLE Against <code>MASS::polr()</code></a></li>
-  <li><a href="#running-the-99000-trial-frequentist-sweep-checking-empirical-coverage" id="toc-running-the-99000-trial-frequentist-sweep-checking-empirical-coverage" class="nav-link" data-scroll-target="#running-the-99000-trial-frequentist-sweep-checking-empirical-coverage">2.3 Running the 99,000-Trial Frequentist Sweep &amp; Checking Empirical Coverage</a></li>
-  <li><a href="#visualizing-design-a-all-comer-outcomes-decision-strength-minority-harm-risk" id="toc-visualizing-design-a-all-comer-outcomes-decision-strength-minority-harm-risk" class="nav-link" data-scroll-target="#visualizing-design-a-all-comer-outcomes-decision-strength-minority-harm-risk">2.4 Visualizing Design (a): All-Comer Outcomes, Decision Strength &amp; Minority Harm Risk</a>
+  <li><a href="#statistical-design-of-the-frequentist-benchmark" id="toc-statistical-design-of-the-frequentist-benchmark" class="nav-link active" data-scroll-target="#statistical-design-of-the-frequentist-benchmark">2.1 Statistical design of the frequentist benchmark</a></li>
+  <li><a href="#loading-upstream-artifacts-and-verifying-the-c-mle-against-masspolr" id="toc-loading-upstream-artifacts-and-verifying-the-c-mle-against-masspolr" class="nav-link" data-scroll-target="#loading-upstream-artifacts-and-verifying-the-c-mle-against-masspolr">2.2 Loading upstream artifacts and verifying the C++ MLE against <code>MASS::polr()</code></a></li>
+  <li><a href="#running-the-99000-trial-frequentist-sweep" id="toc-running-the-99000-trial-frequentist-sweep" class="nav-link" data-scroll-target="#running-the-99000-trial-frequentist-sweep">2.3 Running the 99,000-trial frequentist sweep</a></li>
+  <li><a href="#visualizing-design-a-all-comer-outcomes-decision-strength-and-minority-harm-risk" id="toc-visualizing-design-a-all-comer-outcomes-decision-strength-and-minority-harm-risk" class="nav-link" data-scroll-target="#visualizing-design-a-all-comer-outcomes-decision-strength-and-minority-harm-risk">2.4 Visualizing design (a): All-comer outcomes, decision strength, and minority harm risk</a>
   <ul class="collapse">
-  <li><a href="#three-way-all-comer-trial-outcomes" id="toc-three-way-all-comer-trial-outcomes" class="nav-link" data-scroll-target="#three-way-all-comer-trial-outcomes">1. Three-Way All-Comer Trial Outcomes</a></li>
-  <li><a href="#strength-of-frequentist-decision-positive-decision-risk-when-minority-is-harmed" id="toc-strength-of-frequentist-decision-positive-decision-risk-when-minority-is-harmed" class="nav-link" data-scroll-target="#strength-of-frequentist-decision-positive-decision-risk-when-minority-is-harmed">2. Strength of Frequentist Decision &amp; Positive-Decision Risk When Minority Is Harmed</a></li>
-  <li><a href="#key-quantitative-benchmarks-for-design-a" id="toc-key-quantitative-benchmarks-for-design-a" class="nav-link" data-scroll-target="#key-quantitative-benchmarks-for-design-a">Key Quantitative Benchmarks for Design (a)</a></li>
+  <li><a href="#three-way-all-comer-trial-outcomes" id="toc-three-way-all-comer-trial-outcomes" class="nav-link" data-scroll-target="#three-way-all-comer-trial-outcomes">1. Three-way all-comer trial outcomes</a></li>
+  <li><a href="#strength-of-frequentist-decision-and-positive-decision-risk-when-minority-is-harmed" id="toc-strength-of-frequentist-decision-and-positive-decision-risk-when-minority-is-harmed" class="nav-link" data-scroll-target="#strength-of-frequentist-decision-and-positive-decision-risk-when-minority-is-harmed">2. Strength of frequentist decision and positive-decision risk when minority is harmed</a></li>
+  <li><a href="#key-quantitative-benchmarks-for-design-a" id="toc-key-quantitative-benchmarks-for-design-a" class="nav-link" data-scroll-target="#key-quantitative-benchmarks-for-design-a">Key quantitative benchmarks for design (a)</a></li>
   </ul></li>
-  <li><a href="#saving-outputs-for-downstream-chapters" id="toc-saving-outputs-for-downstream-chapters" class="nav-link" data-scroll-target="#saving-outputs-for-downstream-chapters">2.5 Saving Outputs for Downstream Chapters</a></li>
+  <li><a href="#saving-outputs-for-downstream-chapters" id="toc-saving-outputs-for-downstream-chapters" class="nav-link" data-scroll-target="#saving-outputs-for-downstream-chapters">2.5 Saving outputs for downstream chapters</a></li>
   </ul>
 </nav>
     </div>
@@ -215,8 +219,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<div class="quarto-title-block"><div><h1 class="title">2. Design (a): Standard Fixed-Sample Frequentist Trial</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
-<p class="subtitle lead">Fixed 1:1 Allocation at N = 1,040 Analyzed with Checked Analytic Proportional Odds MLE</p>
+<div class="quarto-title-block"><div><h1 class="title">2. Design (a): Standard fixed-sample frequentist trial</h1><button type="button" class="btn code-tools-button dropdown-toggle" id="quarto-code-tools-menu" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi"></i> Code</button><ul class="dropdown-menu dropdown-menu-end" aria-labelelledby="quarto-code-tools-menu"><li><a id="quarto-show-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Show All Code</a></li><li><a id="quarto-hide-all-code" class="dropdown-item" href="javascript:void(0)" role="button">Hide All Code</a></li><li><hr class="dropdown-divider"></li><li><a id="quarto-view-source" class="dropdown-item" href="javascript:void(0)" role="button">View Source</a></li></ul></div></div>
+<p class="subtitle lead">Fixed 1:1 allocation at N = 1,040 analysed with checked analytic proportional odds MLE</p>
 </div>
 
 
@@ -234,18 +238,17 @@ window.Quarto = {
 
 
 <div class="pipeline-box">
-<p><strong>Pipeline Role:</strong> <em>Chapter 2 of 6 — Design (a)</em><br>
-<strong>Inputs:</strong> <code>data/01_config.rds</code>, <code>data/01_crn_pool.rds</code><br>
+<p><strong>Inputs:</strong> <code>data/01_config.rds</code>, <code>data/01_crn_pool.rds</code><br>
 <strong>Outputs:</strong> <code>data/02_frequentist_results.rds</code> — 99,000 trial-level frequentist records, 99 scenario summaries (with exact Clopper-Pearson MC intervals and empirical 95% coverage), and 21-trial <code>MASS::polr()</code> equivalence checks (fed into Chapters 3 and 6)</p>
 </div>
 <section id="statistical-design-of-the-frequentist-benchmark" class="level2">
-<h2 class="anchored" data-anchor-id="statistical-design-of-the-frequentist-benchmark">2.1 Statistical Design of the Frequentist Benchmark</h2>
-<p>Design (a) represents a conventional <strong>two-arm, fixed-sample frequentist RCT</strong>:</p>
+<h2 class="anchored" data-anchor-id="statistical-design-of-the-frequentist-benchmark">2.1 Statistical design of the frequentist benchmark</h2>
+<p>Design (a) represents a conventional two-arm, fixed-sample frequentist RCT:</p>
 <ul>
 <li><strong>Randomization &amp; sample size:</strong> <span class="math inline">\(N = 1{,}040\)</span> participants assigned independently with 50% Bernoulli probability to active treatment vs.&nbsp;usual care (expected 520 per arm).</li>
-<li><strong>Analysis model:</strong> Unstratified all-comer <strong>proportional odds (cumulative logistic) maximum likelihood model</strong> over the 7 prespecified OSFD bands: <span class="math display">\[\text{logit}\, P(Y_i \le k \mid \text{arm}_i) = \tau_{c,k} - \beta(\text{arm}_i - \bar{x}), \qquad k \in \{1, \dots, 6\}\]</span> where centering <span class="math inline">\(\text{arm}_i - \bar{x}\)</span> leaves the MLE <span class="math inline">\(\hat{\beta}\)</span> and its Wald standard error mathematically invariant while matching the exact centered coordinate system used by <code>brms</code> in Chapters 3–5.</li>
+<li><strong>Analysis model:</strong> Unstratified all-comer proportional odds (cumulative logistic) maximum likelihood model over the 7 prespecified OSFD bands: <span class="math display">\[\text{logit}\, P(Y_i \le k \mid \text{arm}_i) = \tau_{c,k} - \beta(\text{arm}_i - \bar{x}), \qquad k \in \{1, \dots, 6\}\]</span> where centering <span class="math inline">\(\text{arm}_i - \bar{x}\)</span> leaves the MLE <span class="math inline">\(\hat{\beta}\)</span> and its Wald standard error mathematically invariant while matching the exact centered coordinate system used by <code>brms</code> in Chapters 3–5.</li>
 <li><strong>Solver auditability:</strong> Rather than calling a general-purpose black-box optimizer that can silently accept near-singular Hessians, we run our checked analytic Newton-Raphson solver (<code>R/ordinal.cpp</code>), which verifies exact score tolerance (<span class="math inline">\(&lt; 10^{-6}\)</span>), strict threshold ordering, and positive-definite observed information via Cholesky factorization—aborting immediately if any fit fails.</li>
-<li><strong>Decision rule (two-sided <span class="math inline">\(\alpha = 0.05\)</span>, <span class="math inline">\(|z| &gt; 1.96\)</span>):</strong>
+<li><strong>Decision rule (two-sided</strong> <span class="math inline">\(\alpha = 0.05\)</span>, <span class="math inline">\(|z| &gt; 1.96\)</span>):
 <ul>
 <li><strong>Positive:</strong> <span class="math inline">\(z &gt; 1.96\)</span> (<span class="math inline">\(\hat{\beta} &gt; 0\)</span>, two-sided <span class="math inline">\(p &lt; 0.05\)</span>).</li>
 <li><strong>Negative:</strong> <span class="math inline">\(z &lt; -1.96\)</span> (<span class="math inline">\(\hat{\beta} &lt; 0\)</span>, two-sided <span class="math inline">\(p &lt; 0.05\)</span>).</li>
@@ -254,8 +257,8 @@ window.Quarto = {
 <li><strong>Strength of decision:</strong> We report both frequentist <span class="math inline">\(-\log_{10}(p)\)</span> (where <span class="math inline">\(-\log_{10}(0.05) \approx 1.30\)</span>) and the directional score <span class="math inline">\(\Phi(z) = 1 - p_{\text{one-sided, benefit}} \in (0, 1)\)</span>. Note that <span class="math inline">\(\Phi(z)\)</span> is a frequentist tail score, <em>not</em> a posterior probability; averaging it across simulated trials describes repeated-study evidentiary strength rather than an individual patient’s probability of benefit.</li>
 </ul>
 </section>
-<section id="loading-upstream-artifacts-verifying-the-c-mle-against-masspolr" class="level2">
-<h2 class="anchored" data-anchor-id="loading-upstream-artifacts-verifying-the-c-mle-against-masspolr">2.2 Loading Upstream Artifacts &amp; Verifying the C++ MLE Against <code>MASS::polr()</code></h2>
+<section id="loading-upstream-artifacts-and-verifying-the-c-mle-against-masspolr" class="level2">
+<h2 class="anchored" data-anchor-id="loading-upstream-artifacts-and-verifying-the-c-mle-against-masspolr">2.2 Loading upstream artifacts and verifying the C++ MLE against <code>MASS::polr()</code></h2>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -269,7 +272,7 @@ window.Quarto = {
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>cancel_curve  <span class="ot">&lt;-</span> config<span class="sc">$</span>cancel_curve</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 </div>
-<p>Before executing 99,000 trials, we independently verify <code>ordinal_fit_cpp()</code> against <code>MASS::polr()</code> across <strong>21 diverse simulated trials</strong> spanning small (<span class="math inline">\(n = 260\)</span>) and full (<span class="math inline">\(N = 1{,}040\)</span>) sample sizes, low to high minority shares, and neutral to <span class="math inline">\(-2\times\)</span> harm.</p>
+<p>Before executing 99,000 trials, we independently verify <code>ordinal_fit_cpp()</code> against <code>MASS::polr()</code> across 21 diverse simulated trials spanning small (<span class="math inline">\(n = 260\)</span>) and full (<span class="math inline">\(N = 1{,}040\)</span>) sample sizes, low to high minority shares, and neutral to <span class="math inline">\(-2\times\)</span> harm.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -346,23 +349,23 @@ window.Quarto = {
 <span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
-<div id="qrotshehak" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#qrotshehak table {
+<div id="nejrzoqoyx" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#nejrzoqoyx table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#qrotshehak thead, #qrotshehak tbody, #qrotshehak tfoot, #qrotshehak tr, #qrotshehak td, #qrotshehak th {
+#nejrzoqoyx thead, #nejrzoqoyx tbody, #nejrzoqoyx tfoot, #nejrzoqoyx tr, #nejrzoqoyx td, #nejrzoqoyx th {
   border-style: none;
 }
 
-#qrotshehak p {
+#nejrzoqoyx p {
   margin: 0;
   padding: 0;
 }
 
-#qrotshehak .gt_table {
+#nejrzoqoyx .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -388,12 +391,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#qrotshehak .gt_caption {
+#nejrzoqoyx .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#qrotshehak .gt_title {
+#nejrzoqoyx .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -405,7 +408,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#qrotshehak .gt_subtitle {
+#nejrzoqoyx .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -417,7 +420,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#qrotshehak .gt_heading {
+#nejrzoqoyx .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -429,13 +432,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#qrotshehak .gt_bottom_border {
+#nejrzoqoyx .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#qrotshehak .gt_col_headings {
+#nejrzoqoyx .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -450,7 +453,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#qrotshehak .gt_col_heading {
+#nejrzoqoyx .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -470,7 +473,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#qrotshehak .gt_column_spanner_outer {
+#nejrzoqoyx .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -482,15 +485,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#qrotshehak .gt_column_spanner_outer:first-child {
+#nejrzoqoyx .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#qrotshehak .gt_column_spanner_outer:last-child {
+#nejrzoqoyx .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#qrotshehak .gt_column_spanner {
+#nejrzoqoyx .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -502,11 +505,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#qrotshehak .gt_spanner_row {
+#nejrzoqoyx .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#qrotshehak .gt_group_heading {
+#nejrzoqoyx .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -532,7 +535,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#qrotshehak .gt_empty_group_heading {
+#nejrzoqoyx .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -547,15 +550,15 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#qrotshehak .gt_from_md > :first-child {
+#nejrzoqoyx .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#qrotshehak .gt_from_md > :last-child {
+#nejrzoqoyx .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#qrotshehak .gt_row {
+#nejrzoqoyx .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -574,7 +577,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#qrotshehak .gt_stub {
+#nejrzoqoyx .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -587,7 +590,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#qrotshehak .gt_stub_row_group {
+#nejrzoqoyx .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -601,15 +604,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#qrotshehak .gt_row_group_first td {
+#nejrzoqoyx .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#qrotshehak .gt_row_group_first th {
+#nejrzoqoyx .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#qrotshehak .gt_summary_row {
+#nejrzoqoyx .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -619,16 +622,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#qrotshehak .gt_first_summary_row {
+#nejrzoqoyx .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#qrotshehak .gt_first_summary_row.thick {
+#nejrzoqoyx .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#qrotshehak .gt_last_summary_row {
+#nejrzoqoyx .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -638,7 +641,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#qrotshehak .gt_grand_summary_row {
+#nejrzoqoyx .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -648,7 +651,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#qrotshehak .gt_first_grand_summary_row {
+#nejrzoqoyx .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -658,7 +661,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#qrotshehak .gt_last_grand_summary_row_top {
+#nejrzoqoyx .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -668,11 +671,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#qrotshehak .gt_striped {
+#nejrzoqoyx .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#qrotshehak .gt_table_body {
+#nejrzoqoyx .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -681,7 +684,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#qrotshehak .gt_footnotes {
+#nejrzoqoyx .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -695,7 +698,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#qrotshehak .gt_footnote {
+#nejrzoqoyx .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -704,7 +707,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#qrotshehak .gt_sourcenotes {
+#nejrzoqoyx .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -718,7 +721,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#qrotshehak .gt_sourcenote {
+#nejrzoqoyx .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -726,72 +729,72 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#qrotshehak .gt_left {
+#nejrzoqoyx .gt_left {
   text-align: left;
 }
 
-#qrotshehak .gt_center {
+#nejrzoqoyx .gt_center {
   text-align: center;
 }
 
-#qrotshehak .gt_right {
+#nejrzoqoyx .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#qrotshehak .gt_font_normal {
+#nejrzoqoyx .gt_font_normal {
   font-weight: normal;
 }
 
-#qrotshehak .gt_font_bold {
+#nejrzoqoyx .gt_font_bold {
   font-weight: bold;
 }
 
-#qrotshehak .gt_font_italic {
+#nejrzoqoyx .gt_font_italic {
   font-style: italic;
 }
 
-#qrotshehak .gt_super {
+#nejrzoqoyx .gt_super {
   font-size: 65%;
 }
 
-#qrotshehak .gt_footnote_marks {
+#nejrzoqoyx .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#qrotshehak .gt_asterisk {
+#nejrzoqoyx .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#qrotshehak .gt_indent_1 {
+#nejrzoqoyx .gt_indent_1 {
   text-indent: 5px;
 }
 
-#qrotshehak .gt_indent_2 {
+#nejrzoqoyx .gt_indent_2 {
   text-indent: 10px;
 }
 
-#qrotshehak .gt_indent_3 {
+#nejrzoqoyx .gt_indent_3 {
   text-indent: 15px;
 }
 
-#qrotshehak .gt_indent_4 {
+#nejrzoqoyx .gt_indent_4 {
   text-indent: 20px;
 }
 
-#qrotshehak .gt_indent_5 {
+#nejrzoqoyx .gt_indent_5 {
   text-indent: 25px;
 }
 
-#qrotshehak .katex-display {
+#nejrzoqoyx .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#qrotshehak div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#nejrzoqoyx div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -890,8 +893,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="running-the-99000-trial-frequentist-sweep-checking-empirical-coverage" class="level2">
-<h2 class="anchored" data-anchor-id="running-the-99000-trial-frequentist-sweep-checking-empirical-coverage">2.3 Running the 99,000-Trial Frequentist Sweep &amp; Checking Empirical Coverage</h2>
+<section id="running-the-99000-trial-frequentist-sweep" class="level2">
+<h2 class="anchored" data-anchor-id="running-the-99000-trial-frequentist-sweep">2.3 Running the 99,000-trial frequentist sweep</h2>
 <p>We execute all 99 scenarios <span class="math inline">\(\times\)</span> 1,000 replicates in parallel across cores using <code>simulate_scenario_paths()</code> (invoking <code>R/ordinal.cpp</code>) and verify that every single fit converged with gradient <span class="math inline">\(&lt; 10^{-6}\)</span> and strictly positive SE.</p>
 <div class="cell">
 <details open="" class="code-fold">
@@ -952,7 +955,7 @@ window.Quarto = {
 <span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Design (a) completed 99,000 trials in 1.9 sec (max |score| = 1.00e-06, zero failures).</code></pre>
+<pre><code>Design (a) completed 99,000 trials in 0.7 sec (max |score| = 1.00e-06, zero failures).</code></pre>
 </div>
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1007,11 +1010,11 @@ window.Quarto = {
 </div>
 <p>Notice that empirical 95% Wald interval coverage of the balanced population projection stays close to nominal across the entire 99-cell surface (median <strong>95.0%</strong>, range <strong>94.5%–95.8%</strong>), confirming that model-based curvature remains well-behaved under balanced 1:1 allocation even when the underlying mixture departs from proportional odds.</p>
 </section>
-<section id="visualizing-design-a-all-comer-outcomes-decision-strength-minority-harm-risk" class="level2">
-<h2 class="anchored" data-anchor-id="visualizing-design-a-all-comer-outcomes-decision-strength-minority-harm-risk">2.4 Visualizing Design (a): All-Comer Outcomes, Decision Strength &amp; Minority Harm Risk</h2>
+<section id="visualizing-design-a-all-comer-outcomes-decision-strength-and-minority-harm-risk" class="level2">
+<h2 class="anchored" data-anchor-id="visualizing-design-a-all-comer-outcomes-decision-strength-and-minority-harm-risk">2.4 Visualizing design (a): All-comer outcomes, decision strength, and minority harm risk</h2>
 <section id="three-way-all-comer-trial-outcomes" class="level3">
-<h3 class="anchored" data-anchor-id="three-way-all-comer-trial-outcomes">1. Three-Way All-Comer Trial Outcomes</h3>
-<p><em>Visualization choice:</em> Seamless <code>geom_rect()</code> tiles aligned across three horizontal facets (<strong>Positive</strong>, <strong>Indeterminate</strong>, <strong>Negative</strong>) with the exact numerical zero-projection contour overlaid in dark dashed ink ensure zero visual gaps at the 1% and 49% boundary columns and make the entire decision partition readable at a glance.</p>
+<h3 class="anchored" data-anchor-id="three-way-all-comer-trial-outcomes">1. Three-way all-comer trial outcomes</h3>
+<p><em>Visualization choice:</em> Seamless <code>geom_rect()</code> tiles aligned across three horizontal facets (Positive, Indeterminate, Negative) with the exact numerical zero-projection contour overlaid in dark dashed ink ensure zero visual gaps at the 1% and 49% boundary columns and make the entire decision partition readable at a glance.</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1050,9 +1053,9 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="strength-of-frequentist-decision-positive-decision-risk-when-minority-is-harmed" class="level3">
-<h3 class="anchored" data-anchor-id="strength-of-frequentist-decision-positive-decision-risk-when-minority-is-harmed">2. Strength of Frequentist Decision &amp; Positive-Decision Risk When Minority Is Harmed</h3>
-<p><em>Visualization choice:</em> Panel A plots median <span class="math inline">\(-\log_{10}(p)\)</span> (capped at 4) so readers can gauge evidentiary strength beyond the binary <span class="math inline">\(p &lt; 0.05\)</span> cutoff. Panel B displays the probability of a <strong>Positive pooled verdict when the minority is truly harmed (<span class="math inline">\(m &gt; 0\)</span>)</strong> using high-contrast adaptive text colors (dark ink on bright yellow tiles, white ink on dark purple/black tiles).</p>
+<section id="strength-of-frequentist-decision-and-positive-decision-risk-when-minority-is-harmed" class="level3">
+<h3 class="anchored" data-anchor-id="strength-of-frequentist-decision-and-positive-decision-risk-when-minority-is-harmed">2. Strength of frequentist decision and positive-decision risk when minority is harmed</h3>
+<p><em>Visualization choice:</em> Panel A plots median <span class="math inline">\(-\log_{10}(p)\)</span> (capped at 4) so readers can gauge evidentiary strength beyond the binary <span class="math inline">\(p &lt; 0.05\)</span> cutoff. Panel B displays the probability of a Positive pooled verdict when the minority is truly harmed (<span class="math inline">\(m &gt; 0\)</span>) using high-contrast adaptive text colors (dark ink on bright yellow tiles, white ink on dark purple/black tiles).</p>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1120,7 +1123,7 @@ window.Quarto = {
 </div>
 </section>
 <section id="key-quantitative-benchmarks-for-design-a" class="level3">
-<h3 class="anchored" data-anchor-id="key-quantitative-benchmarks-for-design-a">Key Quantitative Benchmarks for Design (a)</h3>
+<h3 class="anchored" data-anchor-id="key-quantitative-benchmarks-for-design-a">Key quantitative benchmarks for design (a)</h3>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1153,23 +1156,23 @@ window.Quarto = {
 <span id="cb11-27"><a href="#cb11-27" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </details>
 <div class="cell-output-display">
-<div id="noutqqvmrj" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#noutqqvmrj table {
+<div id="aghojhiemp" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#aghojhiemp table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#noutqqvmrj thead, #noutqqvmrj tbody, #noutqqvmrj tfoot, #noutqqvmrj tr, #noutqqvmrj td, #noutqqvmrj th {
+#aghojhiemp thead, #aghojhiemp tbody, #aghojhiemp tfoot, #aghojhiemp tr, #aghojhiemp td, #aghojhiemp th {
   border-style: none;
 }
 
-#noutqqvmrj p {
+#aghojhiemp p {
   margin: 0;
   padding: 0;
 }
 
-#noutqqvmrj .gt_table {
+#aghojhiemp .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1195,12 +1198,12 @@ window.Quarto = {
   border-left-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_caption {
+#aghojhiemp .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#noutqqvmrj .gt_title {
+#aghojhiemp .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1212,7 +1215,7 @@ window.Quarto = {
   border-bottom-width: 0;
 }
 
-#noutqqvmrj .gt_subtitle {
+#aghojhiemp .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1224,7 +1227,7 @@ window.Quarto = {
   border-top-width: 0;
 }
 
-#noutqqvmrj .gt_heading {
+#aghojhiemp .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1236,13 +1239,13 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_bottom_border {
+#aghojhiemp .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_col_headings {
+#aghojhiemp .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1257,7 +1260,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_col_heading {
+#aghojhiemp .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1277,7 +1280,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#noutqqvmrj .gt_column_spanner_outer {
+#aghojhiemp .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1289,15 +1292,15 @@ window.Quarto = {
   padding-right: 4px;
 }
 
-#noutqqvmrj .gt_column_spanner_outer:first-child {
+#aghojhiemp .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#noutqqvmrj .gt_column_spanner_outer:last-child {
+#aghojhiemp .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#noutqqvmrj .gt_column_spanner {
+#aghojhiemp .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1309,11 +1312,11 @@ window.Quarto = {
   width: 100%;
 }
 
-#noutqqvmrj .gt_spanner_row {
+#aghojhiemp .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#noutqqvmrj .gt_group_heading {
+#aghojhiemp .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1339,7 +1342,7 @@ window.Quarto = {
   text-align: left;
 }
 
-#noutqqvmrj .gt_empty_group_heading {
+#aghojhiemp .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1354,15 +1357,15 @@ window.Quarto = {
   vertical-align: middle;
 }
 
-#noutqqvmrj .gt_from_md > :first-child {
+#aghojhiemp .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#noutqqvmrj .gt_from_md > :last-child {
+#aghojhiemp .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#noutqqvmrj .gt_row {
+#aghojhiemp .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1381,7 +1384,7 @@ window.Quarto = {
   overflow-x: hidden;
 }
 
-#noutqqvmrj .gt_stub {
+#aghojhiemp .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1394,7 +1397,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#noutqqvmrj .gt_stub_row_group {
+#aghojhiemp .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1408,15 +1411,15 @@ window.Quarto = {
   vertical-align: top;
 }
 
-#noutqqvmrj .gt_row_group_first td {
+#aghojhiemp .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#noutqqvmrj .gt_row_group_first th {
+#aghojhiemp .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#noutqqvmrj .gt_summary_row {
+#aghojhiemp .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1426,16 +1429,16 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#noutqqvmrj .gt_first_summary_row {
+#aghojhiemp .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_first_summary_row.thick {
+#aghojhiemp .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#noutqqvmrj .gt_last_summary_row {
+#aghojhiemp .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1445,7 +1448,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_grand_summary_row {
+#aghojhiemp .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1455,7 +1458,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#noutqqvmrj .gt_first_grand_summary_row {
+#aghojhiemp .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1465,7 +1468,7 @@ window.Quarto = {
   border-top-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_last_grand_summary_row_top {
+#aghojhiemp .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1475,11 +1478,11 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_striped {
+#aghojhiemp .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#noutqqvmrj .gt_table_body {
+#aghojhiemp .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1488,7 +1491,7 @@ window.Quarto = {
   border-bottom-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_footnotes {
+#aghojhiemp .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1502,7 +1505,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_footnote {
+#aghojhiemp .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1511,7 +1514,7 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#noutqqvmrj .gt_sourcenotes {
+#aghojhiemp .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1525,7 +1528,7 @@ window.Quarto = {
   border-right-color: #D3D3D3;
 }
 
-#noutqqvmrj .gt_sourcenote {
+#aghojhiemp .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1533,72 +1536,72 @@ window.Quarto = {
   padding-right: 5px;
 }
 
-#noutqqvmrj .gt_left {
+#aghojhiemp .gt_left {
   text-align: left;
 }
 
-#noutqqvmrj .gt_center {
+#aghojhiemp .gt_center {
   text-align: center;
 }
 
-#noutqqvmrj .gt_right {
+#aghojhiemp .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#noutqqvmrj .gt_font_normal {
+#aghojhiemp .gt_font_normal {
   font-weight: normal;
 }
 
-#noutqqvmrj .gt_font_bold {
+#aghojhiemp .gt_font_bold {
   font-weight: bold;
 }
 
-#noutqqvmrj .gt_font_italic {
+#aghojhiemp .gt_font_italic {
   font-style: italic;
 }
 
-#noutqqvmrj .gt_super {
+#aghojhiemp .gt_super {
   font-size: 65%;
 }
 
-#noutqqvmrj .gt_footnote_marks {
+#aghojhiemp .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#noutqqvmrj .gt_asterisk {
+#aghojhiemp .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#noutqqvmrj .gt_indent_1 {
+#aghojhiemp .gt_indent_1 {
   text-indent: 5px;
 }
 
-#noutqqvmrj .gt_indent_2 {
+#aghojhiemp .gt_indent_2 {
   text-indent: 10px;
 }
 
-#noutqqvmrj .gt_indent_3 {
+#aghojhiemp .gt_indent_3 {
   text-indent: 15px;
 }
 
-#noutqqvmrj .gt_indent_4 {
+#aghojhiemp .gt_indent_4 {
   text-indent: 20px;
 }
 
-#noutqqvmrj .gt_indent_5 {
+#aghojhiemp .gt_indent_5 {
   text-indent: 25px;
 }
 
-#noutqqvmrj .katex-display {
+#aghojhiemp .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#noutqqvmrj div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#aghojhiemp div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1764,14 +1767,14 @@ window.Quarto = {
 </div>
 <p>All key numbers computed directly from the 99,000 saved trials:</p>
 <ul>
-<li>At <strong>5% minority share and <span class="math inline">\(-2\times\)</span> harm</strong>, Design (a) declares a Positive pooled result in <strong>73.9%</strong> of trials (95% MC CI: 71.1%–76.6%), projecting <strong>112.7</strong> excess deaths per 1,000 future minority candidates under universal adoption.</li>
-<li>At <strong>10% minority share and <span class="math inline">\(-2\times\)</span> harm</strong>, Design (a) declares Positive in <strong>58.3%</strong> of trials—projecting <strong>88.9</strong> excess deaths per 1,000 minority candidates (<strong>8.9</strong> per 1,000 all-comers), even while net all-comer mortality decreases by <strong>24.0</strong> deaths per 1,000 due to majority survival gains.</li>
-<li>At <strong>40% minority share and <span class="math inline">\(-2\times\)</span> harm</strong>, Positive declarations drop to <strong>0.8%</strong>, while pooled Negative declarations reach <strong>8.9%</strong> (rising to <strong>28.6%</strong> at 49% minority share).</li>
+<li>At <strong>5%</strong> minority share and<span class="math inline">\(-2\times\)</span> harm, Design (a) declares a Positive pooled result in <strong>73.9%</strong> of trials (95% MC CI: 71.1%–76.6%), projecting <strong>112.7</strong> excess deaths per 1,000 future minority candidates under universal adoption.</li>
+<li>At 10% minority share and <span class="math inline">\(-2\times\)</span> harm, Design (a) declares Positive in <strong>58.3%</strong> of trials—projecting <strong>88.9</strong> excess deaths per 1,000 minority candidates (<strong>8.9</strong> per 1,000 all-comers), even while net all-comer mortality decreases by <strong>24.0</strong> deaths per 1,000 due to majority survival gains.</li>
+<li>At 40% minority share and<span class="math inline">\(-2\times\)</span> harm, Positive declarations drop to <strong>0.8%</strong>, while pooled Negative declarations reach <strong>8.9%</strong> (rising to <strong>28.6%</strong> at 49% minority share).</li>
 </ul>
 </section>
 </section>
 <section id="saving-outputs-for-downstream-chapters" class="level2">
-<h2 class="anchored" data-anchor-id="saving-outputs-for-downstream-chapters">2.5 Saving Outputs for Downstream Chapters</h2>
+<h2 class="anchored" data-anchor-id="saving-outputs-for-downstream-chapters">2.5 Saving outputs for downstream chapters</h2>
 <div class="cell">
 <details open="" class="code-fold">
 <summary>Code</summary>
@@ -1791,7 +1794,7 @@ window.Quarto = {
 <pre><code>Saved data/02_frequentist_results.rds (8.46 MB)</code></pre>
 </div>
 </div>
-<p>Next, <strong><a href="./03-design-b-bayesian-fixed.html">Chapter 3</a></strong> fits a live <strong><code>brms</code> + CmdStan</strong> Bayesian proportional odds model to the exact same 1:1 cohorts, validates our centered-arm Laplace solver directly against real HMC/NUTS at the decision boundaries, and runs the 99,000-trial Bayesian fixed-sample sweep.</p>
+<p>Next, <a href="./03-design-b-bayesian-fixed.html"><strong>Chapter 3</strong></a> fits a live <strong><code>brms</code> +</strong> <code>CmdStan</code> Bayesian proportional odds model to the exact same 1:1 cohorts, validates our centered-arm Laplace solver directly against real HMC/NUTS at the decision boundaries, and runs the 99,000-trial Bayesian fixed-sample sweep.</p>
 
 
 <!-- -->
@@ -2268,372 +2271,369 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="sourceCode" id="cb14" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "2. Design (a): Standard Fixed-Sample Frequentist Trial"</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Fixed 1:1 Allocation at N = 1,040 Analyzed with Checked Analytic Proportional Odds MLE"</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "2. Design (a): Standard fixed-sample frequentist trial"</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> "Fixed 1:1 allocation at N = 1,040 analysed with checked analytic proportional odds MLE"</span></span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>::: {.pipeline-box}</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>**Pipeline Role:** *Chapter 2 of 6 — Design (a)*  </span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>**Inputs:** <span class="in">`data/01_config.rds`</span>, <span class="in">`data/01_crn_pool.rds`</span>  </span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>**Outputs:** <span class="in">`data/02_frequentist_results.rds`</span> — 99,000 trial-level frequentist records, 99 scenario summaries (with exact Clopper-Pearson MC intervals and empirical 95% coverage), and 21-trial <span class="in">`MASS::polr()`</span> equivalence checks (fed into Chapters 3 and 6)</span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.1 Statistical Design of the Frequentist Benchmark</span></span>
-<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a>Design (a) represents a conventional **two-arm, fixed-sample frequentist RCT**:</span>
-<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Randomization &amp; sample size:** $N = 1{,}040$ participants assigned independently with 50% Bernoulli probability to active treatment vs. usual care (expected 520 per arm).</span>
-<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Analysis model:** Unstratified all-comer **proportional odds (cumulative logistic) maximum likelihood model** over the 7 prespecified OSFD bands:</span>
-<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>  $$\text{logit}\, P(Y_i \le k \mid \text{arm}_i) = \tau_{c,k} - \beta(\text{arm}_i - \bar{x}), \qquad k \in <span class="sc">\{</span>1, \dots, 6<span class="sc">\}</span>$$</span>
-<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>  where centering $\text{arm}_i - \bar{x}$ leaves the MLE $\hat{\beta}$ and its Wald standard error mathematically invariant while matching the exact centered coordinate system used by <span class="in">`brms`</span> in Chapters 3–5.</span>
-<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Solver auditability:** Rather than calling a general-purpose black-box optimizer that can silently accept near-singular Hessians, we run our checked analytic Newton-Raphson solver (<span class="in">`R/ordinal.cpp`</span>), which verifies exact score tolerance ($&lt; 10^{-6}$), strict threshold ordering, and positive-definite observed information via Cholesky factorization—aborting immediately if any fit fails.</span>
-<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Decision rule (two-sided $\alpha = 0.05$, $|z| &gt; 1.96$):**</span>
-<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Positive:** $z &gt; 1.96$ ($\hat{\beta} &gt; 0$, two-sided $p &lt; 0.05$).</span>
-<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Negative:** $z &lt; -1.96$ ($\hat{\beta} &lt; 0$, two-sided $p &lt; 0.05$).</span>
-<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Indeterminate:** $|z| \le 1.96$ ($p \ge 0.05$; does *not* establish equivalence or absence of effect).</span>
-<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Strength of decision:** We report both frequentist $-\log_{10}(p)$ (where $-\log_{10}(0.05) \approx 1.30$) and the directional score $\Phi(z) = 1 - p_{\text{one-sided, benefit}} \in (0, 1)$. Note that $\Phi(z)$ is a frequentist tail score, *not* a posterior probability; averaging it across simulated trials describes repeated-study evidentiary strength rather than an individual patient's probability of benefit.</span>
-<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.2 Loading Upstream Artifacts &amp; Verifying the C++ MLE Against `MASS::polr()`</span></span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="in">source("R/panther_helpers.R")</span></span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="in">library(gt)</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>::: pipeline-box</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>**Inputs:** <span class="in">`data/01_config.rds`</span>, <span class="in">`data/01_crn_pool.rds`</span>\</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>**Outputs:** <span class="in">`data/02_frequentist_results.rds`</span> — 99,000 trial-level frequentist records, 99 scenario summaries (with exact Clopper-Pearson MC intervals and empirical 95% coverage), and 21-trial <span class="in">`MASS::polr()`</span> equivalence checks (fed into Chapters 3 and 6)</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.1 Statistical design of the frequentist benchmark</span></span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a>Design (a) represents a conventional two-arm, fixed-sample frequentist RCT:</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Randomization &amp; sample size:** $N = 1{,}040$ participants assigned independently with 50% Bernoulli probability to active treatment vs. usual care (expected 520 per arm).</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Analysis model:** Unstratified all-comer proportional odds (cumulative logistic) maximum likelihood model over the 7 prespecified OSFD bands: $$\text{logit}\, P(Y_i \le k \mid \text{arm}_i) = \tau_{c,k} - \beta(\text{arm}_i - \bar{x}), \qquad k \in <span class="sc">\{</span>1, \dots, 6<span class="sc">\}</span>$$ where centering $\text{arm}_i - \bar{x}$ leaves the MLE $\hat{\beta}$ and its Wald standard error mathematically invariant while matching the exact centered coordinate system used by <span class="in">`brms`</span> in Chapters 3–5.</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Solver auditability:** Rather than calling a general-purpose black-box optimizer that can silently accept near-singular Hessians, we run our checked analytic Newton-Raphson solver (<span class="in">`R/ordinal.cpp`</span>), which verifies exact score tolerance ($&lt; 10^{-6}$), strict threshold ordering, and positive-definite observed information via Cholesky factorization—aborting immediately if any fit fails.</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Decision rule (two-sided** $\alpha = 0.05$, $|z| &gt; 1.96$):</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Positive:** $z &gt; 1.96$ ($\hat{\beta} &gt; 0$, two-sided $p &lt; 0.05$).</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Negative:** $z &lt; -1.96$ ($\hat{\beta} &lt; 0$, two-sided $p &lt; 0.05$).</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="ss">  - </span>**Indeterminate:** $|z| \le 1.96$ ($p \ge 0.05$; does *not* establish equivalence or absence of effect).</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>**Strength of decision:** We report both frequentist $-\log_{10}(p)$ (where $-\log_{10}(0.05) \approx 1.30$) and the directional score $\Phi(z) = 1 - p_{\text{one-sided, benefit}} \in (0, 1)$. Note that $\Phi(z)$ is a frequentist tail score, *not* a posterior probability; averaging it across simulated trials describes repeated-study evidentiary strength rather than an individual patient's probability of benefit.</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.2 Loading upstream artifacts and verifying the C++ MLE against `MASS::polr()`</span></span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="in">```{r setup}</span></span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a><span class="in">source("R/panther_helpers.R")</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="in">library(gt)</span></span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="in">config   &lt;- readRDS("data/01_config.rds")</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="in">crn_pool &lt;- readRDS("data/01_crn_pool.rds")</span></span>
 <span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a><span class="in">config   &lt;- readRDS("data/01_config.rds")</span></span>
-<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a><span class="in">crn_pool &lt;- readRDS("data/01_crn_pool.rds")</span></span>
-<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a><span class="in">scenario_grid &lt;- config$scenario_grid</span></span>
-<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a><span class="in">cancel_curve  &lt;- config$cancel_curve</span></span>
-<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a>Before executing 99,000 trials, we independently verify <span class="in">`ordinal_fit_cpp()`</span> against <span class="in">`MASS::polr()`</span> across **21 diverse simulated trials** spanning small ($n = 260$) and full ($N = 1{,}040$) sample sizes, low to high minority shares, and neutral to $-2\times$ harm.</span>
-<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a><span class="in">```{r verify-mle-21}</span></span>
-<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a><span class="in">val_specs &lt;- crossing(</span></span>
-<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a><span class="in">  n_sub     = c(260L, 1040L),</span></span>
-<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min     = c(0.05, 0.25, 0.45),</span></span>
-<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a><span class="in">  harm_mult = c(0.0, 1.0, 2.0)</span></span>
-<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
-<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a><span class="in">  bind_rows(tibble(n_sub = c(260L, 520L, 1040L), p_min = c(0.01, 0.15, 0.49), harm_mult = c(2.0, 1.5, 2.0))) |&gt;</span></span>
-<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(check_id = row_number())</span></span>
-<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a><span class="in">mle_validation &lt;- pmap_dfr(val_specs, function(n_sub, p_min, harm_mult, check_id) {</span></span>
-<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a><span class="in">  sub_pool &lt;- lapply(crn_pool, function(m) m[seq_len(n_sub), check_id, drop = FALSE])</span></span>
-<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a><span class="in">  cfg_sub  &lt;- config</span></span>
-<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a><span class="in">  cfg_sub$interim_n &lt;- as.integer(n_sub)</span></span>
-<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a><span class="in">  cfg_sub$block_sizes &lt;- as.integer(n_sub)</span></span>
-<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a><span class="in">  row_cpp &lt;- simulate_scenario_paths(</span></span>
-<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a><span class="in">    sub_pool, cfg_sub, p_min = p_min, harm_mult = harm_mult,</span></span>
-<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a><span class="in">    adaptive = FALSE, bayesian = FALSE</span></span>
-<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a><span class="in">  n0 &lt;- as.numeric(row_cpp[1, paste0("n0_", 1:7)])</span></span>
-<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a><span class="in">  n1 &lt;- as.numeric(row_cpp[1, paste0("n1_", 1:7)])</span></span>
-<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a><span class="in">  df &lt;- counts_to_trial_df(n0, n1, config$band_labels)</span></span>
-<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a><span class="in">  fit_polr &lt;- MASS::polr(osfd_band ~ arm, data = df, Hess = TRUE)</span></span>
-<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a><span class="in">  b_polr   &lt;- unname(coef(fit_polr)[["arm"]])</span></span>
-<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a><span class="in">  se_polr  &lt;- sqrt(unname(vcov(fit_polr)["arm", "arm"]))</span></span>
-<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a><span class="in">  tibble(</span></span>
-<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a><span class="in">    check_id   = check_id,</span></span>
-<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a><span class="in">    n_sub      = n_sub,</span></span>
-<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a><span class="in">    p_min      = p_min,</span></span>
-<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a><span class="in">    harm_mult  = harm_mult,</span></span>
-<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a><span class="in">    beta_cpp   = row_cpp$beta,</span></span>
-<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a><span class="in">    beta_polr  = b_polr,</span></span>
-<span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a><span class="in">    beta_err   = abs(row_cpp$beta - b_polr),</span></span>
-<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a><span class="in">    se_cpp     = row_cpp$se,</span></span>
-<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a><span class="in">    se_polr    = se_polr,</span></span>
-<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a><span class="in">    se_err     = abs(row_cpp$se - se_polr),</span></span>
-<span id="cb14-80"><a href="#cb14-80" aria-hidden="true" tabindex="-1"></a><span class="in">    max_score  = row_cpp$max_score</span></span>
-<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb14-82"><a href="#cb14-82" aria-hidden="true" tabindex="-1"></a><span class="in">})</span></span>
-<span id="cb14-83"><a href="#cb14-83" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-84"><a href="#cb14-84" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
-<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a><span class="in">  "21-trial MLE verification vs. MASS::polr(): max |beta error| = %.2e | max |SE error| = %.2e | max |score| = %.2e\n",</span></span>
-<span id="cb14-86"><a href="#cb14-86" aria-hidden="true" tabindex="-1"></a><span class="in">  max(mle_validation$beta_err), max(mle_validation$se_err), max(mle_validation$max_score)</span></span>
-<span id="cb14-87"><a href="#cb14-87" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
-<span id="cb14-88"><a href="#cb14-88" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a><span class="in">mle_validation |&gt;</span></span>
-<span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a><span class="in">  slice_head(n = 6) |&gt;</span></span>
-<span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a><span class="in">  transmute(</span></span>
-<span id="cb14-92"><a href="#cb14-92" aria-hidden="true" tabindex="-1"></a><span class="in">    `Check` = check_id,</span></span>
-<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a><span class="in">    `N` = n_sub,</span></span>
-<span id="cb14-94"><a href="#cb14-94" aria-hidden="true" tabindex="-1"></a><span class="in">    `Minority %` = percent(p_min, accuracy = 1),</span></span>
-<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a><span class="in">    `Harm` = paste0("-", harm_mult, "x"),</span></span>
-<span id="cb14-96"><a href="#cb14-96" aria-hidden="true" tabindex="-1"></a><span class="in">    `C++ Log-OR` = beta_cpp,</span></span>
-<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a><span class="in">    `polr Log-OR` = beta_polr,</span></span>
-<span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a><span class="in">    `|Diff|` = beta_err,</span></span>
-<span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a><span class="in">    `C++ SE` = se_cpp,</span></span>
-<span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a><span class="in">    `polr SE` = se_polr</span></span>
-<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
-<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(`C++ Log-OR`, `polr Log-OR`, `C++ SE`, `polr SE`), decimals = 6) |&gt;</span></span>
-<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_scientific(columns = `|Diff|`, decimals = 2) |&gt;</span></span>
-<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
-<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Independent Verification of Checked C++ Proportional Odds MLE vs. MASS::polr()",</span></span>
-<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = sprintf("Showing first 6 of 21 checks; worst-case discrepancy across all 21 trials is %.2e", max(mle_validation$beta_err))</span></span>
-<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-110"><a href="#cb14-110" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.3 Running the 99,000-Trial Frequentist Sweep &amp; Checking Empirical Coverage</span></span>
-<span id="cb14-112"><a href="#cb14-112" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a>We execute all 99 scenarios $\times$ 1,000 replicates in parallel across cores using <span class="in">`simulate_scenario_paths()`</span> (invoking <span class="in">`R/ordinal.cpp`</span>) and verify that every single fit converged with gradient $&lt; 10^{-6}$ and strictly positive SE.</span>
-<span id="cb14-114"><a href="#cb14-114" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a><span class="in">```{r run-design-a}</span></span>
-<span id="cb14-116"><a href="#cb14-116" aria-hidden="true" tabindex="-1"></a><span class="in">t0 &lt;- proc.time()</span></span>
-<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a><span class="in">n_workers &lt;- min(6L, max(1L, parallel::detectCores() - 1L))</span></span>
-<span id="cb14-118"><a href="#cb14-118" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a><span class="in">freq_list &lt;- parallel::mclapply(</span></span>
-<span id="cb14-120"><a href="#cb14-120" aria-hidden="true" tabindex="-1"></a><span class="in">  seq_len(nrow(scenario_grid)),</span></span>
-<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a><span class="in">  function(i) {</span></span>
-<span id="cb14-122"><a href="#cb14-122" aria-hidden="true" tabindex="-1"></a><span class="in">    sc &lt;- scenario_grid[i, ]</span></span>
-<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a><span class="in">    simulate_scenario_paths(</span></span>
-<span id="cb14-124"><a href="#cb14-124" aria-hidden="true" tabindex="-1"></a><span class="in">      crn_pool, config,</span></span>
-<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a><span class="in">      p_min = sc$p_min, harm_mult = sc$harm_mult,</span></span>
-<span id="cb14-126"><a href="#cb14-126" aria-hidden="true" tabindex="-1"></a><span class="in">      adaptive = FALSE, bayesian = FALSE</span></span>
-<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a><span class="in">    ) |&gt;</span></span>
-<span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a><span class="in">      mutate(scenario_id = sc$scenario_id, p_min = sc$p_min, harm_mult = sc$harm_mult, .before = 1)</span></span>
-<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a><span class="in">  },</span></span>
-<span id="cb14-130"><a href="#cb14-130" aria-hidden="true" tabindex="-1"></a><span class="in">  mc.cores = n_workers,</span></span>
-<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a><span class="in">  mc.set.seed = FALSE</span></span>
-<span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(!any(vapply(freq_list, inherits, logical(1), "try-error")))</span></span>
-<span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a><span class="in">z_crit &lt;- qnorm(1 - config$alpha_two_sided / 2)</span></span>
-<span id="cb14-136"><a href="#cb14-136" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a><span class="in">freq_trials &lt;- bind_rows(freq_list) |&gt;</span></span>
-<span id="cb14-138"><a href="#cb14-138" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(</span></span>
-<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_grid |&gt; select(scenario_id, beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),</span></span>
-<span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a><span class="in">    by = "scenario_id"</span></span>
-<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
-<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a><span class="in">    z_stat           = beta / se,</span></span>
-<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a><span class="in">    p_value          = 2 * pnorm(-abs(z_stat)),</span></span>
-<span id="cb14-145"><a href="#cb14-145" aria-hidden="true" tabindex="-1"></a><span class="in">    neg_log10_p      = -log10(pmax(p_value, 1e-300)),</span></span>
-<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a><span class="in">    dir_strength     = pnorm(z_stat),</span></span>
-<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a><span class="in">    or_hat           = exp(beta),</span></span>
-<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a><span class="in">    covers_proj      = abs(beta - beta_all_proj) &lt;= z_crit * se,</span></span>
-<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a><span class="in">    decision         = case_when(</span></span>
-<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a><span class="in">      z_stat &gt;  z_crit ~ "Positive",</span></span>
-<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a><span class="in">      z_stat &lt; -z_crit ~ "Negative",</span></span>
-<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a><span class="in">      TRUE             ~ "Indeterminate"</span></span>
-<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a><span class="in">    ),</span></span>
-<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_when_harmed  = as.integer(decision == "Positive" &amp; harm_mult &gt; 0)</span></span>
-<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a><span class="in"># Strict audit assertions</span></span>
-<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(</span></span>
-<span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a><span class="in">  nrow(freq_trials) == nrow(scenario_grid) * config$n_reps,</span></span>
-<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a><span class="in">  all(is.finite(freq_trials$beta)),</span></span>
-<span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a><span class="in">  all(freq_trials$se &gt; 0),</span></span>
-<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a><span class="in">  all(freq_trials$max_score &lt; 1e-6)</span></span>
-<span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a><span class="in">elapsed_a &lt;- (proc.time() - t0)[["elapsed"]]</span></span>
-<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
-<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a><span class="in">  "Design (a) completed %s trials in %.1f sec (max |score| = %.2e, zero failures).\n",</span></span>
-<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a><span class="in">  comma(nrow(freq_trials)), elapsed_a, max(freq_trials$max_score)</span></span>
-<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
-<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a><span class="in">freq_summary &lt;- freq_trials |&gt;</span></span>
-<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a><span class="in">  group_by(scenario_id, p_min, harm_mult) |&gt;</span></span>
-<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(</span></span>
-<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a><span class="in">    design               = "a) Frequentist Fixed",</span></span>
-<span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a><span class="in">    n_reps               = n(),</span></span>
-<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_count            = sum(decision == "Positive"),</span></span>
-<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_positive        = mean(decision == "Positive"),</span></span>
-<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_indeterminate   = mean(decision == "Indeterminate"),</span></span>
-<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_negative        = mean(decision == "Negative"),</span></span>
-<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_pos_when_harmed = mean(pos_when_harmed),</span></span>
-<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a><span class="in">    positive_mcse        = sqrt(prob_positive * (1 - prob_positive) / n()),</span></span>
-<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_mean_or         = exp(mean(beta)),</span></span>
-<span id="cb14-183"><a href="#cb14-183" aria-hidden="true" tabindex="-1"></a><span class="in">    bias_log_or          = mean(beta - beta_all_proj),</span></span>
-<span id="cb14-184"><a href="#cb14-184" aria-hidden="true" tabindex="-1"></a><span class="in">    coverage_95          = mean(covers_proj),</span></span>
-<span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a><span class="in">    median_neg_log10_p   = median(neg_log10_p),</span></span>
-<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_dir_strength    = mean(dir_strength),</span></span>
-<span id="cb14-187"><a href="#cb14-187" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_n_enrolled      = mean(n_enrolled),</span></span>
-<span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_n_min_trt       = mean(n_min_trt),</span></span>
-<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_min_trt_share   = mean(min_trt_share, na.rm = TRUE),</span></span>
-<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a><span class="in">    max_score            = max(max_score),</span></span>
-<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a><span class="in">    .groups = "drop"</span></span>
-<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
-<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_ci_lo = ifelse(pos_count == 0, 0, qbeta(0.025, pos_count, n_reps - pos_count + 1)),</span></span>
-<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_ci_hi = ifelse(pos_count == n_reps, 1, qbeta(0.975, pos_count + 1, n_reps - pos_count))</span></span>
-<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(</span></span>
-<span id="cb14-198"><a href="#cb14-198" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_grid |&gt; select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax,</span></span>
-<span id="cb14-199"><a href="#cb14-199" aria-hidden="true" tabindex="-1"></a><span class="in">                            beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),</span></span>
-<span id="cb14-200"><a href="#cb14-200" aria-hidden="true" tabindex="-1"></a><span class="in">    by = "scenario_id"</span></span>
-<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb14-202"><a href="#cb14-202" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
-<span id="cb14-203"><a href="#cb14-203" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_excess_deaths_per_1k_min = prob_pos_when_harmed * delta_mort_min * 1000,</span></span>
-<span id="cb14-204"><a href="#cb14-204" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_excess_deaths_per_1k_all = p_min * exp_excess_deaths_per_1k_min,</span></span>
-<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_net_deaths_per_1k_all    = prob_positive * delta_mort_all * 1000,</span></span>
-<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_in_trial_excess_deaths   = mean_n_min_trt * delta_mort_min</span></span>
-<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb14-208"><a href="#cb14-208" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-209"><a href="#cb14-209" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
-<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a><span class="in">  "Empirical 95%% Wald CI coverage of balanced projection across 99 cells: median = %.1f%% (range %.1f%% - %.1f%%)\n",</span></span>
-<span id="cb14-211"><a href="#cb14-211" aria-hidden="true" tabindex="-1"></a><span class="in">  100 * median(freq_summary$coverage_95),</span></span>
-<span id="cb14-212"><a href="#cb14-212" aria-hidden="true" tabindex="-1"></a><span class="in">  100 * min(freq_summary$coverage_95),</span></span>
-<span id="cb14-213"><a href="#cb14-213" aria-hidden="true" tabindex="-1"></a><span class="in">  100 * max(freq_summary$coverage_95)</span></span>
-<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
-<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a>Notice that empirical 95% Wald interval coverage of the balanced population projection stays close to nominal across the entire 99-cell surface (median **`r percent(median(freq_summary$coverage_95), accuracy = 0.1)`**, range **`r percent(min(freq_summary$coverage_95), accuracy = 0.1)`–`r percent(max(freq_summary$coverage_95), accuracy = 0.1)`**), confirming that model-based curvature remains well-behaved under balanced 1:1 allocation even when the underlying mixture departs from proportional odds.</span>
-<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.4 Visualizing Design (a): All-Comer Outcomes, Decision Strength &amp; Minority Harm Risk</span></span>
-<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1. Three-Way All-Comer Trial Outcomes</span></span>
-<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a>*Visualization choice:* Seamless `geom_rect()` tiles aligned across three horizontal facets (**Positive**, **Indeterminate**, **Negative**) with the exact numerical zero-projection contour overlaid in dark dashed ink ensure zero visual gaps at the 1% and 49% boundary columns and make the entire decision partition readable at a glance.</span>
-<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-225"><a href="#cb14-225" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-a-outcomes, fig.width=10.5, fig.height=4.8}</span></span>
-<span id="cb14-226"><a href="#cb14-226" aria-hidden="true" tabindex="-1"></a><span class="in">freq_long &lt;- freq_summary |&gt;</span></span>
-<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a><span class="in">  select(p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,</span></span>
-<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a><span class="in">         Positive = prob_positive, Indeterminate = prob_indeterminate, Negative = prob_negative) |&gt;</span></span>
-<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a><span class="in">  pivot_longer(cols = c(Positive, Indeterminate, Negative), names_to = "outcome", values_to = "prob") |&gt;</span></span>
-<span id="cb14-230"><a href="#cb14-230" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(outcome = factor(outcome, levels = c("Positive", "Indeterminate", "Negative")))</span></span>
-<span id="cb14-231"><a href="#cb14-231" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-232"><a href="#cb14-232" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(freq_long) +</span></span>
-<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob),</span></span>
-<span id="cb14-234"><a href="#cb14-234" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
-<span id="cb14-235"><a href="#cb14-235" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
-<span id="cb14-236"><a href="#cb14-236" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
-<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a><span class="in">  facet_wrap(~ outcome) +</span></span>
-<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_viridis_c(</span></span>
-<span id="cb14-239"><a href="#cb14-239" aria-hidden="true" tabindex="-1"></a><span class="in">    option = "mako", direction = -1, limits = c(0, 1),</span></span>
-<span id="cb14-240"><a href="#cb14-240" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = percent_format(accuracy = 1), name = "Decision Frequency (R = 1,000)"</span></span>
-<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +</span></span>
-<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
-<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
-<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Design (a) Frequentist Fixed Trial: All-Comer Decision Frequencies",</span></span>
-<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "N = 1,040 (1:1 allocation), two-sided alpha = 0.05; dashed curve = exact zero balanced pooled OR",</span></span>
-<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
-<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
-<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
-<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-253"><a href="#cb14-253" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2. Strength of Frequentist Decision &amp; Positive-Decision Risk When Minority Is Harmed</span></span>
-<span id="cb14-254"><a href="#cb14-254" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-255"><a href="#cb14-255" aria-hidden="true" tabindex="-1"></a>*Visualization choice:* Panel A plots median $-\log_{10}(p)$ (capped at 4) so readers can gauge evidentiary strength beyond the binary $p &lt; 0.05$ cutoff. Panel B displays the probability of a **Positive pooled verdict when the minority is truly harmed ($m &gt; 0$)** using high-contrast adaptive text colors (dark ink on bright yellow tiles, white ink on dark purple/black tiles).</span>
-<span id="cb14-256"><a href="#cb14-256" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-257"><a href="#cb14-257" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-a-strength-harm, fig.width=10.5, fig.height=5.2}</span></span>
-<span id="cb14-258"><a href="#cb14-258" aria-hidden="true" tabindex="-1"></a><span class="in">p_str &lt;- ggplot(freq_summary) +</span></span>
-<span id="cb14-259"><a href="#cb14-259" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax,</span></span>
-<span id="cb14-260"><a href="#cb14-260" aria-hidden="true" tabindex="-1"></a><span class="in">                fill = pmin(median_neg_log10_p, 4)),</span></span>
-<span id="cb14-261"><a href="#cb14-261" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
-<span id="cb14-262"><a href="#cb14-262" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
-<span id="cb14-263"><a href="#cb14-263" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
-<span id="cb14-264"><a href="#cb14-264" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_viridis_c(</span></span>
-<span id="cb14-265"><a href="#cb14-265" aria-hidden="true" tabindex="-1"></a><span class="in">    option = "cividis", limits = c(0, 4),</span></span>
-<span id="cb14-266"><a href="#cb14-266" aria-hidden="true" tabindex="-1"></a><span class="in">    breaks = c(0, 1.30, 2, 3, 4),</span></span>
-<span id="cb14-267"><a href="#cb14-267" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = c("0", "1.3\n(p=.05)", "2.0\n(p=.01)", "3.0\n(p=.001)", "4+"),</span></span>
-<span id="cb14-268"><a href="#cb14-268" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "Median -log10(p)"</span></span>
-<span id="cb14-269"><a href="#cb14-269" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb14-270"><a href="#cb14-270" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +</span></span>
-<span id="cb14-271"><a href="#cb14-271" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
-<span id="cb14-272"><a href="#cb14-272" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
-<span id="cb14-273"><a href="#cb14-273" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "A. Strength of Frequentist Decision",</span></span>
-<span id="cb14-274"><a href="#cb14-274" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Median -log10(p-value) across 1,000 replicates\n(capped at 4; dashed = zero pooled OR)",</span></span>
-<span id="cb14-275"><a href="#cb14-275" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
-<span id="cb14-276"><a href="#cb14-276" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
-<span id="cb14-277"><a href="#cb14-277" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb14-278"><a href="#cb14-278" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a><span class="in">scenario_grid &lt;- config$scenario_grid</span></span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a><span class="in">cancel_curve  &lt;- config$cancel_curve</span></span>
+<span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-36"><a href="#cb14-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-37"><a href="#cb14-37" aria-hidden="true" tabindex="-1"></a>Before executing 99,000 trials, we independently verify <span class="in">`ordinal_fit_cpp()`</span> against <span class="in">`MASS::polr()`</span> across 21 diverse simulated trials spanning small ($n = 260$) and full ($N = 1{,}040$) sample sizes, low to high minority shares, and neutral to $-2\times$ harm.</span>
+<span id="cb14-38"><a href="#cb14-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-39"><a href="#cb14-39" aria-hidden="true" tabindex="-1"></a><span class="in">```{r verify-mle-21}</span></span>
+<span id="cb14-40"><a href="#cb14-40" aria-hidden="true" tabindex="-1"></a><span class="in">val_specs &lt;- crossing(</span></span>
+<span id="cb14-41"><a href="#cb14-41" aria-hidden="true" tabindex="-1"></a><span class="in">  n_sub     = c(260L, 1040L),</span></span>
+<span id="cb14-42"><a href="#cb14-42" aria-hidden="true" tabindex="-1"></a><span class="in">  p_min     = c(0.05, 0.25, 0.45),</span></span>
+<span id="cb14-43"><a href="#cb14-43" aria-hidden="true" tabindex="-1"></a><span class="in">  harm_mult = c(0.0, 1.0, 2.0)</span></span>
+<span id="cb14-44"><a href="#cb14-44" aria-hidden="true" tabindex="-1"></a><span class="in">) |&gt;</span></span>
+<span id="cb14-45"><a href="#cb14-45" aria-hidden="true" tabindex="-1"></a><span class="in">  bind_rows(tibble(n_sub = c(260L, 520L, 1040L), p_min = c(0.01, 0.15, 0.49), harm_mult = c(2.0, 1.5, 2.0))) |&gt;</span></span>
+<span id="cb14-46"><a href="#cb14-46" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(check_id = row_number())</span></span>
+<span id="cb14-47"><a href="#cb14-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-48"><a href="#cb14-48" aria-hidden="true" tabindex="-1"></a><span class="in">mle_validation &lt;- pmap_dfr(val_specs, function(n_sub, p_min, harm_mult, check_id) {</span></span>
+<span id="cb14-49"><a href="#cb14-49" aria-hidden="true" tabindex="-1"></a><span class="in">  sub_pool &lt;- lapply(crn_pool, function(m) m[seq_len(n_sub), check_id, drop = FALSE])</span></span>
+<span id="cb14-50"><a href="#cb14-50" aria-hidden="true" tabindex="-1"></a><span class="in">  cfg_sub  &lt;- config</span></span>
+<span id="cb14-51"><a href="#cb14-51" aria-hidden="true" tabindex="-1"></a><span class="in">  cfg_sub$interim_n &lt;- as.integer(n_sub)</span></span>
+<span id="cb14-52"><a href="#cb14-52" aria-hidden="true" tabindex="-1"></a><span class="in">  cfg_sub$block_sizes &lt;- as.integer(n_sub)</span></span>
+<span id="cb14-53"><a href="#cb14-53" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-54"><a href="#cb14-54" aria-hidden="true" tabindex="-1"></a><span class="in">  row_cpp &lt;- simulate_scenario_paths(</span></span>
+<span id="cb14-55"><a href="#cb14-55" aria-hidden="true" tabindex="-1"></a><span class="in">    sub_pool, cfg_sub, p_min = p_min, harm_mult = harm_mult,</span></span>
+<span id="cb14-56"><a href="#cb14-56" aria-hidden="true" tabindex="-1"></a><span class="in">    adaptive = FALSE, bayesian = FALSE</span></span>
+<span id="cb14-57"><a href="#cb14-57" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb14-58"><a href="#cb14-58" aria-hidden="true" tabindex="-1"></a><span class="in">  n0 &lt;- as.numeric(row_cpp[1, paste0("n0_", 1:7)])</span></span>
+<span id="cb14-59"><a href="#cb14-59" aria-hidden="true" tabindex="-1"></a><span class="in">  n1 &lt;- as.numeric(row_cpp[1, paste0("n1_", 1:7)])</span></span>
+<span id="cb14-60"><a href="#cb14-60" aria-hidden="true" tabindex="-1"></a><span class="in">  df &lt;- counts_to_trial_df(n0, n1, config$band_labels)</span></span>
+<span id="cb14-61"><a href="#cb14-61" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-62"><a href="#cb14-62" aria-hidden="true" tabindex="-1"></a><span class="in">  fit_polr &lt;- MASS::polr(osfd_band ~ arm, data = df, Hess = TRUE)</span></span>
+<span id="cb14-63"><a href="#cb14-63" aria-hidden="true" tabindex="-1"></a><span class="in">  b_polr   &lt;- unname(coef(fit_polr)[["arm"]])</span></span>
+<span id="cb14-64"><a href="#cb14-64" aria-hidden="true" tabindex="-1"></a><span class="in">  se_polr  &lt;- sqrt(unname(vcov(fit_polr)["arm", "arm"]))</span></span>
+<span id="cb14-65"><a href="#cb14-65" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-66"><a href="#cb14-66" aria-hidden="true" tabindex="-1"></a><span class="in">  tibble(</span></span>
+<span id="cb14-67"><a href="#cb14-67" aria-hidden="true" tabindex="-1"></a><span class="in">    check_id   = check_id,</span></span>
+<span id="cb14-68"><a href="#cb14-68" aria-hidden="true" tabindex="-1"></a><span class="in">    n_sub      = n_sub,</span></span>
+<span id="cb14-69"><a href="#cb14-69" aria-hidden="true" tabindex="-1"></a><span class="in">    p_min      = p_min,</span></span>
+<span id="cb14-70"><a href="#cb14-70" aria-hidden="true" tabindex="-1"></a><span class="in">    harm_mult  = harm_mult,</span></span>
+<span id="cb14-71"><a href="#cb14-71" aria-hidden="true" tabindex="-1"></a><span class="in">    beta_cpp   = row_cpp$beta,</span></span>
+<span id="cb14-72"><a href="#cb14-72" aria-hidden="true" tabindex="-1"></a><span class="in">    beta_polr  = b_polr,</span></span>
+<span id="cb14-73"><a href="#cb14-73" aria-hidden="true" tabindex="-1"></a><span class="in">    beta_err   = abs(row_cpp$beta - b_polr),</span></span>
+<span id="cb14-74"><a href="#cb14-74" aria-hidden="true" tabindex="-1"></a><span class="in">    se_cpp     = row_cpp$se,</span></span>
+<span id="cb14-75"><a href="#cb14-75" aria-hidden="true" tabindex="-1"></a><span class="in">    se_polr    = se_polr,</span></span>
+<span id="cb14-76"><a href="#cb14-76" aria-hidden="true" tabindex="-1"></a><span class="in">    se_err     = abs(row_cpp$se - se_polr),</span></span>
+<span id="cb14-77"><a href="#cb14-77" aria-hidden="true" tabindex="-1"></a><span class="in">    max_score  = row_cpp$max_score</span></span>
+<span id="cb14-78"><a href="#cb14-78" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb14-79"><a href="#cb14-79" aria-hidden="true" tabindex="-1"></a><span class="in">})</span></span>
+<span id="cb14-80"><a href="#cb14-80" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-81"><a href="#cb14-81" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
+<span id="cb14-82"><a href="#cb14-82" aria-hidden="true" tabindex="-1"></a><span class="in">  "21-trial MLE verification vs. MASS::polr(): max |beta error| = %.2e | max |SE error| = %.2e | max |score| = %.2e\n",</span></span>
+<span id="cb14-83"><a href="#cb14-83" aria-hidden="true" tabindex="-1"></a><span class="in">  max(mle_validation$beta_err), max(mle_validation$se_err), max(mle_validation$max_score)</span></span>
+<span id="cb14-84"><a href="#cb14-84" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
+<span id="cb14-85"><a href="#cb14-85" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-86"><a href="#cb14-86" aria-hidden="true" tabindex="-1"></a><span class="in">mle_validation |&gt;</span></span>
+<span id="cb14-87"><a href="#cb14-87" aria-hidden="true" tabindex="-1"></a><span class="in">  slice_head(n = 6) |&gt;</span></span>
+<span id="cb14-88"><a href="#cb14-88" aria-hidden="true" tabindex="-1"></a><span class="in">  transmute(</span></span>
+<span id="cb14-89"><a href="#cb14-89" aria-hidden="true" tabindex="-1"></a><span class="in">    `Check` = check_id,</span></span>
+<span id="cb14-90"><a href="#cb14-90" aria-hidden="true" tabindex="-1"></a><span class="in">    `N` = n_sub,</span></span>
+<span id="cb14-91"><a href="#cb14-91" aria-hidden="true" tabindex="-1"></a><span class="in">    `Minority %` = percent(p_min, accuracy = 1),</span></span>
+<span id="cb14-92"><a href="#cb14-92" aria-hidden="true" tabindex="-1"></a><span class="in">    `Harm` = paste0("-", harm_mult, "x"),</span></span>
+<span id="cb14-93"><a href="#cb14-93" aria-hidden="true" tabindex="-1"></a><span class="in">    `C++ Log-OR` = beta_cpp,</span></span>
+<span id="cb14-94"><a href="#cb14-94" aria-hidden="true" tabindex="-1"></a><span class="in">    `polr Log-OR` = beta_polr,</span></span>
+<span id="cb14-95"><a href="#cb14-95" aria-hidden="true" tabindex="-1"></a><span class="in">    `|Diff|` = beta_err,</span></span>
+<span id="cb14-96"><a href="#cb14-96" aria-hidden="true" tabindex="-1"></a><span class="in">    `C++ SE` = se_cpp,</span></span>
+<span id="cb14-97"><a href="#cb14-97" aria-hidden="true" tabindex="-1"></a><span class="in">    `polr SE` = se_polr</span></span>
+<span id="cb14-98"><a href="#cb14-98" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb14-99"><a href="#cb14-99" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
+<span id="cb14-100"><a href="#cb14-100" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(`C++ Log-OR`, `polr Log-OR`, `C++ SE`, `polr SE`), decimals = 6) |&gt;</span></span>
+<span id="cb14-101"><a href="#cb14-101" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_scientific(columns = `|Diff|`, decimals = 2) |&gt;</span></span>
+<span id="cb14-102"><a href="#cb14-102" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
+<span id="cb14-103"><a href="#cb14-103" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Independent Verification of Checked C++ Proportional Odds MLE vs. MASS::polr()",</span></span>
+<span id="cb14-104"><a href="#cb14-104" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = sprintf("Showing first 6 of 21 checks; worst-case discrepancy across all 21 trials is %.2e", max(mle_validation$beta_err))</span></span>
+<span id="cb14-105"><a href="#cb14-105" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb14-106"><a href="#cb14-106" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-107"><a href="#cb14-107" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-108"><a href="#cb14-108" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.3 Running the 99,000-trial frequentist sweep</span></span>
+<span id="cb14-109"><a href="#cb14-109" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-110"><a href="#cb14-110" aria-hidden="true" tabindex="-1"></a>We execute all 99 scenarios $\times$ 1,000 replicates in parallel across cores using <span class="in">`simulate_scenario_paths()`</span> (invoking <span class="in">`R/ordinal.cpp`</span>) and verify that every single fit converged with gradient $&lt; 10^{-6}$ and strictly positive SE.</span>
+<span id="cb14-111"><a href="#cb14-111" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-112"><a href="#cb14-112" aria-hidden="true" tabindex="-1"></a><span class="in">```{r run-design-a}</span></span>
+<span id="cb14-113"><a href="#cb14-113" aria-hidden="true" tabindex="-1"></a><span class="in">t0 &lt;- proc.time()</span></span>
+<span id="cb14-114"><a href="#cb14-114" aria-hidden="true" tabindex="-1"></a><span class="in">n_workers &lt;- min(6L, max(1L, parallel::detectCores() - 1L))</span></span>
+<span id="cb14-115"><a href="#cb14-115" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-116"><a href="#cb14-116" aria-hidden="true" tabindex="-1"></a><span class="in">freq_list &lt;- parallel::mclapply(</span></span>
+<span id="cb14-117"><a href="#cb14-117" aria-hidden="true" tabindex="-1"></a><span class="in">  seq_len(nrow(scenario_grid)),</span></span>
+<span id="cb14-118"><a href="#cb14-118" aria-hidden="true" tabindex="-1"></a><span class="in">  function(i) {</span></span>
+<span id="cb14-119"><a href="#cb14-119" aria-hidden="true" tabindex="-1"></a><span class="in">    sc &lt;- scenario_grid[i, ]</span></span>
+<span id="cb14-120"><a href="#cb14-120" aria-hidden="true" tabindex="-1"></a><span class="in">    simulate_scenario_paths(</span></span>
+<span id="cb14-121"><a href="#cb14-121" aria-hidden="true" tabindex="-1"></a><span class="in">      crn_pool, config,</span></span>
+<span id="cb14-122"><a href="#cb14-122" aria-hidden="true" tabindex="-1"></a><span class="in">      p_min = sc$p_min, harm_mult = sc$harm_mult,</span></span>
+<span id="cb14-123"><a href="#cb14-123" aria-hidden="true" tabindex="-1"></a><span class="in">      adaptive = FALSE, bayesian = FALSE</span></span>
+<span id="cb14-124"><a href="#cb14-124" aria-hidden="true" tabindex="-1"></a><span class="in">    ) |&gt;</span></span>
+<span id="cb14-125"><a href="#cb14-125" aria-hidden="true" tabindex="-1"></a><span class="in">      mutate(scenario_id = sc$scenario_id, p_min = sc$p_min, harm_mult = sc$harm_mult, .before = 1)</span></span>
+<span id="cb14-126"><a href="#cb14-126" aria-hidden="true" tabindex="-1"></a><span class="in">  },</span></span>
+<span id="cb14-127"><a href="#cb14-127" aria-hidden="true" tabindex="-1"></a><span class="in">  mc.cores = n_workers,</span></span>
+<span id="cb14-128"><a href="#cb14-128" aria-hidden="true" tabindex="-1"></a><span class="in">  mc.set.seed = FALSE</span></span>
+<span id="cb14-129"><a href="#cb14-129" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb14-130"><a href="#cb14-130" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(!any(vapply(freq_list, inherits, logical(1), "try-error")))</span></span>
+<span id="cb14-131"><a href="#cb14-131" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-132"><a href="#cb14-132" aria-hidden="true" tabindex="-1"></a><span class="in">z_crit &lt;- qnorm(1 - config$alpha_two_sided / 2)</span></span>
+<span id="cb14-133"><a href="#cb14-133" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-134"><a href="#cb14-134" aria-hidden="true" tabindex="-1"></a><span class="in">freq_trials &lt;- bind_rows(freq_list) |&gt;</span></span>
+<span id="cb14-135"><a href="#cb14-135" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(</span></span>
+<span id="cb14-136"><a href="#cb14-136" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_grid |&gt; select(scenario_id, beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),</span></span>
+<span id="cb14-137"><a href="#cb14-137" aria-hidden="true" tabindex="-1"></a><span class="in">    by = "scenario_id"</span></span>
+<span id="cb14-138"><a href="#cb14-138" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb14-139"><a href="#cb14-139" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
+<span id="cb14-140"><a href="#cb14-140" aria-hidden="true" tabindex="-1"></a><span class="in">    z_stat           = beta / se,</span></span>
+<span id="cb14-141"><a href="#cb14-141" aria-hidden="true" tabindex="-1"></a><span class="in">    p_value          = 2 * pnorm(-abs(z_stat)),</span></span>
+<span id="cb14-142"><a href="#cb14-142" aria-hidden="true" tabindex="-1"></a><span class="in">    neg_log10_p      = -log10(pmax(p_value, 1e-300)),</span></span>
+<span id="cb14-143"><a href="#cb14-143" aria-hidden="true" tabindex="-1"></a><span class="in">    dir_strength     = pnorm(z_stat),</span></span>
+<span id="cb14-144"><a href="#cb14-144" aria-hidden="true" tabindex="-1"></a><span class="in">    or_hat           = exp(beta),</span></span>
+<span id="cb14-145"><a href="#cb14-145" aria-hidden="true" tabindex="-1"></a><span class="in">    covers_proj      = abs(beta - beta_all_proj) &lt;= z_crit * se,</span></span>
+<span id="cb14-146"><a href="#cb14-146" aria-hidden="true" tabindex="-1"></a><span class="in">    decision         = case_when(</span></span>
+<span id="cb14-147"><a href="#cb14-147" aria-hidden="true" tabindex="-1"></a><span class="in">      z_stat &gt;  z_crit ~ "Positive",</span></span>
+<span id="cb14-148"><a href="#cb14-148" aria-hidden="true" tabindex="-1"></a><span class="in">      z_stat &lt; -z_crit ~ "Negative",</span></span>
+<span id="cb14-149"><a href="#cb14-149" aria-hidden="true" tabindex="-1"></a><span class="in">      TRUE             ~ "Indeterminate"</span></span>
+<span id="cb14-150"><a href="#cb14-150" aria-hidden="true" tabindex="-1"></a><span class="in">    ),</span></span>
+<span id="cb14-151"><a href="#cb14-151" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_when_harmed  = as.integer(decision == "Positive" &amp; harm_mult &gt; 0)</span></span>
+<span id="cb14-152"><a href="#cb14-152" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb14-153"><a href="#cb14-153" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-154"><a href="#cb14-154" aria-hidden="true" tabindex="-1"></a><span class="in"># Strict audit assertions</span></span>
+<span id="cb14-155"><a href="#cb14-155" aria-hidden="true" tabindex="-1"></a><span class="in">stopifnot(</span></span>
+<span id="cb14-156"><a href="#cb14-156" aria-hidden="true" tabindex="-1"></a><span class="in">  nrow(freq_trials) == nrow(scenario_grid) * config$n_reps,</span></span>
+<span id="cb14-157"><a href="#cb14-157" aria-hidden="true" tabindex="-1"></a><span class="in">  all(is.finite(freq_trials$beta)),</span></span>
+<span id="cb14-158"><a href="#cb14-158" aria-hidden="true" tabindex="-1"></a><span class="in">  all(freq_trials$se &gt; 0),</span></span>
+<span id="cb14-159"><a href="#cb14-159" aria-hidden="true" tabindex="-1"></a><span class="in">  all(freq_trials$max_score &lt; 1e-6)</span></span>
+<span id="cb14-160"><a href="#cb14-160" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb14-161"><a href="#cb14-161" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-162"><a href="#cb14-162" aria-hidden="true" tabindex="-1"></a><span class="in">elapsed_a &lt;- (proc.time() - t0)[["elapsed"]]</span></span>
+<span id="cb14-163"><a href="#cb14-163" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
+<span id="cb14-164"><a href="#cb14-164" aria-hidden="true" tabindex="-1"></a><span class="in">  "Design (a) completed %s trials in %.1f sec (max |score| = %.2e, zero failures).\n",</span></span>
+<span id="cb14-165"><a href="#cb14-165" aria-hidden="true" tabindex="-1"></a><span class="in">  comma(nrow(freq_trials)), elapsed_a, max(freq_trials$max_score)</span></span>
+<span id="cb14-166"><a href="#cb14-166" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
+<span id="cb14-167"><a href="#cb14-167" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-168"><a href="#cb14-168" aria-hidden="true" tabindex="-1"></a><span class="in">freq_summary &lt;- freq_trials |&gt;</span></span>
+<span id="cb14-169"><a href="#cb14-169" aria-hidden="true" tabindex="-1"></a><span class="in">  group_by(scenario_id, p_min, harm_mult) |&gt;</span></span>
+<span id="cb14-170"><a href="#cb14-170" aria-hidden="true" tabindex="-1"></a><span class="in">  summarise(</span></span>
+<span id="cb14-171"><a href="#cb14-171" aria-hidden="true" tabindex="-1"></a><span class="in">    design               = "a) Frequentist Fixed",</span></span>
+<span id="cb14-172"><a href="#cb14-172" aria-hidden="true" tabindex="-1"></a><span class="in">    n_reps               = n(),</span></span>
+<span id="cb14-173"><a href="#cb14-173" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_count            = sum(decision == "Positive"),</span></span>
+<span id="cb14-174"><a href="#cb14-174" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_positive        = mean(decision == "Positive"),</span></span>
+<span id="cb14-175"><a href="#cb14-175" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_indeterminate   = mean(decision == "Indeterminate"),</span></span>
+<span id="cb14-176"><a href="#cb14-176" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_negative        = mean(decision == "Negative"),</span></span>
+<span id="cb14-177"><a href="#cb14-177" aria-hidden="true" tabindex="-1"></a><span class="in">    prob_pos_when_harmed = mean(pos_when_harmed),</span></span>
+<span id="cb14-178"><a href="#cb14-178" aria-hidden="true" tabindex="-1"></a><span class="in">    positive_mcse        = sqrt(prob_positive * (1 - prob_positive) / n()),</span></span>
+<span id="cb14-179"><a href="#cb14-179" aria-hidden="true" tabindex="-1"></a><span class="in">    geom_mean_or         = exp(mean(beta)),</span></span>
+<span id="cb14-180"><a href="#cb14-180" aria-hidden="true" tabindex="-1"></a><span class="in">    bias_log_or          = mean(beta - beta_all_proj),</span></span>
+<span id="cb14-181"><a href="#cb14-181" aria-hidden="true" tabindex="-1"></a><span class="in">    coverage_95          = mean(covers_proj),</span></span>
+<span id="cb14-182"><a href="#cb14-182" aria-hidden="true" tabindex="-1"></a><span class="in">    median_neg_log10_p   = median(neg_log10_p),</span></span>
+<span id="cb14-183"><a href="#cb14-183" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_dir_strength    = mean(dir_strength),</span></span>
+<span id="cb14-184"><a href="#cb14-184" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_n_enrolled      = mean(n_enrolled),</span></span>
+<span id="cb14-185"><a href="#cb14-185" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_n_min_trt       = mean(n_min_trt),</span></span>
+<span id="cb14-186"><a href="#cb14-186" aria-hidden="true" tabindex="-1"></a><span class="in">    mean_min_trt_share   = mean(min_trt_share, na.rm = TRUE),</span></span>
+<span id="cb14-187"><a href="#cb14-187" aria-hidden="true" tabindex="-1"></a><span class="in">    max_score            = max(max_score),</span></span>
+<span id="cb14-188"><a href="#cb14-188" aria-hidden="true" tabindex="-1"></a><span class="in">    .groups = "drop"</span></span>
+<span id="cb14-189"><a href="#cb14-189" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb14-190"><a href="#cb14-190" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
+<span id="cb14-191"><a href="#cb14-191" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_ci_lo = ifelse(pos_count == 0, 0, qbeta(0.025, pos_count, n_reps - pos_count + 1)),</span></span>
+<span id="cb14-192"><a href="#cb14-192" aria-hidden="true" tabindex="-1"></a><span class="in">    pos_ci_hi = ifelse(pos_count == n_reps, 1, qbeta(0.975, pos_count + 1, n_reps - pos_count))</span></span>
+<span id="cb14-193"><a href="#cb14-193" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb14-194"><a href="#cb14-194" aria-hidden="true" tabindex="-1"></a><span class="in">  left_join(</span></span>
+<span id="cb14-195"><a href="#cb14-195" aria-hidden="true" tabindex="-1"></a><span class="in">    scenario_grid |&gt; select(scenario_id, p_xmin, p_xmax, m_ymin, m_ymax,</span></span>
+<span id="cb14-196"><a href="#cb14-196" aria-hidden="true" tabindex="-1"></a><span class="in">                            beta_all_proj, or_all_proj, or_min, delta_mort_min, delta_mort_all),</span></span>
+<span id="cb14-197"><a href="#cb14-197" aria-hidden="true" tabindex="-1"></a><span class="in">    by = "scenario_id"</span></span>
+<span id="cb14-198"><a href="#cb14-198" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb14-199"><a href="#cb14-199" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(</span></span>
+<span id="cb14-200"><a href="#cb14-200" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_excess_deaths_per_1k_min = prob_pos_when_harmed * delta_mort_min * 1000,</span></span>
+<span id="cb14-201"><a href="#cb14-201" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_excess_deaths_per_1k_all = p_min * exp_excess_deaths_per_1k_min,</span></span>
+<span id="cb14-202"><a href="#cb14-202" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_net_deaths_per_1k_all    = prob_positive * delta_mort_all * 1000,</span></span>
+<span id="cb14-203"><a href="#cb14-203" aria-hidden="true" tabindex="-1"></a><span class="in">    exp_in_trial_excess_deaths   = mean_n_min_trt * delta_mort_min</span></span>
+<span id="cb14-204"><a href="#cb14-204" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb14-205"><a href="#cb14-205" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-206"><a href="#cb14-206" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf(</span></span>
+<span id="cb14-207"><a href="#cb14-207" aria-hidden="true" tabindex="-1"></a><span class="in">  "Empirical 95%% Wald CI coverage of balanced projection across 99 cells: median = %.1f%% (range %.1f%% - %.1f%%)\n",</span></span>
+<span id="cb14-208"><a href="#cb14-208" aria-hidden="true" tabindex="-1"></a><span class="in">  100 * median(freq_summary$coverage_95),</span></span>
+<span id="cb14-209"><a href="#cb14-209" aria-hidden="true" tabindex="-1"></a><span class="in">  100 * min(freq_summary$coverage_95),</span></span>
+<span id="cb14-210"><a href="#cb14-210" aria-hidden="true" tabindex="-1"></a><span class="in">  100 * max(freq_summary$coverage_95)</span></span>
+<span id="cb14-211"><a href="#cb14-211" aria-hidden="true" tabindex="-1"></a><span class="in">))</span></span>
+<span id="cb14-212"><a href="#cb14-212" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-213"><a href="#cb14-213" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-214"><a href="#cb14-214" aria-hidden="true" tabindex="-1"></a>Notice that empirical 95% Wald interval coverage of the balanced population projection stays close to nominal across the entire 99-cell surface (median **`r percent(median(freq_summary$coverage_95), accuracy = 0.1)`**, range **`r percent(min(freq_summary$coverage_95), accuracy = 0.1)`–`r percent(max(freq_summary$coverage_95), accuracy = 0.1)`**), confirming that model-based curvature remains well-behaved under balanced 1:1 allocation even when the underlying mixture departs from proportional odds.</span>
+<span id="cb14-215"><a href="#cb14-215" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-216"><a href="#cb14-216" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.4 Visualizing design (a): All-comer outcomes, decision strength, and minority harm risk</span></span>
+<span id="cb14-217"><a href="#cb14-217" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-218"><a href="#cb14-218" aria-hidden="true" tabindex="-1"></a><span class="fu">### 1. Three-way all-comer trial outcomes</span></span>
+<span id="cb14-219"><a href="#cb14-219" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-220"><a href="#cb14-220" aria-hidden="true" tabindex="-1"></a>*Visualization choice:* Seamless <span class="in">`geom_rect()`</span> tiles aligned across three horizontal facets (Positive, Indeterminate, Negative) with the exact numerical zero-projection contour overlaid in dark dashed ink ensure zero visual gaps at the 1% and 49% boundary columns and make the entire decision partition readable at a glance.</span>
+<span id="cb14-221"><a href="#cb14-221" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-222"><a href="#cb14-222" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-a-outcomes, fig.width=10.5, fig.height=4.8}</span></span>
+<span id="cb14-223"><a href="#cb14-223" aria-hidden="true" tabindex="-1"></a><span class="in">freq_long &lt;- freq_summary |&gt;</span></span>
+<span id="cb14-224"><a href="#cb14-224" aria-hidden="true" tabindex="-1"></a><span class="in">  select(p_min, p_xmin, p_xmax, harm_mult, m_ymin, m_ymax,</span></span>
+<span id="cb14-225"><a href="#cb14-225" aria-hidden="true" tabindex="-1"></a><span class="in">         Positive = prob_positive, Indeterminate = prob_indeterminate, Negative = prob_negative) |&gt;</span></span>
+<span id="cb14-226"><a href="#cb14-226" aria-hidden="true" tabindex="-1"></a><span class="in">  pivot_longer(cols = c(Positive, Indeterminate, Negative), names_to = "outcome", values_to = "prob") |&gt;</span></span>
+<span id="cb14-227"><a href="#cb14-227" aria-hidden="true" tabindex="-1"></a><span class="in">  mutate(outcome = factor(outcome, levels = c("Positive", "Indeterminate", "Negative")))</span></span>
+<span id="cb14-228"><a href="#cb14-228" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-229"><a href="#cb14-229" aria-hidden="true" tabindex="-1"></a><span class="in">ggplot(freq_long) +</span></span>
+<span id="cb14-230"><a href="#cb14-230" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob),</span></span>
+<span id="cb14-231"><a href="#cb14-231" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
+<span id="cb14-232"><a href="#cb14-232" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
+<span id="cb14-233"><a href="#cb14-233" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
+<span id="cb14-234"><a href="#cb14-234" aria-hidden="true" tabindex="-1"></a><span class="in">  facet_wrap(~ outcome) +</span></span>
+<span id="cb14-235"><a href="#cb14-235" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_viridis_c(</span></span>
+<span id="cb14-236"><a href="#cb14-236" aria-hidden="true" tabindex="-1"></a><span class="in">    option = "mako", direction = -1, limits = c(0, 1),</span></span>
+<span id="cb14-237"><a href="#cb14-237" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = percent_format(accuracy = 1), name = "Decision Frequency (R = 1,000)"</span></span>
+<span id="cb14-238"><a href="#cb14-238" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb14-239"><a href="#cb14-239" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.15, 0.30, 0.49), expand = c(0.01, 0)) +</span></span>
+<span id="cb14-240"><a href="#cb14-240" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
+<span id="cb14-241"><a href="#cb14-241" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb14-242"><a href="#cb14-242" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Design (a) Frequentist Fixed Trial: All-Comer Decision Frequencies",</span></span>
+<span id="cb14-243"><a href="#cb14-243" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "N = 1,040 (1:1 allocation), two-sided alpha = 0.05; dashed curve = exact zero balanced pooled OR",</span></span>
+<span id="cb14-244"><a href="#cb14-244" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
+<span id="cb14-245"><a href="#cb14-245" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
+<span id="cb14-246"><a href="#cb14-246" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb14-247"><a href="#cb14-247" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
+<span id="cb14-248"><a href="#cb14-248" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-249"><a href="#cb14-249" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-250"><a href="#cb14-250" aria-hidden="true" tabindex="-1"></a><span class="fu">### 2. Strength of frequentist decision and positive-decision risk when minority is harmed</span></span>
+<span id="cb14-251"><a href="#cb14-251" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-252"><a href="#cb14-252" aria-hidden="true" tabindex="-1"></a>*Visualization choice:* Panel A plots median $-\log_{10}(p)$ (capped at 4) so readers can gauge evidentiary strength beyond the binary $p &lt; 0.05$ cutoff. Panel B displays the probability of a Positive pooled verdict when the minority is truly harmed ($m &gt; 0$) using high-contrast adaptive text colors (dark ink on bright yellow tiles, white ink on dark purple/black tiles).</span>
+<span id="cb14-253"><a href="#cb14-253" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-254"><a href="#cb14-254" aria-hidden="true" tabindex="-1"></a><span class="in">```{r plot-a-strength-harm, fig.width=10.5, fig.height=5.2}</span></span>
+<span id="cb14-255"><a href="#cb14-255" aria-hidden="true" tabindex="-1"></a><span class="in">p_str &lt;- ggplot(freq_summary) +</span></span>
+<span id="cb14-256"><a href="#cb14-256" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax,</span></span>
+<span id="cb14-257"><a href="#cb14-257" aria-hidden="true" tabindex="-1"></a><span class="in">                fill = pmin(median_neg_log10_p, 4)),</span></span>
+<span id="cb14-258"><a href="#cb14-258" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
+<span id="cb14-259"><a href="#cb14-259" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
+<span id="cb14-260"><a href="#cb14-260" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
+<span id="cb14-261"><a href="#cb14-261" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_viridis_c(</span></span>
+<span id="cb14-262"><a href="#cb14-262" aria-hidden="true" tabindex="-1"></a><span class="in">    option = "cividis", limits = c(0, 4),</span></span>
+<span id="cb14-263"><a href="#cb14-263" aria-hidden="true" tabindex="-1"></a><span class="in">    breaks = c(0, 1.30, 2, 3, 4),</span></span>
+<span id="cb14-264"><a href="#cb14-264" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = c("0", "1.3\n(p=.05)", "2.0\n(p=.01)", "3.0\n(p=.001)", "4+"),</span></span>
+<span id="cb14-265"><a href="#cb14-265" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "Median -log10(p)"</span></span>
+<span id="cb14-266"><a href="#cb14-266" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb14-267"><a href="#cb14-267" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +</span></span>
+<span id="cb14-268"><a href="#cb14-268" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
+<span id="cb14-269"><a href="#cb14-269" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb14-270"><a href="#cb14-270" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "A. Strength of Frequentist Decision",</span></span>
+<span id="cb14-271"><a href="#cb14-271" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "Median -log10(p-value) across 1,000 replicates\n(capped at 4; dashed = zero pooled OR)",</span></span>
+<span id="cb14-272"><a href="#cb14-272" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
+<span id="cb14-273"><a href="#cb14-273" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
+<span id="cb14-274"><a href="#cb14-274" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb14-275"><a href="#cb14-275" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
+<span id="cb14-276"><a href="#cb14-276" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-277"><a href="#cb14-277" aria-hidden="true" tabindex="-1"></a><span class="in">lab_a_harm &lt;- freq_summary |&gt;</span></span>
+<span id="cb14-278"><a href="#cb14-278" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(harm_mult &gt; 0, p_min %in% c(0.05, 0.15, 0.25, 0.35, 0.45), harm_mult %in% c(0.5, 1.0, 1.5, 2.0))</span></span>
 <span id="cb14-279"><a href="#cb14-279" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-280"><a href="#cb14-280" aria-hidden="true" tabindex="-1"></a><span class="in">lab_a_harm &lt;- freq_summary |&gt;</span></span>
-<span id="cb14-281"><a href="#cb14-281" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(harm_mult &gt; 0, p_min %in% c(0.05, 0.15, 0.25, 0.35, 0.45), harm_mult %in% c(0.5, 1.0, 1.5, 2.0))</span></span>
-<span id="cb14-282"><a href="#cb14-282" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-283"><a href="#cb14-283" aria-hidden="true" tabindex="-1"></a><span class="in">p_harm &lt;- ggplot(freq_summary) +</span></span>
-<span id="cb14-284"><a href="#cb14-284" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob_pos_when_harmed),</span></span>
-<span id="cb14-285"><a href="#cb14-285" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
-<span id="cb14-286"><a href="#cb14-286" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_text(</span></span>
-<span id="cb14-287"><a href="#cb14-287" aria-hidden="true" tabindex="-1"></a><span class="in">    data = lab_a_harm,</span></span>
-<span id="cb14-288"><a href="#cb14-288" aria-hidden="true" tabindex="-1"></a><span class="in">    aes(x = p_min, y = harm_mult, label = percent(prob_pos_when_harmed, accuracy = 1),</span></span>
-<span id="cb14-289"><a href="#cb14-289" aria-hidden="true" tabindex="-1"></a><span class="in">        color = prob_pos_when_harmed &gt; 0.42),</span></span>
-<span id="cb14-290"><a href="#cb14-290" aria-hidden="true" tabindex="-1"></a><span class="in">    fontface = "bold", size = 2.9, show.legend = FALSE</span></span>
-<span id="cb14-291"><a href="#cb14-291" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb14-292"><a href="#cb14-292" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_color_manual(values = c("FALSE" = "#0f172a", "TRUE" = "white")) +</span></span>
-<span id="cb14-293"><a href="#cb14-293" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
-<span id="cb14-294"><a href="#cb14-294" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
-<span id="cb14-295"><a href="#cb14-295" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_viridis_c(</span></span>
-<span id="cb14-296"><a href="#cb14-296" aria-hidden="true" tabindex="-1"></a><span class="in">    option = "inferno", direction = -1, limits = c(0, 1),</span></span>
-<span id="cb14-297"><a href="#cb14-297" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = percent_format(accuracy = 1),</span></span>
-<span id="cb14-298"><a href="#cb14-298" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "P(Positive | m &gt; 0)"</span></span>
-<span id="cb14-299"><a href="#cb14-299" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb14-300"><a href="#cb14-300" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +</span></span>
-<span id="cb14-301"><a href="#cb14-301" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
-<span id="cb14-302"><a href="#cb14-302" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
-<span id="cb14-303"><a href="#cb14-303" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "B. Positive Pooled Verdict When Minority Harmed",</span></span>
-<span id="cb14-304"><a href="#cb14-304" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "P(Trial declares Positive) when m &gt; 0;\nzero at m = 0 (neutral minority effect)",</span></span>
-<span id="cb14-305"><a href="#cb14-305" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
-<span id="cb14-306"><a href="#cb14-306" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
-<span id="cb14-307"><a href="#cb14-307" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
-<span id="cb14-308"><a href="#cb14-308" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
+<span id="cb14-280"><a href="#cb14-280" aria-hidden="true" tabindex="-1"></a><span class="in">p_harm &lt;- ggplot(freq_summary) +</span></span>
+<span id="cb14-281"><a href="#cb14-281" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_rect(aes(xmin = p_xmin, xmax = p_xmax, ymin = m_ymin, ymax = m_ymax, fill = prob_pos_when_harmed),</span></span>
+<span id="cb14-282"><a href="#cb14-282" aria-hidden="true" tabindex="-1"></a><span class="in">            color = "white", linewidth = 0.2) +</span></span>
+<span id="cb14-283"><a href="#cb14-283" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_text(</span></span>
+<span id="cb14-284"><a href="#cb14-284" aria-hidden="true" tabindex="-1"></a><span class="in">    data = lab_a_harm,</span></span>
+<span id="cb14-285"><a href="#cb14-285" aria-hidden="true" tabindex="-1"></a><span class="in">    aes(x = p_min, y = harm_mult, label = percent(prob_pos_when_harmed, accuracy = 1),</span></span>
+<span id="cb14-286"><a href="#cb14-286" aria-hidden="true" tabindex="-1"></a><span class="in">        color = prob_pos_when_harmed &gt; 0.42),</span></span>
+<span id="cb14-287"><a href="#cb14-287" aria-hidden="true" tabindex="-1"></a><span class="in">    fontface = "bold", size = 2.9, show.legend = FALSE</span></span>
+<span id="cb14-288"><a href="#cb14-288" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb14-289"><a href="#cb14-289" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_color_manual(values = c("FALSE" = "#0f172a", "TRUE" = "white")) +</span></span>
+<span id="cb14-290"><a href="#cb14-290" aria-hidden="true" tabindex="-1"></a><span class="in">  geom_line(data = cancel_curve, aes(x = p_min, y = harm_mult),</span></span>
+<span id="cb14-291"><a href="#cb14-291" aria-hidden="true" tabindex="-1"></a><span class="in">            inherit.aes = FALSE, color = "#0f172a", linetype = "dashed", linewidth = 0.8) +</span></span>
+<span id="cb14-292"><a href="#cb14-292" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_fill_viridis_c(</span></span>
+<span id="cb14-293"><a href="#cb14-293" aria-hidden="true" tabindex="-1"></a><span class="in">    option = "inferno", direction = -1, limits = c(0, 1),</span></span>
+<span id="cb14-294"><a href="#cb14-294" aria-hidden="true" tabindex="-1"></a><span class="in">    labels = percent_format(accuracy = 1),</span></span>
+<span id="cb14-295"><a href="#cb14-295" aria-hidden="true" tabindex="-1"></a><span class="in">    name = "P(Positive | m &gt; 0)"</span></span>
+<span id="cb14-296"><a href="#cb14-296" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb14-297"><a href="#cb14-297" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_x_continuous(labels = percent_format(accuracy = 1), breaks = c(0.01, 0.10, 0.20, 0.30, 0.40, 0.49), expand = c(0.01, 0)) +</span></span>
+<span id="cb14-298"><a href="#cb14-298" aria-hidden="true" tabindex="-1"></a><span class="in">  scale_y_continuous(breaks = seq(0, 2, by = 0.5), labels = function(x) paste0("-", x, "x"), expand = c(0.01, 0)) +</span></span>
+<span id="cb14-299"><a href="#cb14-299" aria-hidden="true" tabindex="-1"></a><span class="in">  labs(</span></span>
+<span id="cb14-300"><a href="#cb14-300" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "B. Positive Pooled Verdict When Minority Harmed",</span></span>
+<span id="cb14-301"><a href="#cb14-301" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "P(Trial declares Positive) when m &gt; 0;\nzero at m = 0 (neutral minority effect)",</span></span>
+<span id="cb14-302"><a href="#cb14-302" aria-hidden="true" tabindex="-1"></a><span class="in">    x = "Minority Population Share (%)",</span></span>
+<span id="cb14-303"><a href="#cb14-303" aria-hidden="true" tabindex="-1"></a><span class="in">    y = "Minority Negative Effect"</span></span>
+<span id="cb14-304"><a href="#cb14-304" aria-hidden="true" tabindex="-1"></a><span class="in">  ) +</span></span>
+<span id="cb14-305"><a href="#cb14-305" aria-hidden="true" tabindex="-1"></a><span class="in">  theme_panther()</span></span>
+<span id="cb14-306"><a href="#cb14-306" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-307"><a href="#cb14-307" aria-hidden="true" tabindex="-1"></a><span class="in">p_str + p_harm</span></span>
+<span id="cb14-308"><a href="#cb14-308" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
 <span id="cb14-309"><a href="#cb14-309" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-310"><a href="#cb14-310" aria-hidden="true" tabindex="-1"></a><span class="in">p_str + p_harm</span></span>
-<span id="cb14-311"><a href="#cb14-311" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-312"><a href="#cb14-312" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-313"><a href="#cb14-313" aria-hidden="true" tabindex="-1"></a><span class="fu">### Key Quantitative Benchmarks for Design (a)</span></span>
-<span id="cb14-314"><a href="#cb14-314" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-315"><a href="#cb14-315" aria-hidden="true" tabindex="-1"></a><span class="in">```{r table-a-highlights}</span></span>
-<span id="cb14-316"><a href="#cb14-316" aria-hidden="true" tabindex="-1"></a><span class="in">ex_5_2  &lt;- filter(freq_summary, p_min == 0.05, harm_mult == 2.0)</span></span>
-<span id="cb14-317"><a href="#cb14-317" aria-hidden="true" tabindex="-1"></a><span class="in">ex_10_2 &lt;- filter(freq_summary, p_min == 0.10, harm_mult == 2.0)</span></span>
-<span id="cb14-318"><a href="#cb14-318" aria-hidden="true" tabindex="-1"></a><span class="in">ex_15_1 &lt;- filter(freq_summary, p_min == 0.15, harm_mult == 1.0)</span></span>
-<span id="cb14-319"><a href="#cb14-319" aria-hidden="true" tabindex="-1"></a><span class="in">ex_40_2 &lt;- filter(freq_summary, p_min == 0.40, harm_mult == 2.0)</span></span>
-<span id="cb14-320"><a href="#cb14-320" aria-hidden="true" tabindex="-1"></a><span class="in">ex_49_2 &lt;- filter(freq_summary, p_min == 0.49, harm_mult == 2.0)</span></span>
-<span id="cb14-321"><a href="#cb14-321" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-322"><a href="#cb14-322" aria-hidden="true" tabindex="-1"></a><span class="in">freq_summary |&gt;</span></span>
-<span id="cb14-323"><a href="#cb14-323" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(p_min %in% c(0.05, 0.10, 0.20, 0.40), harm_mult %in% c(0.0, 1.0, 2.0)) |&gt;</span></span>
-<span id="cb14-324"><a href="#cb14-324" aria-hidden="true" tabindex="-1"></a><span class="in">  transmute(</span></span>
-<span id="cb14-325"><a href="#cb14-325" aria-hidden="true" tabindex="-1"></a><span class="in">    `Minority %` = percent(p_min, accuracy = 1),</span></span>
-<span id="cb14-326"><a href="#cb14-326" aria-hidden="true" tabindex="-1"></a><span class="in">    `Minority Effect` = paste0("-", harm_mult, "x (OR=", sprintf("%.2f", or_min), ")"),</span></span>
-<span id="cb14-327"><a href="#cb14-327" aria-hidden="true" tabindex="-1"></a><span class="in">    `Positive (95% MC CI)` = sprintf("%.1f%% (%.1f-%.1f%%)", 100 * prob_positive, 100 * pos_ci_lo, 100 * pos_ci_hi),</span></span>
-<span id="cb14-328"><a href="#cb14-328" aria-hidden="true" tabindex="-1"></a><span class="in">    `Indeterminate` = prob_indeterminate,</span></span>
-<span id="cb14-329"><a href="#cb14-329" aria-hidden="true" tabindex="-1"></a><span class="in">    `Negative` = prob_negative,</span></span>
-<span id="cb14-330"><a href="#cb14-330" aria-hidden="true" tabindex="-1"></a><span class="in">    `Median -log10(p)` = median_neg_log10_p,</span></span>
-<span id="cb14-331"><a href="#cb14-331" aria-hidden="true" tabindex="-1"></a><span class="in">    `Excess / 1k Minority*` = exp_excess_deaths_per_1k_min,</span></span>
-<span id="cb14-332"><a href="#cb14-332" aria-hidden="true" tabindex="-1"></a><span class="in">    `Excess / 1k All-Comers*` = exp_excess_deaths_per_1k_all,</span></span>
-<span id="cb14-333"><a href="#cb14-333" aria-hidden="true" tabindex="-1"></a><span class="in">    `Net Deaths / 1k All*` = exp_net_deaths_per_1k_all</span></span>
-<span id="cb14-334"><a href="#cb14-334" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
-<span id="cb14-335"><a href="#cb14-335" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
-<span id="cb14-336"><a href="#cb14-336" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_percent(columns = c(`Indeterminate`, `Negative`), decimals = 1) |&gt;</span></span>
-<span id="cb14-337"><a href="#cb14-337" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = `Median -log10(p)`, decimals = 2) |&gt;</span></span>
-<span id="cb14-338"><a href="#cb14-338" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(`Excess / 1k Minority*`, `Excess / 1k All-Comers*`, `Net Deaths / 1k All*`), decimals = 1) |&gt;</span></span>
-<span id="cb14-339"><a href="#cb14-339" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
-<span id="cb14-340"><a href="#cb14-340" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Design (a) Frequentist Fixed Trial — Representative Benchmarks (R = 1,000)",</span></span>
-<span id="cb14-341"><a href="#cb14-341" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "*Policy-conditional projections assuming universal adoption after a Positive trial and usual care otherwise"</span></span>
-<span id="cb14-342"><a href="#cb14-342" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
-<span id="cb14-343"><a href="#cb14-343" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-344"><a href="#cb14-344" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-345"><a href="#cb14-345" aria-hidden="true" tabindex="-1"></a>All key numbers computed directly from the 99,000 saved trials:</span>
-<span id="cb14-346"><a href="#cb14-346" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-347"><a href="#cb14-347" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At **5% minority share and $-2\times$ harm**, Design (a) declares a Positive pooled result in **`r percent(ex_5_2$prob_positive, accuracy = 0.1)`** of trials (95% MC CI: `r percent(ex_5_2$pos_ci_lo, accuracy = 0.1)`–`r percent(ex_5_2$pos_ci_hi, accuracy = 0.1)`), projecting **`r sprintf("%.1f", ex_5_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 future minority candidates under universal adoption.</span>
-<span id="cb14-348"><a href="#cb14-348" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At **10% minority share and $-2\times$ harm**, Design (a) declares Positive in **`r percent(ex_10_2$prob_positive, accuracy = 0.1)`** of trials—projecting **`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 minority candidates (**`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_all)`** per 1,000 all-comers), even while net all-comer mortality decreases by **`r sprintf("%.1f", abs(ex_10_2$exp_net_deaths_per_1k_all))`** deaths per 1,000 due to majority survival gains.</span>
-<span id="cb14-349"><a href="#cb14-349" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At **40% minority share and $-2\times$ harm**, Positive declarations drop to **`r percent(ex_40_2$prob_positive, accuracy = 0.1)`**, while pooled Negative declarations reach **`r percent(ex_40_2$prob_negative, accuracy = 0.1)`** (rising to **`r percent(ex_49_2$prob_negative, accuracy = 0.1)`** at 49% minority share).</span>
-<span id="cb14-350"><a href="#cb14-350" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-351"><a href="#cb14-351" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.5 Saving Outputs for Downstream Chapters</span></span>
-<span id="cb14-352"><a href="#cb14-352" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-353"><a href="#cb14-353" aria-hidden="true" tabindex="-1"></a><span class="in">```{r save-a}</span></span>
-<span id="cb14-354"><a href="#cb14-354" aria-hidden="true" tabindex="-1"></a><span class="in">saveRDS(</span></span>
-<span id="cb14-355"><a href="#cb14-355" aria-hidden="true" tabindex="-1"></a><span class="in">  list(</span></span>
-<span id="cb14-356"><a href="#cb14-356" aria-hidden="true" tabindex="-1"></a><span class="in">    design     = "a) Frequentist Fixed",</span></span>
-<span id="cb14-357"><a href="#cb14-357" aria-hidden="true" tabindex="-1"></a><span class="in">    summary    = freq_summary,</span></span>
-<span id="cb14-358"><a href="#cb14-358" aria-hidden="true" tabindex="-1"></a><span class="in">    trials     = freq_trials,</span></span>
-<span id="cb14-359"><a href="#cb14-359" aria-hidden="true" tabindex="-1"></a><span class="in">    validation = mle_validation</span></span>
-<span id="cb14-360"><a href="#cb14-360" aria-hidden="true" tabindex="-1"></a><span class="in">  ),</span></span>
-<span id="cb14-361"><a href="#cb14-361" aria-hidden="true" tabindex="-1"></a><span class="in">  "data/02_frequentist_results.rds"</span></span>
-<span id="cb14-362"><a href="#cb14-362" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
-<span id="cb14-363"><a href="#cb14-363" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf("Saved data/02_frequentist_results.rds (%.2f MB)\n",</span></span>
-<span id="cb14-364"><a href="#cb14-364" aria-hidden="true" tabindex="-1"></a><span class="in">            file.size("data/02_frequentist_results.rds") / (1024^2)))</span></span>
-<span id="cb14-365"><a href="#cb14-365" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb14-366"><a href="#cb14-366" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-367"><a href="#cb14-367" aria-hidden="true" tabindex="-1"></a>Next, **[Chapter 3](03-design-b-bayesian-fixed.qmd)** fits a live **`brms` + CmdStan** Bayesian proportional odds model to the exact same 1:1 cohorts, validates our centered-arm Laplace solver directly against real HMC/NUTS at the decision boundaries, and runs the 99,000-trial Bayesian fixed-sample sweep.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
+<span id="cb14-310"><a href="#cb14-310" aria-hidden="true" tabindex="-1"></a><span class="fu">### Key quantitative benchmarks for design (a)</span></span>
+<span id="cb14-311"><a href="#cb14-311" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-312"><a href="#cb14-312" aria-hidden="true" tabindex="-1"></a><span class="in">```{r table-a-highlights}</span></span>
+<span id="cb14-313"><a href="#cb14-313" aria-hidden="true" tabindex="-1"></a><span class="in">ex_5_2  &lt;- filter(freq_summary, p_min == 0.05, harm_mult == 2.0)</span></span>
+<span id="cb14-314"><a href="#cb14-314" aria-hidden="true" tabindex="-1"></a><span class="in">ex_10_2 &lt;- filter(freq_summary, p_min == 0.10, harm_mult == 2.0)</span></span>
+<span id="cb14-315"><a href="#cb14-315" aria-hidden="true" tabindex="-1"></a><span class="in">ex_15_1 &lt;- filter(freq_summary, p_min == 0.15, harm_mult == 1.0)</span></span>
+<span id="cb14-316"><a href="#cb14-316" aria-hidden="true" tabindex="-1"></a><span class="in">ex_40_2 &lt;- filter(freq_summary, p_min == 0.40, harm_mult == 2.0)</span></span>
+<span id="cb14-317"><a href="#cb14-317" aria-hidden="true" tabindex="-1"></a><span class="in">ex_49_2 &lt;- filter(freq_summary, p_min == 0.49, harm_mult == 2.0)</span></span>
+<span id="cb14-318"><a href="#cb14-318" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-319"><a href="#cb14-319" aria-hidden="true" tabindex="-1"></a><span class="in">freq_summary |&gt;</span></span>
+<span id="cb14-320"><a href="#cb14-320" aria-hidden="true" tabindex="-1"></a><span class="in">  filter(p_min %in% c(0.05, 0.10, 0.20, 0.40), harm_mult %in% c(0.0, 1.0, 2.0)) |&gt;</span></span>
+<span id="cb14-321"><a href="#cb14-321" aria-hidden="true" tabindex="-1"></a><span class="in">  transmute(</span></span>
+<span id="cb14-322"><a href="#cb14-322" aria-hidden="true" tabindex="-1"></a><span class="in">    `Minority %` = percent(p_min, accuracy = 1),</span></span>
+<span id="cb14-323"><a href="#cb14-323" aria-hidden="true" tabindex="-1"></a><span class="in">    `Minority Effect` = paste0("-", harm_mult, "x (OR=", sprintf("%.2f", or_min), ")"),</span></span>
+<span id="cb14-324"><a href="#cb14-324" aria-hidden="true" tabindex="-1"></a><span class="in">    `Positive (95% MC CI)` = sprintf("%.1f%% (%.1f-%.1f%%)", 100 * prob_positive, 100 * pos_ci_lo, 100 * pos_ci_hi),</span></span>
+<span id="cb14-325"><a href="#cb14-325" aria-hidden="true" tabindex="-1"></a><span class="in">    `Indeterminate` = prob_indeterminate,</span></span>
+<span id="cb14-326"><a href="#cb14-326" aria-hidden="true" tabindex="-1"></a><span class="in">    `Negative` = prob_negative,</span></span>
+<span id="cb14-327"><a href="#cb14-327" aria-hidden="true" tabindex="-1"></a><span class="in">    `Median -log10(p)` = median_neg_log10_p,</span></span>
+<span id="cb14-328"><a href="#cb14-328" aria-hidden="true" tabindex="-1"></a><span class="in">    `Excess / 1k Minority*` = exp_excess_deaths_per_1k_min,</span></span>
+<span id="cb14-329"><a href="#cb14-329" aria-hidden="true" tabindex="-1"></a><span class="in">    `Excess / 1k All-Comers*` = exp_excess_deaths_per_1k_all,</span></span>
+<span id="cb14-330"><a href="#cb14-330" aria-hidden="true" tabindex="-1"></a><span class="in">    `Net Deaths / 1k All*` = exp_net_deaths_per_1k_all</span></span>
+<span id="cb14-331"><a href="#cb14-331" aria-hidden="true" tabindex="-1"></a><span class="in">  ) |&gt;</span></span>
+<span id="cb14-332"><a href="#cb14-332" aria-hidden="true" tabindex="-1"></a><span class="in">  gt() |&gt;</span></span>
+<span id="cb14-333"><a href="#cb14-333" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_percent(columns = c(`Indeterminate`, `Negative`), decimals = 1) |&gt;</span></span>
+<span id="cb14-334"><a href="#cb14-334" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = `Median -log10(p)`, decimals = 2) |&gt;</span></span>
+<span id="cb14-335"><a href="#cb14-335" aria-hidden="true" tabindex="-1"></a><span class="in">  fmt_number(columns = c(`Excess / 1k Minority*`, `Excess / 1k All-Comers*`, `Net Deaths / 1k All*`), decimals = 1) |&gt;</span></span>
+<span id="cb14-336"><a href="#cb14-336" aria-hidden="true" tabindex="-1"></a><span class="in">  tab_header(</span></span>
+<span id="cb14-337"><a href="#cb14-337" aria-hidden="true" tabindex="-1"></a><span class="in">    title = "Design (a) Frequentist Fixed Trial — Representative Benchmarks (R = 1,000)",</span></span>
+<span id="cb14-338"><a href="#cb14-338" aria-hidden="true" tabindex="-1"></a><span class="in">    subtitle = "*Policy-conditional projections assuming universal adoption after a Positive trial and usual care otherwise"</span></span>
+<span id="cb14-339"><a href="#cb14-339" aria-hidden="true" tabindex="-1"></a><span class="in">  )</span></span>
+<span id="cb14-340"><a href="#cb14-340" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-341"><a href="#cb14-341" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-342"><a href="#cb14-342" aria-hidden="true" tabindex="-1"></a>All key numbers computed directly from the 99,000 saved trials:</span>
+<span id="cb14-343"><a href="#cb14-343" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-344"><a href="#cb14-344" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At **5%** minority share and$-2\times$ harm, Design (a) declares a Positive pooled result in **`r percent(ex_5_2$prob_positive, accuracy = 0.1)`** of trials (95% MC CI: `r percent(ex_5_2$pos_ci_lo, accuracy = 0.1)`–`r percent(ex_5_2$pos_ci_hi, accuracy = 0.1)`), projecting **`r sprintf("%.1f", ex_5_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 future minority candidates under universal adoption.</span>
+<span id="cb14-345"><a href="#cb14-345" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At 10% minority share and $-2\times$ harm, Design (a) declares Positive in **`r percent(ex_10_2$prob_positive, accuracy = 0.1)`** of trials—projecting **`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_min)`** excess deaths per 1,000 minority candidates (**`r sprintf("%.1f", ex_10_2$exp_excess_deaths_per_1k_all)`** per 1,000 all-comers), even while net all-comer mortality decreases by **`r sprintf("%.1f", abs(ex_10_2$exp_net_deaths_per_1k_all))`** deaths per 1,000 due to majority survival gains.</span>
+<span id="cb14-346"><a href="#cb14-346" aria-hidden="true" tabindex="-1"></a><span class="ss">- </span>At 40% minority share and$-2\times$ harm, Positive declarations drop to **`r percent(ex_40_2$prob_positive, accuracy = 0.1)`**, while pooled Negative declarations reach **`r percent(ex_40_2$prob_negative, accuracy = 0.1)`** (rising to **`r percent(ex_49_2$prob_negative, accuracy = 0.1)`** at 49% minority share).</span>
+<span id="cb14-347"><a href="#cb14-347" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-348"><a href="#cb14-348" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2.5 Saving outputs for downstream chapters</span></span>
+<span id="cb14-349"><a href="#cb14-349" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-350"><a href="#cb14-350" aria-hidden="true" tabindex="-1"></a><span class="in">```{r save-a}</span></span>
+<span id="cb14-351"><a href="#cb14-351" aria-hidden="true" tabindex="-1"></a><span class="in">saveRDS(</span></span>
+<span id="cb14-352"><a href="#cb14-352" aria-hidden="true" tabindex="-1"></a><span class="in">  list(</span></span>
+<span id="cb14-353"><a href="#cb14-353" aria-hidden="true" tabindex="-1"></a><span class="in">    design     = "a) Frequentist Fixed",</span></span>
+<span id="cb14-354"><a href="#cb14-354" aria-hidden="true" tabindex="-1"></a><span class="in">    summary    = freq_summary,</span></span>
+<span id="cb14-355"><a href="#cb14-355" aria-hidden="true" tabindex="-1"></a><span class="in">    trials     = freq_trials,</span></span>
+<span id="cb14-356"><a href="#cb14-356" aria-hidden="true" tabindex="-1"></a><span class="in">    validation = mle_validation</span></span>
+<span id="cb14-357"><a href="#cb14-357" aria-hidden="true" tabindex="-1"></a><span class="in">  ),</span></span>
+<span id="cb14-358"><a href="#cb14-358" aria-hidden="true" tabindex="-1"></a><span class="in">  "data/02_frequentist_results.rds"</span></span>
+<span id="cb14-359"><a href="#cb14-359" aria-hidden="true" tabindex="-1"></a><span class="in">)</span></span>
+<span id="cb14-360"><a href="#cb14-360" aria-hidden="true" tabindex="-1"></a><span class="in">cat(sprintf("Saved data/02_frequentist_results.rds (%.2f MB)\n",</span></span>
+<span id="cb14-361"><a href="#cb14-361" aria-hidden="true" tabindex="-1"></a><span class="in">            file.size("data/02_frequentist_results.rds") / (1024^2)))</span></span>
+<span id="cb14-362"><a href="#cb14-362" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb14-363"><a href="#cb14-363" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-364"><a href="#cb14-364" aria-hidden="true" tabindex="-1"></a>Next, <span class="co">[</span><span class="ot">**Chapter 3**</span><span class="co">](03-design-b-bayesian-fixed.qmd)</span> fits a live **`brms` +** <span class="in">`CmdStan`</span> Bayesian proportional odds model to the exact same 1:1 cohorts, validates our centered-arm Laplace solver directly against real HMC/NUTS at the decision boundaries, and runs the 99,000-trial Bayesian fixed-sample sweep.</span></code><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></pre></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
 
